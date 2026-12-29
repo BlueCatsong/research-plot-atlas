@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please credit BlueCatsong, Research Plot Atlas and the repository URL in a figure caption, acknowledgments or references. Noncommercial research, teaching and study only. See LICENSE."
+type: software
+title: "Research Plot Atlas"
+authors:
+  - name: "BlueCatsong"
+    website: "https://github.com/BlueCatsong"
+repository-code: "https://github.com/BlueCatsong/research-plot-atlas"
+url: "https://github.com/BlueCatsong/research-plot-atlas"
+license-url: "https://github.com/BlueCatsong/research-plot-atlas/blob/main/LICENSE"

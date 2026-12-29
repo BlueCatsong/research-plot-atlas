@@ -1,4 +1,4 @@
-"""Paper Plot | search, inspect, check a job, or draw into a versioned paper folder."""
+"""Paper Plot | recommend examples, inspect data and draw into a versioned paper folder."""
 
 from __future__ import annotations
 
@@ -21,8 +21,22 @@ from sources import Table, read_table, require, sha256
 ROOT = Path(__file__).resolve().parents[2]
 ATLAS = ROOT / "Research_Plot_Atlas_v4"
 FIELDS = set(
-    "figure template case engine source sheet header_row mat_variable delimiter encoding columns labels xlabel ylabel title palette dpi width_mm options reps group_labels demo".split()
+    "figure template goal case engine source sheet header_row mat_variable delimiter encoding columns labels xlabel ylabel title palette dpi width_mm options reps group_labels demo".split()
 )
+CREDIT = """Research Plot Atlas · BlueCatsong
+
+发表或公开展示时，请在图注、致谢或参考文献中注明来源。可直接使用下面的文字。
+本图使用 BlueCatsong 的 Research Plot Atlas 绘制。
+https://github.com/BlueCatsong/research-plot-atlas
+
+Please include the following credit in a caption, acknowledgment or reference.
+This figure was created with Research Plot Atlas by BlueCatsong.
+https://github.com/BlueCatsong/research-plot-atlas
+
+限非商业科研、教学和个人学习。禁止商用和未经许可分发代码。
+Noncommercial research, teaching and study only. No unauthorized code redistribution.
+https://github.com/BlueCatsong/research-plot-atlas/blob/main/LICENSE
+"""
 
 
 def no_repeat(pairs):
@@ -51,6 +65,7 @@ def rows(name):
 class Library:
     def __init__(self):
         self.charts = rows("Scientific_Plot_Catalog_v4.csv")
+        self._case_paths = None
         self.by_name = {r[k].casefold(): r for r in self.charts for k in ("index", "chart_id", "chart_cn")}
         self.by_case = load(ATLAS / "data_dictionary.json")
         self.palettes = {r["id"]: r for r in rows("palettes.csv")}
@@ -67,11 +82,11 @@ class Library:
 
     def show(self, name, case):
         r, example = self.get(name, case)
-        selected = next(
-            s
-            for s in rows("Scientific_Plot_Examples_v4.csv")
-            if s["index"] == r["index"] and int(s["scenario"]) == case
-        )
+        if self._case_paths is None:
+            self._case_paths = {
+                (s["index"], int(s["scenario"])): s for s in rows("Scientific_Plot_Examples_v4.csv")
+            }
+        selected = self._case_paths[r["index"], case]
         return {
             **{k: r[k] for k in ("index", "chart_id", "chart_cn", "application", "example_count")},
             "direct": r["index"] in DIRECT,
@@ -147,13 +162,20 @@ def plan(lib, job, project, review=False):
     require(isinstance(job, dict), "每项绘图配置应为一个 JSON 对象")
     require(not set(job) - FIELDS, f"未识别的配置项 {sorted(set(job)-FIELDS)}")
     require(project.is_dir(), f"项目目录不存在 {project}")
-    row, example = lib.get(job.get("template"), job.get("case", 1))
-    idx = row["index"]
+    require("goal" in job or "template" in job, "请给出 goal 绘图目的或 template 图号")
     path = source_of(project, job)
     digest = sha256(path)
     table = read_table(path, job)
     data, mapping = table.take(job.get("columns"))
     require(sha256(path) == digest, "读取期间源文件发生变化，请使用稳定版本")
+    selection = None
+    if "template" not in job:
+        from recommend import resolve_goal
+
+        idx, sample, selection = resolve_goal(lib, job["goal"], job, data, mapping)
+        job = {**job, "template": idx, "case": sample}
+    row, example = lib.get(job["template"], job.get("case", 1))
+    idx = row["index"]
     cfg, notes = configure(job, idx, example, data, mapping, lib.palettes, review)
     for m, l in zip(mapping, cfg["labels"]):
         m["label"] = l
@@ -182,6 +204,8 @@ def plan(lib, job, project, review=False):
         "template_sha256": {},
     }
     codes = {}
+    if selection:
+        info["selection"] = selection
     for lang in engines:
         matlab = lang == "matlab"
         template = ATLAS / row["matlab_code" if matlab else "standalone_code"]
@@ -216,7 +240,12 @@ def allocate(project, name):
 def stage(project, job, prepared):
     cfg, data, info, codes = prepared
     out = allocate(project, cfg["figure"])
+    # Freeze inferred choices so a later rule change cannot silently alter a reused job.
+    if "selection" in info:
+        job = {**job, "template": cfg["template"], "case": cfg["case"]}
     save(out / "job.json", job)
+    with (out / "CREDIT.txt").open("x", encoding="utf-8", newline="\n") as stream:
+        stream.write(CREDIT)
     save(out / "figure.json", cfg)
     save(out / "provenance.json", info)
     header = ",".join(f"C{j+1:02d}" for j in range(data.shape[1]))
@@ -321,7 +350,7 @@ def finish(folder, project, scale=True):
         str(p.relative_to(folder).as_posix()): sha256(p)
         for p in sorted(folder.rglob("*"))
         if p.is_file()
-        and p.suffix.lower() in {".json", ".png", ".csv", ".py", ".m", ".fig", ".pdf"}
+        and (p.suffix.lower() in {".json", ".png", ".csv", ".py", ".m", ".fig", ".pdf"} or p.name == "CREDIT.txt")
         and p.name != "checks.json"
     }
     save(folder / "checks.json", report)
@@ -350,6 +379,13 @@ def emit(data):
     print(json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False), flush=True)
 
 
+def add_input_options(parser):
+    for k in ("sheet", "delimiter", "encoding"):
+        parser.add_argument("--" + k, default=argparse.SUPPRESS)
+    parser.add_argument("--mat-variable", nargs="+", default=argparse.SUPPRESS)
+    parser.add_argument("--header-row", type=int, default=argparse.SUPPRESS)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     cmds = p.add_subparsers(dest="command", required=True)
@@ -357,16 +393,24 @@ def main():
     q.add_argument("query", nargs="?", default="")
     q.add_argument("--limit", type=int, default=12)
     q.add_argument("--direct", action="store_true")
+    q = cmds.add_parser("recommend", help="按自然语言图意和可选数据推荐图号与预览，只读")
+    q.add_argument("request", help="研究目的、模板名或图号")
+    q.add_argument("--limit", type=int, default=3)
+    q.add_argument("--case", type=int)
+    q.add_argument("--direct", action="store_true", help="仅列出支持直接映射的模板")
+    q.add_argument("--project", type=Path, default=Path.cwd())
+    q.add_argument("--source", type=Path, help="相对论文根目录或绝对路径")
+    fields = q.add_mutually_exclusive_group()
+    fields.add_argument("--columns", nargs="+", help="按源表中的列名顺序选取")
+    fields.add_argument("--positions", nargs="+", type=int, help="按从 1 开始的列号选取")
+    add_input_options(q)
     q = cmds.add_parser("show", help="查看模板、实例、原脚本和预览路径")
     q.add_argument("template")
     q.add_argument("--case", type=int, default=1)
     cmds.add_parser("palettes", help="查看配色名和色卡")
     q = cmds.add_parser("inspect", help="只读查看字段、缺测和工作表")
     q.add_argument("source", type=Path)
-    for k in ("sheet", "delimiter", "encoding"):
-        q.add_argument("--" + k, default=argparse.SUPPRESS)
-    q.add_argument("--mat-variable", nargs="+", default=argparse.SUPPRESS)
-    q.add_argument("--header-row", type=int, default=argparse.SUPPRESS)
+    add_input_options(q)
     for name, desc in [
         ("plan", "只校验，不写出文件"),
         ("prepare", "生成需按实际情况定制的副本，不渲染"),
@@ -399,7 +443,18 @@ def main():
         emit(finish(path, project))
         return
     lib = Library()
-    if cmd == "search":
+    if cmd == "recommend":
+        from recommend import recommend
+
+        spec = {k: v for k, v in vars(args).items()
+                if k in {"sheet", "delimiter", "encoding", "mat_variable", "header_row"}}
+        if args.columns or args.positions:
+            spec["columns"] = args.columns or args.positions
+        require(args.source is not None or not spec, "请同时指定 --source")
+        source = (args.project / args.source).resolve() if args.source else None
+        emit(recommend(lib, args.request, source=source, spec=spec, limit=args.limit,
+                       case=args.case, direct=args.direct))
+    elif cmd == "search":
         emit(lib.search(args.query, args.limit, args.direct))
     elif cmd == "show":
         emit(lib.show(args.template, args.case))
@@ -428,7 +483,8 @@ def main():
                 emit({"settings": cfg, "input": info})
                 continue
             out = stage(project, job, prepared)
-            emit({"folder": str(out), "notes": info["notes"], "review_required": cmd == "prepare"})
+            emit({"folder": str(out), "template": cfg["template"], "case": cfg["case"],
+                  "credit": str(out / "CREDIT.txt"), "notes": info["notes"], "review_required": cmd == "prepare"})
             if cmd == "draw":
                 for engine in info["engines"]:
                     run_engine(engine, out)

@@ -3,14 +3,16 @@
 <p align="center">
   <a href="README.en.md">English</a> ·
   <a href="docs/gallery/README.md"><strong>图廊</strong></a> ·
-  <a href="https://github.com/BlueCatsong/research-plot-atlas/releases/tag/v4.0.0">下载</a> ·
-  <a href="docs/paper-plot.md">论文出图</a> ·
+  <a href="docs/releases.md">下载</a> ·
+  <a href="docs/prompts.md">Skill 选图</a> ·
   <a href="docs/validation.md">复现</a>
 </p>
 
 **11 类图形，268 种模板，1,041 组示例。** 选一张图，打开对应的 MATLAB 或 Python 脚本，换上自己的数据。两种语言共用图号、实例编号、输入表和配色名，脚本都能独立运行。
 
-**点图名选模板，点图片放大，点 CSV 查数据。** 示例均使用[合成数据](docs/data-and-rights.md#数据来源)。
+**点图名选模板，点图片放大，点 CSV 查数据。** 示例均使用[合成数据](docs/data-and-rights.md#数据来源)。[限非商业使用，发表图表须署名](LICENSE)。
+
+想让助手帮你选图？在 Codex 打开本仓库，试试 `$plot-atlas 比较四路载荷，放大两处峰值，先给我看预览。` [更多提示词](docs/prompts.md)
 
 | [A21 · 七个阶段的排名变化](docs/gallery/A.md#a21) | [D12 · 雷达轮廓与八项评分](docs/gallery/D.md#d12) |
 | :---: | :---: |
@@ -28,10 +30,11 @@
 
 | 你想做什么 | 推荐入口 |
 | :--- | :--- |
+| 说一句话，让助手推荐或出图 | [提示词与推荐示例](docs/prompts.md) · [仓库内 Skill](.agents/skills/plot-atlas/SKILL.md) · [在独立论文中启用](docs/paper-plot.md#在-codex-中调用) |
 | 在 GitHub 直接选图 | [分类图廊](docs/gallery/README.md) · [类别比较](docs/gallery/A.md) · [雷达与多变量](docs/gallery/D.md) · [局部放大](docs/gallery/I.md) · [组合诊断](docs/gallery/K.md) |
 | 调线型、标峰值、框选放大区 | 下载并解压仓库，双击图册目录中的 `打开图册.html`。保留旁边的 `previews` 文件夹 |
 | 直接编辑现成的 MATLAB 图窗 | [下载完整包 583.3 MB 或 MATLAB 专用包 196.1 MB](https://github.com/BlueCatsong/research-plot-atlas/releases/tag/v4.0.0) · [内容区别和校验方法](docs/releases.md) |
-| 用 CSV、TSV、Excel 或 MAT 文件 | 双击 `论文绘图助手.html` 选择模板、配色和实例，生成请求。按 [论文绘图指南](docs/paper-plot.md) 在论文目录里出图 |
+| 用 CSV、TSV、Excel 或 MAT 文件 | 双击 `论文绘图助手.html`，输入图意，浏览候选图并复制请求。按 [论文绘图指南](docs/paper-plot.md) 在论文目录里出图 |
 
 离线图册位于 `Research_Plot_Atlas_v4` 目录，论文绘图助手位于仓库根目录。网页需解压后在本地打开。
 
@@ -132,29 +135,54 @@ B22 和 K17 使用同一份轨迹数据。前者以颜色表示时间，后者�
 
 </details>
 
-## 把模板用到论文里
+## 让助手选图和绘图
+
+[下载含 Skill 的主分支](https://github.com/BlueCatsong/research-plot-atlas/archive/refs/heads/main.zip)，解压后在 Codex 中打开整个仓库，新建对话。支持自动匹配的客户端可以根据研究问题选择模板，也可用 `$plot-atlas` 点名调用。下面这条请求不需要准备数据。
+
+```text
+$plot-atlas 比较八个模型校准前后的识别率。我要同时看清原值和增加了几个百分点。
+先给我看两个候选实例，解释各自的取舍，不出图。
+```
+
+若表格有两行，每列对应一个模型，首选 [A07](docs/gallery/A.md#a07) 可逐行对照原值和净变化。若更关心名次，改看 [A15](docs/gallery/A.md#a15)。如果每行是一位受试者，前后测各占一列，请先确认配对关系，再看 [J10](docs/gallery/J.md#j10)。
+
+### 在自己的论文目录里使用
+
+把仓库放在固定位置，在仓库根目录运行一次。随后在 Codex 打开**论文目录**并新建对话。已安装旧版 `$paper-plot` 也可并存。
+
+```shell
+python -m pip install -r requirements.txt
+python tools/install_paper_plot.py --name plot-atlas
+```
+
+```text
+$plot-atlas 用 data/实验结果.xlsx 的工况 A 画 Fig04。时间单位 ms，参考载荷和三个传感器均为 kN。
+先检查采样是否同步，保留整段曲线，放大 33–49 ms 和 101–119 ms。选好模板后用 MATLAB 绘制，
+保留可编辑 FIG、600 dpi PNG 和宽 182 mm 的 PDF，回读原表复核，另存新版本。
+```
+
+[复制更多提示词](docs/prompts.md) · [无须安装的调用方式](docs/paper-plot.md#在-codex-中调用) · [试跑不含模板编号的示例](论文绘图示例/按图意选图.json)
+
+### 在命令行复现
 
 先看 [数据字典](Research_Plot_Atlas_v4/data_dictionary.json) 和 [比较图输入说明](Research_Plot_Atlas_v4/比较图输入说明.md)。助手支持 **120 种模板直接映射**，其余 148 种需要根据研究设计调整。请在独立的论文目录中保存原表、出图结果和含数据的脚本。
 
 ```shell
-python -m pip install -r requirements.txt
-python -X utf8 paper-plot/scripts/paper_plot.py search 多源 --direct
-python -X utf8 paper-plot/scripts/paper_plot.py show D12 --case 6
-python -X utf8 paper-plot/scripts/paper_plot.py plan 论文绘图示例/图6.json --project 论文绘图示例
+python -X utf8 paper-plot/scripts/paper_plot.py recommend "四路载荷，保留总览并放大两处峰值"
+python -X utf8 paper-plot/scripts/paper_plot.py plan 论文绘图示例/按图意选图.json --project 论文绘图示例
+python -X utf8 paper-plot/scripts/paper_plot.py draw 论文绘图示例/按图意选图.json --project 论文绘图示例
 ```
 
 `plan` 先列出选中的字段和单位。确认后，`draw` 按论文图号保存新版本，`check --live` 回读原表并核对输出。可以先试 [校准前后对比](论文绘图示例/图6.json) 和 [多指标雷达图](论文绘图示例/图7.json)。
 
-启用 [论文绘图助手](docs/paper-plot.md) 后，在 Codex 中打开论文项目，像这样提出要求。
-
-> $paper-plot 读取 data/实验结果.xlsx 的工况 A。先核对参考信号和三个传感器的采样时刻与单位。用 I01 第 2 例画 Fig04，放大两处峰值。保留可编辑的 FIG 和宽 182 mm 的 PDF，另存新版本。
+上例使用合成数据，自动选择 [I01 第 2 例](docs/gallery/I.md#i01)。首次输出在 `论文绘图示例/figures/Fig08/v001/`，含独立脚本、图件和可复制的 `CREDIT.txt`。
 
 <details>
 <summary>查看离线选图、生成绘图请求和同数据改图对照</summary>
 
 [![离线选图窗口，按编号、标签或配色筛选](Research_Plot_Atlas_v4/docs/home.png)](Research_Plot_Atlas_v4/docs/home.png)
 
-[![论文绘图助手，选择雷达实例并填写数据位置和图意](docs/assets/assistant.png)](docs/assets/assistant.png)
+[![输入校准前后的比较需求，助手推荐哑铃、斜率和镜像图](docs/assets/recommendations.png)](docs/assets/recommendations.png)
 
 [![同一份数据的两种版式，右侧增加净变化量和逐项读数](docs/assets/comparisons.png)](docs/assets/comparisons.png)
 
@@ -169,7 +197,7 @@ python -X utf8 paper-plot/scripts/paper_plot.py plan 论文绘图示例/图6.jso
 <details>
 <summary>复现仓库测试</summary>
 
-安装根目录的依赖后运行。最后一行在临时目录里验证两份合成示例。若命令行能启动 MATLAB，可在最后一行末尾加上 `--engine both` 检验两种语言。
+安装根目录的依赖后运行。最后一行在临时目录里验证三份合成示例，包括一次按图意自动选图。若命令行能启动 MATLAB，可在最后一行末尾加上 `--engine both` 检验两种语言。
 
 ```shell
 python -X utf8 -m unittest discover -s tests -v
@@ -205,8 +233,22 @@ python -X utf8 tests/paper_demo.py
 
 [设计参考与图号对照](Research_Plot_Atlas_v4/设计参考与开源项目.md) · [参考文档及校验值](Research_Plot_Atlas_v4/设计参考索引.csv) · [完整资料索引](Research_Plot_Atlas_v4/sources.csv)
 
-## 利益声明与代码权属
+## 作者权益、署名与利益声明
 
-- **项目用途**　本图册用于科研绘图、教学演示和方法复现。合成示例仅说明图形与数据的对应关系，不能作为实验结论或产品性能证明。
-- **第三方关系**　列出项目名称、代码和文档链接是为了说明依赖和设计来源。致谢不表示相关作者、机构或厂商与本项目存在合作、赞助或背书关系。
-- **代码权属**　图册中的 MATLAB 与 Python 模板按本项目的数据结构独立编写。原创代码及第三方材料的著作权归各自权利人，使用第三方代码时请遵守其许可。本仓库公开可见，当前未附开源许可证。转载、分发或再授权前，请核实相应权限。
+**© 2026 [BlueCatsong](https://github.com/BlueCatsong) · 非商业使用 · 发表图表须署名**
+
+本人 BlueCatsong 是 Research Plot Atlas 的作者和维护者，对本项目中由本人享有权利的原创成果保留署名权及相应经济权益。
+
+- **允许范围**　可为非商业科研、教学与个人学习使用和修改本项目，并在这些场景中发表或展示制作的图表。
+- **署名要求**　请在图注、致谢或参考文献中至少选择一处注明作者、项目名和仓库链接。多张图可统一致谢。使用者保留对自身数据、论文和研究成果的权利。
+- **使用限制**　禁止商用。未经本人明确许可，不得另行分发本项目代码或修改版代码。署名不构成商用或代码分发授权。
+- **第三方关系**　第三方代码和资料按各自许可使用。致谢仅说明依赖与参考来源，不代表相关作者、机构或厂商赞助、合作或背书。
+
+可直接使用以下署名文字。
+
+```text
+本研究的部分图表使用 BlueCatsong 的 Research Plot Atlas 绘制。
+https://github.com/BlueCatsong/research-plot-atlas
+```
+
+[完整使用条款](LICENSE) · [引用信息](CITATION.cff) · [数据与第三方权利](docs/data-and-rights.md)

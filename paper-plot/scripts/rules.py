@@ -39,6 +39,8 @@ ROLES = [
 def role(index):
     if index in comparison.EXTRA:
         return comparison.role(index)
+    if index == "B12":
+        return "首列为严格递增横轴，后续至少三列是同一组的重复轨迹。按时刻展示中位数及中央 50%、80%、95% 样本范围。"
     if index=="B15":
         return "第一列严格递增，第二列为同单位观测，至少 16 行。按 15 个样本的居中窗口计算。"
     if index=="C17":
@@ -187,7 +189,8 @@ def windows(idx, data, o, warnings):
                 warnings.append(f"{name} 指定纵轴范围仅显示该段的部分信号")
 
 
-def check_data(idx, data, job, options, warnings):
+def check_data(idx, data, job, options, warnings, *, structure_only=False):
+    """Use the same numeric constraints for previews. A plot always needs the full job."""
     n, m = data.shape
     require(n > 0 and m > 0, "无有效数值")
     if idx == "I10":
@@ -198,7 +201,7 @@ def check_data(idx, data, job, options, warnings):
         i, j = np.argwhere(~np.isfinite(data))[0]
         raise ValueError(f"第 {i+1} 个数据行的第 {j+1} 个选中字段缺值。未补值或删行，时序可选 I10")
     if idx in comparison.EXTRA:
-        comparison.validate(idx,data,options,warnings,check_names,finite)
+        comparison.validate(idx,data,options,warnings,check_names,finite,structure_only=structure_only)
     if idx == "A05":
         warnings.append("均值双侧 95% t 区间，要求组内为独立重复观测。检查独立性和分布假设")
     if idx in LINES | REPEATED:
@@ -206,12 +209,14 @@ def check_data(idx, data, job, options, warnings):
             n >= 2 and m >= 2 and (np.diff(data[:, 0]) > 0).all(),
             "时序需要至少两行，首列必须严格递增。未排序、去重或合并时间点",
         )
-        if idx in LINES:
+        if idx in LINES - {"B12"}:
             require(m <= 13, "超过 12 路信号，请分面或定制模板")
         if idx in {"I06", "I07", "I14", "K01"}:
             require(m >= 3, "该图至少需要两路信号")
         if idx == "B12":
-            require(m >= 4, "扇形带至少需要三路信号")
+            # The fan shows three quantile bands and one median, regardless of trial count.
+            require(m >= 4, "扇形带至少需要同一组的三条重复轨迹")
+            warnings.append(f"按各时刻的 {m-1} 次重复取经验分位数。请核对同一工况与采样时刻，带宽不表示均值置信区间")
         if idx == "I15":
             require(m in (3, 5, 7, 9), "I15 要求 2、4、6 或 8 路信号，其他路数需调整面板")
         if idx in {"B10", "B11", "I19"}:
@@ -229,10 +234,16 @@ def check_data(idx, data, job, options, warnings):
             require(m == 3, "B21 只比较两路曲线")
         if idx == "K01":
             require(np.ptp(data[:, 2:] - data[:, [1]]) > 0, "跟踪残差完全相等，需定制残差图")
-        if idx == "I08" and not np.any(data[:, 1] > options["threshold"]):
+        if idx == "I08" and structure_only and "threshold" not in options:
+            warnings.append("需指定第一路信号的越限阈值 options.threshold")
+        elif idx == "I08" and not np.any(data[:, 1] > options["threshold"]):
             warnings.append("第一路信号没有超过指定阈值，图中只显示阈值线")
         if idx in REPEATED:
             reps = job.get("reps")
+            if structure_only and reps is None:
+                require(m >= 3, "横轴之后至少需要两列重复观测")
+                warnings.append("确认独立重复次数 reps、连续列块和 group_labels 后才能计算")
+                return
             require(
                 type(reps) is int and reps >= 2 and not (m - 1) % reps,
                 "reps 应是每组真实重复次数，至少 2 且各组完整",
@@ -246,7 +257,13 @@ def check_data(idx, data, job, options, warnings):
                         require(len(options[name]) >= groups, f"I16 至少需要 {groups} 个 {name}")
             if idx in {"B04", "I17"}:
                 warnings.append("均值的 95% t 置信区间按独立重复计算，仅描述各横坐标处的逐点不确定性")
-        windows(idx, data, options, warnings)
+        if structure_only:
+            if idx in ZOOMS:
+                warnings.append("请核对放大范围，窗口内至少需要两个样本")
+            if idx == "I14":
+                warnings.append("需要指定高亮的信号序号 options.focus")
+        else:
+            windows(idx, data, options, warnings)
     if idx in GROUPS | DISTRIBUTION | PAIRED:
         require(
             (n >= 2 or idx == "A01") and 1 <= m <= 12, "每组至少两行，最多 12 组。仅 A01 可用单行汇总值"
@@ -300,6 +317,18 @@ def check_data(idx, data, job, options, warnings):
         warnings.append("以 1 为阳性，按评分越大越倾向阳性处理。未训练或重估模型")
 
 
+def color_series(idx, ncols):
+    if idx == "B12":
+        return 1
+    if idx in LINES | CLASSIFICATION:
+        return ncols - 1
+    return ncols if idx in GROUPS else 0
+
+
+def default_palette(idx, example, ncols):
+    return "duo" if color_series(idx, ncols) > 8 else example["palette"]
+
+
 def configure(job, idx, example, data, mapping, palette_ids, review):
     require(review or idx in DIRECT, f"{idx} 需用 prepare 生成可定制副本，并按研究条件核实计算与标签")
     name = display(job.get("figure"), "figure")
@@ -350,12 +379,10 @@ def configure(job, idx, example, data, mapping, palette_ids, review):
             y=y or "Score"
         if idx=="A22":
             y=y or "Response share (%)"
-    series = data.shape[1] - (idx in LINES | CLASSIFICATION)
-    pal = job.get(
-        "palette", "duo" if series > 8 and idx in LINES | GROUPS | CLASSIFICATION else example["palette"]
-    )
+    series = color_series(idx, data.shape[1])
+    pal = job.get("palette", default_palette(idx, example, data.shape[1]))
     require(isinstance(pal, str) and pal in palette_ids, f"未知色卡 {pal!r}，可用 {list(palette_ids)}")
-    if idx in LINES | CLASSIFICATION | GROUPS and series > int(palette_ids[pal]["count"]):
+    if series > int(palette_ids[pal]["count"]):
         warnings.append(f"系列数超过色卡 {pal} 的色位数，颜色会循环，可用 duo 组合")
     if any(any(ord(ch) > 255 for ch in t) for t in labels + [title, x, y] + job.get("group_labels", []) + [str(v) for k in ("groups","names") for v in (o.get(k) or [])]):
         o.setdefault("font", "Microsoft YaHei")

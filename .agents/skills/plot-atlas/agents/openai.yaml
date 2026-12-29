@@ -1,0 +1,6 @@
+interface:
+  display_name: "Research Plot Atlas · 科研选图"
+  short_description: "按研究问题推荐图册实例，核对数据后生成 MATLAB 或 Python 论文图"
+  default_prompt: "用 $plot-atlas 查看我指定的数据，推荐合适的图、展示预览并说明取舍，出图前先核对字段和单位。"
+policy:
+  allow_implicit_invocation: true

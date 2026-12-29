@@ -3,14 +3,16 @@
 <p align="center">
   <a href="README.md">中文</a> ·
   <a href="docs/gallery/README.md"><strong>Gallery</strong></a> ·
-  <a href="https://github.com/BlueCatsong/research-plot-atlas/releases/tag/v4.0.0">Download</a> ·
-  <a href="docs/paper-plot.md">Data</a> ·
+  <a href="https://github.com/BlueCatsong/research-plot-atlas/archive/refs/heads/main.zip">Download</a> ·
+  <a href="docs/prompts.md#english-prompts">Skill</a> ·
   <a href="docs/validation.md">Tests</a>
 </p>
 
 **268 templates in 11 categories, with 1,041 worked examples.** Choose a figure, open its MATLAB or Python script and replace the example data. Both versions run independently and share chart IDs, case numbers, CSV files and palette names.
 
-**Select a title for all cases, an image for a larger view or a CSV for the plotted values.** All examples use [synthetic data](docs/data-and-rights.md#数据来源).
+**Select a title for all cases, an image for a larger view or a CSV for the plotted values.** All examples use [synthetic data](docs/data-and-rights.md#数据来源). [Noncommercial use only. Credit required for published figures.](LICENSE)
+
+Open the repository in Codex and try `$plot-atlas Show me two ways to magnify both peaks in four load signals.` [More prompts](docs/prompts.md#english-prompts)
 
 | [A21 · Rank changes across seven stages](docs/gallery/A.md#a21) | [D12 · Radar profiles and eight scores](docs/gallery/D.md#d12) |
 | :---: | :---: |
@@ -28,10 +30,11 @@ The cover adapts [I33, case 5](docs/gallery/I.md#i33). Across [eight spectra](Re
 
 | Goal | Entry point |
 | :--- | :--- |
+| Get a chart recommendation or a finished figure | [Prompt examples](docs/prompts.md#english-prompts) · [Repository skill](.agents/skills/plot-atlas/SKILL.md) · [Paper workflow](docs/paper-plot.md) |
 | Find a chart on GitHub | [Visual index](docs/gallery/README.md) · [Comparisons](docs/gallery/A.md) · [Radar charts](docs/gallery/D.md) · [Signals and insets](docs/gallery/I.md) · [Multi-panel figures](docs/gallery/K.md) |
 | Edit lines and zoom into peaks | Open `打开图册.html` inside the atlas folder in a desktop browser. Keep the adjacent `previews` folder in place. |
 | Edit a saved MATLAB figure | [Download the full archive (583.3 MB) or MATLAB archive (196.1 MB)](https://github.com/BlueCatsong/research-plot-atlas/releases/tag/v4.0.0) · [Contents and checksums](docs/releases.md) |
-| Plot a CSV, TSV, Excel or MAT file | Open `论文绘图助手.html` to choose a template and prepare a request. Run it in your paper project using the [workflow guide](docs/paper-plot.md). |
+| Plot a CSV, TSV, Excel or MAT file | Open `论文绘图助手.html`, describe the comparison, preview the candidates and copy the request into Codex. |
 
 The offline atlas is in `Research_Plot_Atlas_v4`. The interface and most guides are in Chinese. The gallery includes English chart names, IDs and links to all 536 standalone scripts.
 
@@ -132,29 +135,56 @@ B22 and K17 use identical position data. B22 encodes time with color. K17 pairs 
 
 </details>
 
-## Use your own data
+## Ask for a chart in plain language
+
+[Download the main branch with the skill](https://github.com/BlueCatsong/research-plot-atlas/archive/refs/heads/main.zip), extract the folder and open it in a new Codex session. Clients that support implicit skill selection can match a request automatically. Use `$plot-atlas` to invoke the skill explicitly. This prompt needs no data file.
+
+```text
+$plot-atlas I have the accuracy of eight models before and after calibration.
+Show two previews that preserve the readings and changes in percentage points.
+Explain when to use each. Do not generate a figure yet.
+```
+
+For two rows of measurements with one column per model, [A07](docs/gallery/A.md#a07) aligns each pair with its signed change. [A15](docs/gallery/A.md#a15) makes shifts in rank easier to follow. For individual participants with paired before and after columns, verify the pairing and consider [J10](docs/gallery/J.md#j10).
+
+### Use the skill in a separate paper project
+
+Keep the checkout in a fixed location. Run these commands once at its root, then start a new Codex session in your **paper directory**. An existing `$paper-plot` entry can stay in place.
+
+```shell
+python -m pip install -r requirements.txt
+python tools/install_paper_plot.py --name plot-atlas
+```
+
+```text
+$plot-atlas Read sheet A in data/results.xlsx. Time is in ms. The reference and three
+sensor loads are in kN. Check that the timestamps align. Select a template for Fig04
+with an overview and insets at 33–49 and 101–119 ms. Use MATLAB. Save an editable FIG,
+a 600 dpi PNG and a 182 mm PDF as a new version. Check the values against the source.
+```
+
+[More prompts and setup options](docs/prompts.md#english-prompts) · [Example job without a template ID](论文绘图示例/按图意选图.json)
+
+### Run the example from the command line
 
 Start with the [data dictionary](Research_Plot_Atlas_v4/data_dictionary.json) and [comparison inputs](Research_Plot_Atlas_v4/比较图输入说明.md). The assistant maps **120 templates directly**. The other 148 need study-specific adjustments. Keep your measurements, outputs and scripts containing data in a separate paper project.
 
 ```shell
-python -m pip install -r requirements.txt
-python -X utf8 paper-plot/scripts/paper_plot.py search radar --direct
-python -X utf8 paper-plot/scripts/paper_plot.py show D12 --case 6
-python -X utf8 paper-plot/scripts/paper_plot.py plan 论文绘图示例/图6.json --project 论文绘图示例
+python -X utf8 paper-plot/scripts/paper_plot.py recommend "Four load traces with two zoomed peaks"
+python -X utf8 paper-plot/scripts/paper_plot.py plan 论文绘图示例/按图意选图.json --project 论文绘图示例
+python -X utf8 paper-plot/scripts/paper_plot.py draw 论文绘图示例/按图意选图.json --project 论文绘图示例
 ```
 
 `plan` shows column mappings and units. After reviewing them, use `draw` to save a new version and `check --live` to compare the selected values with the source file. Try the [paired comparison](论文绘图示例/图6.json) or the [radar chart](论文绘图示例/图7.json).
 
-After [setting up the assistant](docs/paper-plot.md), open your paper project in Codex and adapt this request.
-
-> $paper-plot Read sheet A in data/results.xlsx. Check the sampling times and units of the reference signal and three sensors. Use I01, case 2, for Fig04 and magnify both peaks. Save a new version with an editable MATLAB FIG and a PDF 182 mm wide.
+This synthetic example selects [I01, case 2](docs/gallery/I.md#i01). Its first run creates `论文绘图示例/figures/Fig08/v001/` with a standalone script, figures and a ready-to-use attribution in `CREDIT.txt`.
 
 <details>
 <summary>Preview the chart selector, request builder and side-by-side redesign</summary>
 
 [![Offline chart selector with filters for ID, tags and palettes](Research_Plot_Atlas_v4/docs/home.png)](Research_Plot_Atlas_v4/docs/home.png)
 
-[![Paper plotting assistant with a radar example, data path and figure description](docs/assets/assistant.png)](docs/assets/assistant.png)
+[![The assistant compares dumbbell, slope and mirrored charts for a before-and-after request](docs/assets/recommendations.png)](docs/assets/recommendations.png)
 
 [![The same data with a signed change panel and a matrix of exact values](docs/assets/comparisons.png)](docs/assets/comparisons.png)
 
@@ -205,8 +235,22 @@ Thank you to the authors, maintainers and example contributors who publish code 
 
 [Design sources by chart](Research_Plot_Atlas_v4/设计参考与开源项目.md) · [Document references and checksums](Research_Plot_Atlas_v4/设计参考索引.csv) · [Full source index](Research_Plot_Atlas_v4/sources.csv)
 
-## Disclosure and code rights
+## Author rights, attribution and disclosure
 
-- **Purpose.** This atlas supports scientific plotting, teaching and method reproduction. The synthetic examples illustrate how data map to figures. They provide no evidence of research findings or product performance.
+**© 2026 [BlueCatsong](https://github.com/BlueCatsong) · Noncommercial use · Attribution required for published figures**
+
+I am BlueCatsong, the author and maintainer of Research Plot Atlas. I retain attribution and economic rights in my original contributions to this project.
+
+- **Permitted uses.** You may use and modify the project for noncommercial research, teaching and personal study and share figures made for these purposes.
+- **Attribution.** When publishing or publicly displaying a figure, credit the author, project name and repository URL in a caption, the acknowledgments or the references. A single acknowledgment may cover several figures. You retain your rights in your own data, manuscripts and research results.
+- **Restrictions.** Commercial use is prohibited. Redistribution of project code or modified versions requires my express permission. Attribution alone does not authorize commercial use or code redistribution.
 - **Third-party relationships.** Project names and links identify dependencies and design sources. Acknowledgment does not imply a partnership, sponsorship or endorsement by the authors, institutions or vendors mentioned.
-- **Code ownership.** The MATLAB and Python templates were written independently for the atlas data structures. Copyright remains with the respective rights holders. Third-party code and materials are subject to their own licenses. This repository is publicly visible and currently has no open-source license. Check the applicable permissions before republishing, redistributing or sublicensing the material.
+
+Suggested credit
+
+```text
+Selected figures were created with Research Plot Atlas by BlueCatsong.
+https://github.com/BlueCatsong/research-plot-atlas
+```
+
+[Full terms](LICENSE) · [Citation metadata](CITATION.cff) · [Data and third-party rights](docs/data-and-rights.md)

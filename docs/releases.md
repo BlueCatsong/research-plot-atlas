@@ -1,8 +1,10 @@
 # 获取完整图册
 
-[返回项目主页](../README.md) · [私有仓库的 v4.0.0 下载页](https://github.com/BlueCatsong/research-plot-atlas/releases/tag/v4.0.0)
+[返回项目主页](../README.md) · [v4.0.0 下载页](https://github.com/BlueCatsong/research-plot-atlas/releases/tag/v4.0.0) · [署名与使用条款](../LICENSE)
 
-在已登录且有仓库权限的 GitHub 账号下，进入版本页的 **Assets**。两个压缩包内容重叠，通常只需下载一个。GitHub 自动生成的 Source code 压缩包对应代码仓库，未包含预生成的 FIG 和单图 PDF。
+**要使用自动推荐，请[直接下载含 Skill 的主分支 ZIP](https://github.com/BlueCatsong/research-plot-atlas/archive/refs/heads/main.zip)，或克隆最新仓库。** 新版 [绘图 Skill](prompts.md) 与可复制提示词随主分支提供。此前发布的 v4.0.0 压缩包和该标签的源代码保持原样。
+
+需要预生成的 FIG 或单图 PDF 时，进入版本页的 **Assets**。两个压缩包内容重叠，通常只需下载一个。GitHub 自动生成的 Source code 压缩包不含预生成的 FIG 和单图 PDF。
 
 | 文件 | 适用场景 | 文件数 | 大小 |
 |---|---|---:|---:|

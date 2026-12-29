@@ -6,6 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "paper-plot/scripts"))
 from paper_plot import Library
+from recommend import RULES
 from comparison import EXTRA, SCORES, REPS, TWO, CONDITIONS, role
 sys.path.insert(0, str(ROOT))
 from source.v4.edition import PICKS, CHARTS
@@ -15,6 +16,7 @@ from rules import DIRECT, LINES, REPEATED, GROUPS, DISTRIBUTION, RELATION, CORR,
 def instructions(idx, mode):
     if idx in EXTRA:
         return role(idx)
+    if idx=="B12":return "首列为严格递增横轴，其余列为同一工况的重复轨迹，至少三次。色带表示各时刻的中央 50%、80%、95% 样本范围。"
     if idx=="B15":return "第一列是严格递增的时间，第二列是一路观测，至少 16 行。按 15 个样本的居中窗口计算。"
     if idx=="D19":return "第一、二列为横纵测量值，注明各自单位，至少 20 行。按横轴升序分为十个等频箱。"
     if idx=="A05":return "每列一个方法，每行一次独立观测。注明测量单位，误差棒为均值的双侧 95% t 区间。"
@@ -96,6 +98,7 @@ def build():
                 id=idx,
                 pick=PICKS.get(r["chart_id"],1),
                 key=r["chart_id"],
+                en=r["chart_en"],
                 title=r["chart_cn"],
                 cat=r["category_cn"],
                 application=r["application"],
@@ -107,7 +110,7 @@ def build():
             )
         )
     dataset = json.dumps(
-        {"charts": charts, "palettes": palette}, ensure_ascii=False, separators=(",", ":")
+        {"charts": charts, "palettes": palette, "rules": RULES}, ensure_ascii=False, separators=(",", ":")
     ).replace("<", "\\u003c")
     html = Path(__file__).with_suffix(".html").read_text(encoding="utf8")
     assert html.count("@@LIBRARY@@") == 1

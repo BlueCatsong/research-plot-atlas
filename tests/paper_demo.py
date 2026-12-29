@@ -27,12 +27,22 @@ def cli(project: Path, *args: str, expect_error: bool = False) -> str:
 
 
 def run(project: Path, number: int, engine: str) -> None:
-    request = f"图{number}.json"
+    request = "按图意选图.json" if number == 8 else f"图{number}.json"
     cfg = json.loads((ROOT / "论文绘图示例" / request).read_text(encoding="utf-8"))
     assert cfg["demo"] is True
     cfg["engine"] = engine
+    if number == 8:
+        assert "template" not in cfg and "case" not in cfg
+        demo = ROOT / "论文绘图示例" / cfg["source"]
+        cfg["source"] = "data/load.csv"
+        shutil.copyfile(demo, project / cfg["source"])
+        proposal = json.loads(cli(project, "recommend", cfg["goal"], "--source", cfg["source"],
+                                  "--columns", *cfg["columns"]))
+        first = proposal["recommendations"][0]
+        assert (first["template"], first["case"], first["fit"]) == ("I01", 2, "structure_checked")
     (project / request).write_text(json.dumps(cfg, ensure_ascii=False), encoding="utf-8")
     data = project / cfg["source"]
+    assert data.resolve().is_relative_to((project / "data").resolve())
     before = hashlib.sha256(data.read_bytes()).hexdigest()
     planned = json.loads(cli(project, "plan", request))
     assert planned["input"]["source_sha256"] == before
@@ -42,6 +52,13 @@ def run(project: Path, number: int, engine: str) -> None:
     cli(project, "draw", request)
     result = json.loads(cli(project, "check", str(folder), "--live"))
     assert result["rechecked_live_source"] and result["verified_files"] > 4
+    saved = json.loads((folder / "job.json").read_text(encoding="utf-8"))
+    assert saved["template"] == planned["settings"]["template"]
+    if number == 8:
+        assert saved["template"] == "I01" and saved["case"] == 2
+        assert planned["input"]["selection"]["template"] == saved["template"]
+    assert "BlueCatsong" in (folder / "CREDIT.txt").read_text(encoding="utf-8")
+    assert "CREDIT.txt" in json.loads((folder / "checks.json").read_text(encoding="utf-8"))["sha256"]
     with data.open(encoding="utf-8-sig", newline="") as stream:
         raw = [[float(r[name]) for name in cfg["columns"]] for r in csv.DictReader(stream)]
     frozen = np.loadtxt(folder / "data.csv", skiprows=1, ndmin=2, delimiter=",")
@@ -57,7 +74,7 @@ def run(project: Path, number: int, engine: str) -> None:
     # Modify only the disposable demo project. Live input validation must notice the new digest.
     data.write_bytes(data.read_bytes() + b"\n")
     assert "输入文件版本已变化" in cli(project, "check", str(folder), "--live", expect_error=True)
-    print(f"PASS  {cfg['template']}  {engine}  {frozen.size} values  {actual:.1f} mm  live-source check")
+    print(f"PASS  {saved['template']}  {engine}  {frozen.size} values  {actual:.1f} mm  live-source check")
 
 
 def main() -> None:
@@ -67,7 +84,7 @@ def main() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         project = Path(tmp) / "Demo Project"
         shutil.copytree(ROOT / "论文绘图示例" / "data", project / "data")
-        for number in (6, 7):
+        for number in (6, 7, 8):
             run(project, number, args.engine)
 
 

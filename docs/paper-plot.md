@@ -4,16 +4,39 @@
 
 同一套图册可以服务多篇论文。建议把仓库放在固定位置，每篇论文都有独立的数据目录、任务文件和版本记录。图册的编号如 `I01` 表示图型，`Fig04` 表示这篇论文中的图号，`v001` 是这张图的一次输出。
 
-## 先试两张合成图
+## 在 Codex 中调用
 
-从仓库根目录安装依赖。Python 3.12 和 Windows 上的 MATLAB R2024a 已实测。两份示例的 `engine` 都是 `both`，没有 MATLAB 时可直接运行只用 Python 的临时演示。
+**打开仓库就能选图。** 下载或克隆完整代码仓库，保留隐藏目录 `.agents`、`paper-plot` 和 `Research_Plot_Atlas_v4`。在 Python 环境中安装根目录的依赖，随后在 Codex 打开仓库并新建对话。支持仓库 Skill 的客户端会发现 [`$plot-atlas`](../.agents/skills/plot-atlas/SKILL.md)。可直接说想比较什么，或用名字明确调用。
+
+```text
+$plot-atlas 我有 3 种控制器、6 项已同向化的 0–1 得分。先比较两种布局，
+给我看预览、读图方法和适用条件，不绘制研究图。
+```
+
+**跨论文复用。** 将仓库放在固定位置。下面的命令在仓库根目录运行，安装后在独立的论文项目中新建对话。
+
+```shell
+python -m pip install -r requirements.txt
+python tools/install_paper_plot.py --name plot-atlas --dry-run
+python tools/install_paper_plot.py --name plot-atlas
+```
+
+默认安装到 `$CODEX_HOME/skills/plot-atlas`，未设置时位于用户主目录的 `.codex/skills/plot-atlas`。入口记录当前仓库位置，原数据和图册留在原处。已有同名入口时会拒绝覆盖。省略 `--name plot-atlas` 可安装兼容入口 `$paper-plot`。使用旧版本或移动仓库后，可直接指定新仓库里 [paper-plot/SKILL.md](../paper-plot/SKILL.md) 的绝对路径。
+
+**不安装也可在其他项目调用。** 给能够访问本地文件和运行 Python 的助手指定完整仓库路径，请它遵循该仓库中的 `paper-plot/SKILL.md`，使用图册的绝对脚本路径，在你的论文目录处理数据。网页上的 GitHub 链接本身不能读取本地文件。
+
+[查看中英文提示词](prompts.md) · [选图输入与研究设计](../Research_Plot_Atlas_v4/比较图输入说明.md)
+
+## 先试三张合成图
+
+从仓库根目录安装依赖。Python 3.12 和 Windows 上的 MATLAB R2024a 已实测。下列临时演示默认用 Python 画出前后对比、雷达和双窗放大图。加上 `--engine both` 可同时验证 MATLAB。
 
 ```shell
 python -m pip install -r requirements.txt
 python tests/paper_demo.py
 ```
 
-上面的测试会在临时目录运行并清理演示结果。想保留结果，运行下列命令。有 MATLAB 时可原样使用，只有 Python 时先复制一份 JSON，把 `engine` 改成 `python`，仍保留 `"demo": true`。
+上面的测试会在临时目录运行并清理演示结果。想保留结果，运行下列命令。图 6、图 7 的 `engine` 都是 `both`，只有 Python 时先复制一份 JSON，把 `engine` 改成 `python`，仍保留 `"demo": true`。图 8 默认只用 Python。
 
 ```shell
 python -X utf8 paper-plot/scripts/paper_plot.py show A07 --case 4
@@ -31,26 +54,40 @@ python -X utf8 paper-plot/scripts/paper_plot.py check 论文绘图示例/figures
 
 原始表还包含一列行名。任务中的 `columns` 只选参与统计或绘图的数值列。
 
-## 在 Codex 中调用
+## 从图意到实际出图
 
-1. 下载或克隆代码仓库，保留 `Research_Plot_Atlas_v4`、`paper-plot` 与网页的相对位置。在准备出图的 Python 环境中安装根目录依赖。
-2. 可以直接把本仓库 [paper-plot/SKILL.md](../paper-plot/SKILL.md) 的绝对路径告诉 Codex。如果希望在其他论文项目中用 `$paper-plot` 直接调用，先从仓库根目录运行下面的预览命令，核对路径后按需安装。
-3. 安装只会在本地 Codex 的 `skills/paper-plot` 下写入入口和界面说明，代码与数据仍在原处。若已有同名入口，程序拒绝覆盖。此时可以继续用原入口，也可以在对话中明确指定本仓库的绝对路径。
+选图时可以只说研究问题。`recommend` 只读匹配图意，在给定表格时复用出图程序的数据检查。候选的 `paths` 包含 MATLAB 和 Python 的真实预览及源代码路径，`excluded` 解释哪些图不适用，`questions` 列出需核实的前提。
 
 ```shell
-python tools/install_paper_plot.py --dry-run
-python tools/install_paper_plot.py
+python -X utf8 paper-plot/scripts/paper_plot.py recommend "校准前后准确率的净变化" --source 论文绘图示例/data/演示前后对比.csv --limit 2
+python -X utf8 paper-plot/scripts/paper_plot.py recommend "A07/4 和 A15/4"
+python -X utf8 paper-plot/scripts/paper_plot.py recommend "多指标雷达" --source 论文绘图示例/data/演示指标评分.csv --direct
+python -X utf8 paper-plot/scripts/paper_plot.py plan 论文绘图示例/按图意选图.json --project 论文绘图示例
+python -X utf8 paper-plot/scripts/paper_plot.py draw 论文绘图示例/按图意选图.json --project 论文绘图示例
+python -X utf8 paper-plot/scripts/paper_plot.py check 论文绘图示例/figures/Fig08/v001 --project 论文绘图示例 --live
 ```
 
-默认位置为 `$CODEX_HOME/skills`，未设置时使用用户主目录下的 `.codex/skills`。固定仓库位置后再安装。移走仓库会导致已安装入口中的绝对路径失效。这个步骤不需要 GitHub 凭据。
+最后三行使用 [图 8 的合成任务](../论文绘图示例/按图意选图.json)。该任务只写 `goal` 和真实的演示输入设置，由程序选定 I01 第 2 例。运行 `check` 时请使用本次 `draw` 返回的版本目录。换成论文数据时请在论文项目内配置源文件与字段，勿把演示任务当成真实研究。
+
+| 推荐状态 | 接下来应核实什么 |
+|---|---|
+| `unverified` | 只有图意，或者还需要指定工作表或变量。预览使用合成数据 |
+| `structure_checked` | 所选数值结构通过检查。仍需核实单位、分组、统计设计、图注和放大窗口 |
+| `custom` | 仅供选型。使用 `prepare` 后按研究设计定制并核验 |
+
+`--source` 可与 `--sheet`、`--header-row`、`--mat-variable`、`--columns` 或 `--positions` 配合。列号从 1 开始。未选列时若首列全是文字，推荐结果会列出暂时排除的标签列。绘图必须显式给出数值列及顺序。不要把未经核对的标签、数字编号或样本 ID 当成测量值。
+
+有明确模板时请填写 `template` 和 `case`，这两个字段优先于 `goal`。只有明确的单一图意且支持直接映射时，才建议由程序推断模板。任务会保存已解析的编号与实例，避免重绘时随规则变化。遇到复杂否定、多个目标或信息不足，请先逐项推荐再选定图号。
+
+例如，同一工况重复 40 次、每次都有完整时间序列时，[B12 扇形区间](gallery/B.md#b12) 可用每个时刻的中位线和三层样本范围概括波动，横轴之后每列放一次试验。要回答“均值估计有多精确”时可改看 [I17](gallery/I.md#i17) 的逐点 95% t 置信区间。若每列是不同传感器，保留各自的名称和曲线，[I05](gallery/I.md#i05) 每张图可放 12 路。
 
 在 Codex 中打开**论文项目目录**，新建对话。下面是请求范例，请把列名、单位、时间范围和目标宽度换成真实信息。
 
-> $paper-plot 读取 data/实验结果.xlsx 的工况 A。第一列是时间，单位 ms。用参考载荷、测点甲和测点乙比较跟踪误差，载荷单位 kN。先核对字段和缺测情况，用 I01 第 2 例画 Fig04，放大 33–49 ms 和 101–119 ms。用 MATLAB 画图，保留可编辑 FIG、600 dpi PNG 和宽 182 mm 的 PDF。不要改原表。
+> $plot-atlas 读取 data/实验结果.xlsx 的工况 A。第一列是时间，单位 ms。比较参考载荷、测点甲和测点乙，单位 kN。先核对字段和缺测情况，画 Fig04，放大 33–49 ms 和 101–119 ms。用 MATLAB 画图，保留可编辑 FIG、600 dpi PNG 和宽 182 mm 的 PDF。不要改原表。
 
-也可以在本地双击 [论文绘图助手.html](../论文绘图助手.html)，看预览、选择实例和配色，再复制请求。这个页面只生成请求文本。点击网页链接不会自动运行 MATLAB，也不会自动读取你填写的文件。把请求交给其他工具时，应遵守论文数据的使用权限。
+也可以下载后双击 [论文绘图助手.html](../论文绘图助手.html)。输入图意后页面在本地显示候选和理由。点选实例后可切换配色，选择“只推荐”或“核对后绘图”，将请求复制到已启用图册的对话。网页不读取所填路径、不上传原表，也不会启动 MATLAB。把请求交给其他工具时，应遵守论文数据的使用权限。
 
-![离线模板选择与请求生成示例](assets/assistant.png)
+![输入图意后自动推荐三个前后对比模板，并生成请求](assets/recommendations.png)
 
 ## 在命令行里出论文图
 
@@ -61,6 +98,7 @@ $pp = (Resolve-Path -LiteralPath './paper-plot/scripts/paper_plot.py').Path
 Set-Location -LiteralPath '你的论文项目路径'
 python -X utf8 $pp inspect 'data/实验结果.xlsx'
 python -X utf8 $pp inspect 'data/实验结果.xlsx' --sheet '工况 A'
+python -X utf8 $pp recommend '放大两处峰值，保留总览' --source 'data/实验结果.xlsx' --sheet '工况 A' --columns '时间_ms' '参考载荷' '测点甲' '测点乙'
 python -X utf8 $pp search '多源' --direct
 python -X utf8 $pp show I01 --case 2
 ```
@@ -108,6 +146,8 @@ python -X utf8 $pp check 'figures/Fig04/v001' --live
 | 模型评测 | 正类定义、评分方向、阈值和独立测试集。雷达评分须已按共同基准转为越高越好的 0–1 值 |
 
 ## 输出、核验和定制
+
+新建的每个版本都附有 `CREDIT.txt`。使用 BlueCatsong 的图册发表或展示图表时，请在图注、致谢或参考文献中署名。限非商业科研、教学与个人学习，禁止商用和未经许可分发代码。详见 [使用条款](../LICENSE)。
 
 每次出图写入 `figures/<图号>/vNNN/`。`job.json` 记录请求，`figure.json` 保存绘图参数，`data.csv` 是实际选中的数值，`provenance.json` 记录映射与摘要，`checks.json` 用于核验。图和独立脚本在相应引擎目录中。不要上传含有真实数据的整个版本目录。存档前核对关键点值、符号、统计区间、文字和最终宽度。
 

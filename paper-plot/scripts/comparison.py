@@ -58,13 +58,20 @@ def role(idx):
         "J14":"每行一组，两列依次为成功次数和总次数，options.names 指定组名。二项比例使用 95% Wilson 区间。",
     }[idx]
 
-def validate(idx, data, options, warnings, check_names, finite):
+def validate(idx, data, options, warnings, check_names, finite, *, structure_only=False):
     n,m=data.shape
-    val=lambda title,count: check_names(options.get(title),count,'options.'+title)
+    def val(title, count):
+        if structure_only and title not in options:
+            warnings.append(f"出图时须提供 options.{title}，按原表顺序填写 {count} 个名称")
+            return
+        check_names(options.get(title),count,'options.'+title)
     if idx in REPS:
         require(n>=2 and 2<=m<=12,"请提供 2–12 组、每组至少两次独立观测")
         if idx in TARGETS:
-            require(finite(options.get("reference")),"必须提供同单位的实际目标 options.reference")
+            if not structure_only or "reference" in options:
+                require(finite(options.get("reference")),"必须提供同单位的实际目标 options.reference")
+            else:
+                warnings.append("必须提供同单位的实际目标 options.reference")
             warnings.append("正值为高于目标，达标按大于等于计算。低值更优的指标请另行确认方向")
         if idx in {"A09","A10","J27"}:
             warnings.append("均值 95% t 区间以独立重复为前提，没有进行多重比较校正")
@@ -133,7 +140,10 @@ def validate(idx, data, options, warnings, check_names, finite):
         warnings.append("在险人数按时点前统计，同刻事件计数除以对应在险人数。核实独立删失假设和时间起点")
     elif idx=="E03":
         require(2<=m<=5 and set(data[:,0])=={0.,1.} and data.min()>=0 and data.max()<=1,"首列必须同时含 0/1 真值，后接 1–4 列 0–1 预测概率")
-        require(finite(options.get("threshold")) and 0<=options["threshold"]<=1,"请用 options.threshold 明确实际分类阈值")
+        if not structure_only or "threshold" in options:
+            require(finite(options.get("threshold")) and 0<=options["threshold"]<=1,"请用 options.threshold 明确实际分类阈值")
+        else:
+            warnings.append("请用 options.threshold 明确实际分类阈值")
         val("groups",2)
         warnings.append("预测概率大于或等于阈值时判为阳性，百分比按真值行归一化")
     elif idx=="E24":

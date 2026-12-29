@@ -1,0 +1,19 @@
+{
+  "figure": "Fig08",
+  "goal": "比较四路同步载荷，保留完整曲线并放大两处峰值",
+  "source": "../Research_Plot_Atlas_v4/data/zoom_dual/02.csv",
+  "demo": true,
+  "columns": ["Time", "S01", "S02", "S03", "S04"],
+  "xlabel": "Time (s)",
+  "ylabel": "Load (N)",
+  "title": "Load profiles and peak detail",
+  "engine": "python",
+  "width_mm": 182,
+  "dpi": 450,
+  "options": {
+    "zoom": [2.5, 3.9],
+    "zoom2": [6.6, 8.0],
+    "markers": "os^d",
+    "styles": ["-", "--", "-.", ":"]
+  }
+}

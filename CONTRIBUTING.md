@@ -15,6 +15,7 @@
 | [source/ui](source/ui) | 离线图册、折线工作台和脚本导出 |
 | [source/assistant_ui.py](source/assistant_ui.py) 与 [网页模板](source/assistant_ui.html) | 论文助手选图页和字段提示 |
 | [paper-plot/scripts](paper-plot/scripts) | 文件读取、选列、统计口径、导出及版本复核 |
+| [图意词表](paper-plot/scripts/goals.json) 与 [选型逻辑](paper-plot/scripts/recommend.py) | 中英文匹配规则、实例偏好、输入兼容性与待核实条件 |
 | [tests](tests) | 索引与输入一致性、Python 和 MATLAB 复绘、离线浏览、真实调用路径的合成测试 |
 
 ## 从源码重新生成脚本
@@ -50,6 +51,12 @@ python -m source.gallery
 `source.web` 使用受版本控制的图表定义、脚本、实例 CSV 和网页资源，重新打包 `打开图册.html`。其中数据块经过 gzip 压缩，跨运行环境的压缩结果可能不同。测试会解包后按实际内容核对。`source.assistant_ui` 更新 `论文绘图助手.html`。`source.gallery` 更新 [GitHub 分类目录](docs/gallery/README.md)。
 
 新增图型时请给它分配稳定编号和英文 ID，补齐双语脚本、每组 CSV、数据字典、索引与预览，再更新统计总数和测试。只有实现并验证了输入约束和真实数据映射，才能加入可直接绘图集合。
+
+## 更新提示词与选型
+
+[仓库入口](.agents/skills/plot-atlas/SKILL.md) 复用 [论文绘图流程](paper-plot/SKILL.md)。修改选图规则时，在 `goals.json` 中将研究设计明确的条件放在通用关键词前面。`all` 中所有模式都满足才会命中。规则要能在 Python 和现代浏览器中同时运行。更新后用 `python -m source.assistant_ui` 重建助手，补充中英文实例、歧义和不兼容输入测试。新选型不得改变原始数据或跳过实际绘图的检查。
+
+开始修改前请阅读[使用及署名条款](LICENSE)。公开报告问题时可提供图号、预期结果和合成数据。未经作者明确许可，请勿另行分发项目代码或修改版代码。
 
 ## 提交前
 
