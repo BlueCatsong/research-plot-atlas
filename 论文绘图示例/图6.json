@@ -1,0 +1,29 @@
+{
+  "figure": "Fig06",
+  "template": "A07",
+  "case": 4,
+  "engine": "both",
+  "width_mm": 182,
+  "dpi": 600,
+  "demo": true,
+  "source": "data/演示前后对比.csv",
+  "columns": [
+    "模型甲",
+    "模型乙",
+    "模型丙",
+    "模型丁",
+    "模型戊",
+    "模型己",
+    "模型庚",
+    "模型辛"
+  ],
+  "ylabel": "识别准确率 (%)",
+  "title": "模型校准前后的识别准确率",
+  "palette": "mineral",
+  "options": {
+    "groups": [
+      "校准前",
+      "校准后"
+    ]
+  }
+}

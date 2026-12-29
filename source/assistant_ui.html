@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>论文绘图助手 · Paper Plot</title>
+<style>
+:root{--ink:#172135;--muted:#58677f;--blue:#254d9a;--edge:#dbe2ed;--light:#edf3ff;--accent:#c54c34;--serif:Georgia,"Noto Serif SC",SimSun,serif}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f9;color:var(--ink);font:14px/1.55 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif}
+header{background:white;border-bottom:1px solid var(--edge)}
+.shell{width:min(1336px,94%);margin:auto}
+header .shell,.brand,nav,.row,.spread,.compact,.titleline,.segment,.swatches,.actions{display:flex;align-items:center}
+header .shell,.spread{justify-content:space-between}
+header .shell{height:72px}
+.brand{gap:12px}
+h1,h2,h3,p{margin:0}
+h1{font-size:21px;letter-spacing:.025em;font-weight:700}
+.mono,code,.tag{font-family:Consolas,monospace;font-size:14px}
+.brand code{padding:3px 8px;color:var(--blue);background:var(--light);border-radius:6px}
+nav{gap:23px}
+a,.link{font-weight:600;color:var(--blue);text-decoration:none}
+a:hover,.link:hover{text-decoration:underline;text-underline-offset:4px}
+button,input,textarea,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{border:1px solid var(--edge);border-radius:7px;background:#fff;padding:7px 13px;font-weight:600}
+button:hover{background:var(--light);color:var(--blue);border-color:#a7bce0}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #98bcf5;outline-offset:1px}
+.link{border:none;background:none;padding:0}
+main{padding:19px 0 24px}
+.intro{color:#495c76;margin:0 0 15px;gap:15px}
+.intro strong{font-weight:650;color:var(--ink)}
+.private{display:inline-flex;align-items:center;gap:7px;font-size:13px}
+.private:before{content:"";background:#218366;width:7px;height:7px;border-radius:50%}
+.layout{display:grid;grid-template-columns:1.04fr 1fr;gap:20px;align-items:start}
+.card,dialog{background:white;border:1px solid var(--edge);box-shadow:0 2px 5px #19336205;border-radius:14px}
+.card{padding:20px 23px;min-width:0}
+h2{font-size:18px;line-height:1.35}
+h3{font-size:16px}
+.step{color:var(--blue);font-size:12px;letter-spacing:.08em;font-weight:bold;display:inline-block;margin-right:9px;vertical-align:.12em;font-family:Consolas,monospace}
+.muted,small{color:var(--muted)}
+small{font-size:12px}
+.compact{flex-wrap:wrap;gap:7px}
+.quick{margin:15px 0 17px}
+.quick button{padding:5px 11px;border-radius:6px;font-size:13px;font-weight:500}
+button.active{background:var(--light);color:#1d4893;border-color:#a8bfe4;font-weight:650}
+#browse{display:flex;align-items:center;gap:7px;font-weight:600;color:var(--blue)}
+.label{display:block;font-weight:600;font-size:13px;margin-bottom:5px}
+.panel{border:1px solid #e0e6ed;border-radius:10px;overflow:hidden}
+.titleline{gap:10px}
+.tag{padding:2px 6px;border-radius:4px;color:#fff;background:var(--blue);font-weight:bold;letter-spacing:.04em;font-size:13px}
+.phead{background:#f7f9fc;padding:11px 14px;border-bottom:1px solid #edf0f6}
+#preview{display:block;width:100%;height:clamp(233px,33vh,333px);padding:10px 13px;object-fit:contain}
+#previewLink{display:block}
+#use{border-top:1px solid #edf0f6;padding:10px 15px;background:#fcfdfe;color:var(--muted);font-size:13px;min-height:40px}
+#inputHelp{margin-top:13px;font-size:13px;color:var(--muted)}
+#inputHelp summary{cursor:pointer;color:#254d9a;font-weight:600;display:list-item}
+#inputHelp p{padding:8px 11px;margin-top:6px;background:#f5f8fd;border-radius:7px;line-height:1.7}
+#previewHint{font-size:12px;white-space:nowrap}
+#automatic{min-height:311px;padding:24px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:12px;background:#f7f9fd;border:1px dashed #c8d6ec;border-radius:10px}
+#automatic p{max-width:360px;color:var(--muted)}
+[hidden]{display:none!important}
+select,input,textarea{border:1px solid #ced7e4;background:#fff;border-radius:7px;width:100%;padding:8px 10px;min-width:0;line-height:1.45}
+input,select{height:39px}
+input::placeholder,textarea::placeholder{color:#79869b;font-size:13px;opacity:1}
+select:disabled{background:#f4f6f9;color:#7d889d}
+.row{gap:13px;align-items:start;margin-top:14px}
+.row>*{flex:1;min-width:0}
+.row .wide{flex:1.7}
+textarea{resize:vertical;display:block;min-height:57px}
+.swatches{gap:4px;height:18px;margin:13px 0 7px}
+.swatches i{flex:1;height:100%;border-radius:3px;border:1px solid #00000008}
+#paletteHint{line-height:1.5;font-size:12px}
+#right h2{padding:5px 0 4px}
+.segment{border:1px solid #cdd7e4;padding:3px;border-radius:8px;gap:3px;background:#f8fafc;height:39px}
+.segment button{flex:1;border:none;background:transparent;font-size:13px;color:#4d5f74;padding:4px 8px;border-radius:5px;height:31px;font-weight:550;white-space:nowrap}
+.segment button.active,.main{background:var(--blue);color:#fff}
+.main{padding:8px 17px;border-color:var(--blue)}
+.main:hover{background:#1a397c;color:white;border-color:#1a397c}
+.box{padding:14px 16px 13px;background:#f4f7fd;border:1px solid #d8e3f3;border-radius:10px;margin-top:19px}
+#prompt{border:none;background:transparent;padding:0;line-height:1.66;resize:none;height:113px;min-height:100px;margin:10px 0 6px;overflow:auto;color:#263956;user-select:text;font-size:14px}
+.actions{justify-content:space-between;gap:12px}
+.actions span{color:#485c77;font-size:12px}
+#copyStatus{font-size:12px;color:#226a51;font-weight:600}
+.foot{padding:15px 2px 0;color:var(--muted);font-size:13px}
+.foot a{margin-left:14px}
+dialog{width:min(1100px,94vw);padding:0;color:var(--ink);max-height:92vh}
+dialog::backdrop{background:#15233a75}
+.dialoghead{position:sticky;top:0;padding:20px;background:white;border-bottom:1px solid var(--edge);z-index:1}
+.dialoghead select{max-width:247px}
+.close{font-size:23px;line-height:1;font-weight:400;padding:4px 8px}
+#browserGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;background:#f4f6f9;padding:17px 20px;min-height:150px}
+.tile{padding:10px;text-align:left;overflow:hidden;font-size:13px;font-weight:600}
+.tile img{width:100%;height:125px;object-fit:contain;background:white;border-radius:5px;margin-bottom:8px}
+.tile .mono{color:var(--blue);margin-right:6px;font-size:13px}
+.tile.active{box-shadow:inset 0 0 0 1px #527db9}
+#help{max-width:690px}
+.helpbody{padding:20px 24px 25px}
+.helpbody p{margin:0 0 15px}
+.helpbody .example{background:var(--light);padding:16px;border-radius:8px;color:#274377}
+.helpbody code{word-break:break-all}
+.tip{padding-top:10px}
+#status{font-size:13px}
+#reset{font-size:13px}
+@media(max-width:1080px){.shell{width:96%}.layout{gap:13px}.card{padding:16px}.quick button{padding:5px 8px}.row{gap:10px}#browserGrid{grid-template-columns:repeat(3,1fr)}.foot{display:block}#preview{height:275px}#prompt{font-size:13px}}
+@media(max-width:850px){.layout{display:block}.card+.card{margin-top:16px}.shell{width:93%}header .shell{height:auto;min-height:68px;padding:12px 0;flex-wrap:wrap;gap:10px}.intro{display:block}.private{margin-top:5px}.foot a{margin:0 10px 0 0}.foot span{display:block;padding-bottom:6px}#preview{height:clamp(190px,45vw,320px)}}
+@media(max-width:560px){body{font-size:14px}.brand{gap:9px}h1{font-size:19px}h2{font-size:16px}.brand svg{width:28px}nav{gap:20px;font-size:13px}.card{padding:15px}main{padding-top:14px}#browserGrid{grid-template-columns:repeat(2,1fr);padding:12px;gap:9px}.tile img{height:90px}.dialoghead{padding:15px}.dialoghead .row,.stack{display:grid;grid-template-columns:1fr;gap:10px}.dialoghead select{max-width:none}.quick{gap:5px}.quick button{font-size:12px}.row{margin-top:12px}.titleline{gap:6px}h3{font-size:14px}.phead{flex-wrap:wrap;gap:5px}.actions{align-items:start;flex-direction:column-reverse;gap:9px}#copy{width:100%}#prompt{height:152px}.box{padding:13px}#automatic{min-height:224px}.foot{font-size:12px}}
+</style>
+</head>
+<body>
+<header>
+<div class="shell">
+  <div class="brand">
+    <svg width="36" height="34" viewBox="0 0 36 34" fill="none" aria-hidden="true"><rect x="1.25" y="2.25" width="33" height="29" rx="4.5" stroke="#18325c" stroke-width="1.7"/><path d="M5 23 L13 12 L22 19 L31 8" stroke="#315caa" stroke-width="2.2"/><path d="M5 15 L13 21 L22 12 L31 19" stroke="#c94f39" stroke-width="2" stroke-dasharray="3 2"/><circle cx="13" cy="12" r="2.55" stroke="#315caa" stroke-width="1.7" fill="white"/><path d="M20 10h4v4h-4z" fill="#c94f39"/></svg>
+    <h1>论文绘图助手</h1><code>$paper-plot</code>
+  </div>
+  <nav><a href="Research_Plot_Atlas_v4/打开图册.html" target="_blank" rel="noopener">完整图册 ↗</a><a href="Research_Plot_Atlas_v4/Research_Plot_Palettes_v4.pdf" target="_blank" rel="noopener">配色卡 ↗</a><button class="link" id="helpOpen">使用说明</button></nav>
+</div>
+</header>
+<main class="shell">
+  <div class="intro spread">
+    <span>选图并填写数据位置，把生成的请求复制到 <strong>Codex 的论文项目对话</strong>。</span>
+    <span class="private">页面离线运行，不读取或上传数据文件</span>
+  </div>
+  <div class="layout">
+    <section class="card" id="left">
+      <div class="spread">
+        <h2><span class="step">01</span>选择绘图模板</h2>
+        <button id="browse"><svg width="15" height="15" fill="none" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.6" cy="6.6" r="5.15" stroke="currentColor" stroke-width="1.65"/><path d="M10.4 10.4 15 15" stroke="currentColor" stroke-width="1.65"/></svg>查找全部 268 种</button>
+      </div>
+      <div class="compact quick" id="quick"></div>
+      <div id="automatic" hidden>
+        <svg width="104" height="67" viewBox="0 0 104 67" fill="none" stroke="#3864a8" stroke-width="2"><rect x="3" y="2" width="98" height="62" rx="4"/><path d="M12 43 30 24 50 31 72 13 92 20"/><circle cx="30" cy="24" r="3.5" fill="#fff"/><circle cx="72" cy="13" r="3.5" fill="#fff"/><path d="M12 52 33 39 56 45 76 28 93 48" stroke="#c94f39" stroke-dasharray="5 3"/></svg>
+        <h3>根据数据和论文要说明的问题选图</h3>
+        <p>在右侧写下想比较的对象、要解释的趋势或希望标注的细节。助手会先核对数据，再选择合适的模板。</p>
+      </div>
+      <div class="panel" id="sample">
+        <div class="spread phead">
+          <div class="titleline"><span id="chartId" class="tag"></span><h3 id="chartName"></h3></div>
+          <span id="previewHint" class="muted"></span>
+        </div>
+        <a id="previewLink" href="#" target="_blank" rel="noopener" title="打开原尺寸预览"><img alt="模板预览" id="preview"></a>
+        <div id="use"></div>
+      </div>
+      <div class="row stack">
+        <label><span class="label">参考实例</span><select id="scenario"></select></label>
+        <label><span class="label">出图配色</span><select id="palette"></select></label>
+      </div>
+      <div class="swatches" id="swatches" aria-label="选定色卡"></div>
+      <p id="paletteHint" class="muted"></p>
+      <details id="inputHelp"><summary>这个模板需要哪些数据</summary><p id="roleNote"></p></details>
+    </section>
+    <section class="card" id="right">
+      <div class="spread"><h2><span class="step">02</span>指定论文数据</h2><button id="reset" class="link">重置</button></div>
+      <div class="row stack">
+        <label class="wide"><span class="label">文件路径或文件名</span><input id="file" autocomplete="off" placeholder="如 data/实验结果.xlsx，也可在对话里附上"></label>
+        <label><span class="label">工作表或 MAT 变量</span><input id="sheet" autocomplete="off" placeholder="如 工况A，可留空"></label>
+      </div>
+      <div class="row stack">
+        <label><span id="xname" class="label">横轴和单位</span><input id="x" autocomplete="off"></label>
+        <label class="wide"><span id="yname" class="label">纵轴、各路列名及单位</span><input id="y" autocomplete="off"></label>
+      </div>
+      <div class="row">
+        <label><span class="label">要说明的问题、标注或放大范围</span><textarea id="details" rows="2" spellcheck="false"></textarea></label>
+      </div>
+      <div class="row stack">
+        <div class="wide"><div class="label" id="engineName">绘图环境</div><div class="segment" id="engine" role="group" aria-labelledby="engineName"><button data-lang="matlab">MATLAB</button><button data-lang="python">Python</button><button data-lang="both">两种都要</button></div></div>
+        <label><span class="label">论文图号</span><input id="figure" placeholder="如 Fig04 或图 4b" autocomplete="off"></label>
+      </div>
+      <div class="box">
+        <div class="spread"><h3><span class="step">03</span>发给 Codex 的请求</h3><span id="copyStatus" role="status"></span></div>
+        <textarea id="prompt" readonly aria-label="生成的绘图请求" spellcheck="false"></textarea>
+        <div class="actions"><span id="status"></span><button class="main" id="copy">复制请求</button></div>
+      </div>
+    </section>
+  </div>
+  <div class="foot spread">
+    <span>输出保存在论文项目的 <code>figures</code> 文件夹，每次重绘都会另存新版本。</span>
+    <span>查看演示成品 <a href="docs/examples/Fig06-matlab.pdf" target="_blank" rel="noopener">校准前后 ↗</a><a href="docs/examples/Fig07-python.pdf" target="_blank" rel="noopener">雷达与读数 ↗</a></span>
+  </div>
+</main>
+<dialog id="browser" aria-labelledby="browserTitle">
+  <div class="dialoghead">
+    <div class="spread"><h2 id="browserTitle">查找图形 <small id="resultCount"></small></h2><button class="close" aria-label="关闭选图窗口" data-close="browser">×</button></div>
+    <div class="row"><input id="search" aria-label="搜索图形" placeholder="输入图号、图名、应用或英文 ID，例如 I01、置信、ROC" autocomplete="off"><select id="cat" aria-label="按图形类别筛选"></select></div>
+  </div>
+  <div id="browserGrid"></div>
+</dialog>
+<dialog id="help" aria-labelledby="helpTitle">
+  <div class="dialoghead spread"><h2 id="helpTitle">在论文项目中调用</h2><button class="close" aria-label="关闭说明" data-close="help">×</button></div>
+  <div class="helpbody">
+    <p>在 Codex 打开你的论文文件夹，新建对话并输入 <code>$paper-plot</code>。把数据文件放在该论文目录下，例如 <code>data/实验结果.xlsx</code>。也可以在对话中直接指定本机文件。</p>
+    <p class="example">$paper-plot 用 data/实验结果.xlsx 的工况A，横轴用时间 (ms)，纵轴用三路载荷 (kN)。按 I01 画图 4，放大 33–49 ms 和 101–119 ms，用 MATLAB 出图。</p>
+    <p>不确定图型时选择“自动选图”，写清要比较的量。这里的选图预览来自合成数据，出图时助手会核对真实数据。每种模板都有独立脚本，复杂图按研究条件单独适配。</p>
+    <p>如未注册，请先按仓库的安装说明启用助手并重开客户端，或附上仓库完整路径，在对话中说“请按 <code>仓库中的 paper-plot/SKILL.md</code> 调用我的科研绘图图册”。</p>
+    <button class="main" data-close="help">知道了</button>
+  </div>
+</dialog>
+<script id="catalog" type="application/json">@@LIBRARY@@</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const {charts,palettes}=JSON.parse($("catalog").textContent);
+const quick=[["auto","自动选图"],["I01","双窗放大"],["I05","多源折线"],["A07","前后哑铃"],["A10","均值区间"],["A16","多工况"],["A21","阶段排名"],["D12","雷达对比"],["D27","分面雷达"],["D29","雷达差值"],["C06","雨云图"],["D02","回归"],["E01","ROC"],["K01","跟踪误差"]];
+const byId=id=>charts.find(c=>c.id===id);
+const value=id=>$(id).value.trim();
+const addOption=(s,text,v)=>s.add(new Option(text,v));
+const langs={matlab:"MATLAB",python:"Python",both:"MATLAB 和 Python"};
+let current,lang="matlab",timer,previousFields;
+const sourceLang=()=>lang==="python"?"python":"matlab";
+const png=(chart,n)=>"Research_Plot_Atlas_v4/previews/"+sourceLang()+"/"+chart.key+"_"+String(n).padStart(2,"0")+".png";
+const setActive=(el,yes)=>{el.classList.toggle("active",yes);el.setAttribute("aria-pressed",String(yes))};
+const fields={
+ radar:["指标列及方向","例如 召回、精度、速度、安全，0–1 且越大越好","各行方法或条件","例如 行顺序为基准、方法甲、方法乙"],
+ before:["两行的条件名称","例如 优化前、优化后","方法列及单位","例如 PID、MPC、Hybrid，准确率 (%)"],
+ conditions:["工况编号列和含义","例如 Load 的 1、2、3 为低、中、高","方法列和单位","例如 SVM、CNN、Fusion，准确率 (%)"],
+ matched:["组号列和配对关系","例如 Site，每行同一对象的两次测量","前后两列和单位","例如 Before、After，均为 ms"],
+ comparison:["方案名称和行顺序","例如 基线、方法甲、方法乙","比较指标和单位","说明每列含义、试验条件和单位"],
+ line:["横轴和单位","例如 时间 (ms)","纵轴、各路列名及单位","例如 参考、测点甲、测点乙，均为 kN"],
+ repeats:["横轴和单位","例如 频率 (Hz)","分组、重复次数及单位","例如 A 和 B 各重复 5 次，位移 (mm)"],
+ group:["分组或类别","例如 基准、模型 A、模型 B","测量列和单位","例如 各组误差 (mm)，每列一组"],
+ pair:["配对条件与标识列","例如 同一件样品测量前后","两列测量值和单位","例如 处理前、处理后，均为 mm"],
+ dist:["测量量和单位","例如 响应延迟 (ms)","样本列或组别","例如 基准、改进"],
+ score:["真值列和阳性定义","例如 Truth，1 为阳性","各模型的阳性评分列","例如 score_A、score_B"],
+ corr:["变量列","例如 压力、温度、流量","观测行及单位说明","例如 每行一次试验"],
+ relation:["横轴和单位","例如 测量值 (mm)","纵轴和单位","例如 预测值 (mm)"],
+ custom:["首要变量及含义","例如 转速 (r/min)","其他数据列及单位","说明各列实际含义即可"],
+ auto:["要比较的对象","例如 三种算法","测量指标与单位","例如 误差 (mm)、耗时 (ms)"]
+};
+function updatePrompt(){
+  $("copyStatus").textContent="";
+  const phrases=["$paper-plot"];
+  const file=value("file"),sheet=value("sheet");
+  const sheetKind=/\.mat$/i.test(file)?"变量":/\.xls[xm]$/i.test(file)?"工作表":"工作表或变量";
+  phrases.push(file?"请读取「"+file+"」"+(sheet?"中的"+sheetKind+"「"+sheet+"」":"")+"。":"使用我在本次对话指定的数据文件"+(sheet?"中的工作表或变量「"+sheet+"」":"")+"。");
+  let target=value("figure")?"绘制论文中的 "+value("figure"):"绘制论文图";
+  if(current){
+    const example=current.cases[Number(value("scenario"))-1];
+    phrases.push("参考 "+current.id+" "+current.title+" 第 "+value("scenario")+" 例「"+example.name+"」的布局，"+target+"。");
+  }else phrases.push("根据数据和研究问题从我的图册选合适的模板，"+target+"。");
+  const mode=current?current.mode:"auto";
+  if(value("x"))phrases.push((mode==="line"||mode==="relation"?"横轴用":$("xname").textContent+"为")+"「"+value("x")+"」。");
+  if(value("y"))phrases.push((mode==="line"||mode==="relation"?"纵轴用":$("yname").textContent+"为")+"「"+value("y")+"」。");
+  if(mode==="radar")phrases.push("核对指标方向与 0–1 评分依据，按实际行名绘制。未给评分规则时先确认，不自动缩放数据。");
+  if(current&&["A09","A11"].includes(current.id))phrases.push("使用我指定的实际目标值，缺少目标值请先确认。");
+  if(value("details"))phrases.push(value("details").replace(/[。]+$/,"")+"。");
+  let exportText="用 "+langs[lang]+" 出图";
+  if(value("palette"))exportText+="，采用 "+value("palette")+" 配色";
+  exportText+="，保留黑色标题和刻度、四周黑框。";
+  phrases.push(exportText);
+  phrases.push("先核对实际字段和单位，只用我的数据。把"+(lang==="python"?"脚本、PDF 和 PNG":"脚本、可编辑 FIG、PDF 和 PNG")+"另存到当前论文项目的 figures 目录。");
+  $("prompt").value=phrases.join(" ");
+  $("prompt").style.height="auto";
+  $("prompt").style.height=Math.min(350,$("prompt").scrollHeight+4)+"px";
+  $("status").textContent=!file?"粘贴后，请附上数据或指定文件。":(!value("x")&&!value("y")&&!value("details")?"补充想比较的内容，便于助手选列。":"复制后粘贴到论文项目的新对话。");
+}
+function showPalette(){
+  const p=palettes.find(v=>v.id===value("palette"));
+  $("swatches").replaceChildren();
+  if(p){
+    for(const hex of p.colors){
+      const item=document.createElement("i");
+      item.style.backgroundColor=hex;item.title=hex;
+      $("swatches").appendChild(item);
+    }
+  }
+  $("swatches").hidden=!p;
+  $("paletteHint").textContent=p?p.colors.length+" 个色位，按色卡原序展示。"+(current?"上图为模板原始预览，所选色卡用于实际出图。":"所选色卡将用于实际出图。"):"助手会沿用论文中已有的配色，或根据数据系列选择图册色卡。";
+  $("paletteHint").classList.toggle("tip",!p);
+  updatePrompt();
+}
+function preview(useDefault=true){
+  if(current){
+    const num=Number($("scenario").value),cs=current.cases[num-1];
+    $("chartId").textContent=current.id;
+    $("chartName").textContent=current.title;
+    $("preview").src=png(current,num);
+    $("previewLink").href=$("preview").src;
+    $("preview").alt=current.title+"，"+cs.name+"，合成数据示例";
+    $("previewHint").textContent=langs[sourceLang()]+" · 合成示例";
+    $("use").textContent=current.application;
+    $("roleNote").textContent=current.role+(current.direct?"":cs.note);
+    if(useDefault)$("palette").value=cs.palette;
+  }else if(useDefault)$("palette").value="";
+  showPalette();
+}
+function select(id,scenario){
+  const oldMode=current?current.mode:"auto";
+  current=byId(id);
+  scenario=scenario||(current?current.pick:1);
+  const mode=current?current.mode:"auto";
+  $("sample").hidden=!current;
+  $("inputHelp").hidden=!current;
+  $("inputHelp").open=false;
+  $("automatic").hidden=!!current;
+  for(const button of $("quick").children)setActive(button,button.dataset.id===id);
+  $("scenario").replaceChildren();
+  $("scenario").disabled=!current;
+  if(current)current.cases.forEach((cs,i)=>addOption($("scenario"),(i+1)+" · "+cs.name,String(i+1)));
+  else addOption($("scenario"),"由助手选择","1");
+  $("scenario").value=String(scenario);
+  const [xn,xp,yn,yp]=fields[mode];
+  $("xname").textContent=xn;$("yname").textContent=yn;$("x").placeholder=xp;$("y").placeholder=yp;
+  if(oldMode!==mode && (value("x")||value("y")))previousFields=true;
+  if(!value("x")&&!value("y"))previousFields=false;
+  $("details").placeholder=mode==="radar"?"说明评分依据、实际方法名、基线或目标行":mode==="before"?"例如 按后减前计算百分点变化，按变化量排序":["A09","A11"].includes(id)?"注明实际目标值和达标方向":id==="I01"?"例如 放大 33–49 ms 和 101–119 ms，区分实线、虚线和点标记":mode==="score"?"例如 比较几种模型在低误报率区间的表现":mode==="group"?"例如 展示每组分布和原始点，保留离群值":"例如 比较三种方法在相同工况下的差异，标注关键位置";
+  preview();
+  if(previousFields)$("status").textContent="已保留你填的内容，请核对是否适合当前图型。";
+}
+function language(key){
+  lang=key;
+  for(const b of $("engine").children)setActive(b,b.dataset.lang===lang);
+  preview(false);
+}
+function filterCharts(){
+  const key=value("search").toLowerCase().split(/\s+/),cat=value("cat");
+  const list=charts.filter(c=>(!cat||c.id[0]===cat)&&key.every(w=>[c.id,c.key,c.title,c.cat,c.search,c.application].join(" ").toLowerCase().includes(w)));
+  const preferred=key.join("").toLowerCase();
+  list.sort((a,b)=>Number(b.id.toLowerCase()===preferred||b.key===preferred)-Number(a.id.toLowerCase()===preferred||a.key===preferred));
+  $("resultCount").textContent=list.length+" / "+charts.length;
+  const area=$("browserGrid");area.replaceChildren();
+  if(!list.length)area.textContent="未找到匹配的图形，试试简短关键词或清除分类。";
+  for(const c of list){
+    const b=document.createElement("button");
+    b.className="tile";b.dataset.id=c.id;
+    const img=document.createElement("img");img.loading="lazy";img.alt="";img.src=png(c,c.pick);
+    const id=document.createElement("span");id.className="mono";id.textContent=c.id;
+    b.append(img,id,document.createTextNode(c.title));
+    b.setAttribute("aria-label",c.id+" "+c.title+" "+c.application);setActive(b,!!current&&current.id===c.id);
+    b.onclick=()=>{select(c.id);$("browser").close()};
+    area.appendChild(b);
+  }
+  $("browser").scrollTop=0;
+}
+function reset(){
+  for(const id of ["file","sheet","x","y","details","figure"])$(id).value="";
+  select("I01",2);language("matlab");
+}
+async function copyText(){
+  let ok=false;
+  try{
+    await navigator.clipboard.writeText($("prompt").value);ok=true;
+  }catch(e){
+    $("prompt").focus();$("prompt").select();
+    try{ok=document.execCommand("copy")}catch(ignored){}
+  }
+  $("copyStatus").textContent=ok?"已复制":"文字已选中，请按 Ctrl+C";
+}
+for(const [id,label] of quick){
+  const b=document.createElement("button");b.textContent=label;b.dataset.id=id;
+  b.onclick=()=>select(id,id==="I01"?2:undefined);$("quick").appendChild(b);
+}
+addOption($("cat"),"全部类别","");
+for(const [k,cat] of new Map(charts.map(c=>[c.id[0],c.cat])))addOption($("cat"),k+" · "+cat,k);
+addOption($("palette"),"按论文和数据选择","");
+for(const p of palettes)addOption($("palette"),p.name+" · "+p.id,p.id);
+$("browse").onclick=()=>{$("search").value="";$("cat").value="";filterCharts();$("browser").showModal();$("search").focus()};
+$("search").oninput=()=>{clearTimeout(timer);timer=setTimeout(filterCharts,100)};
+$("search").onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing){clearTimeout(timer);filterCharts();if($("browserGrid").children.length===1)$("browserGrid").firstElementChild.click()}};
+$("cat").onchange=filterCharts;
+$("scenario").onchange=()=>preview();
+$("palette").onchange=showPalette;
+$("copy").onclick=copyText;
+$("helpOpen").onclick=()=>$("help").showModal();
+$("reset").onclick=reset;
+for(const b of document.querySelectorAll("[data-close]"))b.onclick=()=>$(b.dataset.close).close();
+for(const b of $("engine").children)b.onclick=()=>language(b.dataset.lang);
+for(const el of document.querySelectorAll("#right input,#details"))el.oninput=updatePrompt;
+window.addEventListener("resize",updatePrompt);
+reset();
+const [startChart,startCase]=location.hash.slice(1).toUpperCase().split("/");
+if(byId(startChart)){
+  const n=Number(startCase);
+  select(startChart,Number.isInteger(n)&&n>0&&n<=byId(startChart).cases.length?n:undefined);
+}
+</script>
+</body>
+</html>

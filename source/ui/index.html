@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>科研绘图图册 · Plot Atlas 04</title>
+<style>{{CSS}}
+{{STUDIOCSS}}</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2.5 2.95 6.1 6.65.96-4.8 4.67 1.13 6.62L12 17.72l-5.93 3.13 1.13-6.62-4.8-4.67 6.65-.96Z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M4 15v5h16v-5M12 3v13m-5-5 5 5 5-5"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M3 15v6h6M21 15v6h-6"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16H3V3h13v1"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1zM12 6v14"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+<symbol id="i-style" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v17h18M6 14l5-6 4 3 6-7"/><circle cx="11" cy="8" r="1.4"/><circle cx="15" cy="11" r="1.4"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h1M3 12h1M3 19h1"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M13 4h7v7M11 13l9-9M10 5H4v15h15v-6"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="m7 6-5 6 5 6M17 6l5 6-5 6M14 3l-4 18"/></symbol>
+<symbol id="i-reload" viewBox="0 0 24 24"><path d="M3 3v6h6M3 9a9 9 0 1 1 2 8"/></symbol>
+</svg>
+<header class="site"><div class="rail head">
+<button class="brand" id="brand" title="返回图册首页"><svg width="40" height="40" viewBox="0 0 42 42" fill="none"><rect width="42" height="42" rx="11" fill="#173D68"/><path d="M7 29.5 14 26 20.5 12 27 19 35 9" stroke="#92C5DE" stroke-width="2.3" stroke-linejoin="round"/><path d="M7 18 14 13 20.5 23 27 25 35 31" stroke="#F4A582" stroke-width="2.2" stroke-dasharray="4 2"/><circle cx="20.5" cy="12" r="3" fill="#fff"/><circle cx="27" cy="25" r="2.3" fill="#fff"/></svg><span><strong>科研绘图图册</strong><small>PLOT ATLAS <b>04</b></small></span></button>
+<nav><button id="home" class="navbtn on" data-i="grid">图形库</button><button id="studioBtn" class="navbtn" data-i="style">折线工作台</button><button id="colorsBtn" class="navbtn"><svg width="21" height="19" viewBox="0 0 21 19" aria-hidden="true"><rect x="0" y="3" width="6" height="13" rx="1.2" fill="#2166AC"/><rect x="7.5" y="3" width="6" height="13" rx="1.2" fill="#F4A582"/><rect x="15" y="3" width="6" height="13" rx="1.2" fill="#B2182B"/></svg>配色库</button><button id="starred" class="navbtn" data-i="star">收藏 <span id="favN">0</span></button></nav>
+<div class="siteEnd"><button id="guide" class="plain" aria-label="使用指南" data-i="book">使用指南</button><span class="offline"><i></i> 离线可用</span></div>
+</div></header>
+<div class="rail shell" id="gallery">
+<aside class="side">
+<div class="navHd">图形分类 <span>11</span></div><div id="sidenav"></div>
+<div class="line"></div>
+<button class="paletteEntry" id="paletteEntry"><span class="cardName">参考配色 <svg class="ico"><use href="#i-next"/></svg></span><span id="sideColors"></span><span>14 组色卡  ·  102 个色位</span></button>
+<div class="sideFoot">两种语言共用 CSV<br>所有示例均使用合成数据</div>
+</aside>
+<main>
+<div class="heading"><div><div class="over">RESEARCH PLOT LIBRARY</div><h1 id="headline">全部图形</h1><div class="totals" id="totals">11 类 <i></i> 268 种图形 <i></i> 1041 个数据实例</div></div>
+<div class="langWrap"><span>预览与代码</span><div class="seg" id="lang"><button data-lang="matlab">MATLAB</button><button data-lang="python">Python</button></div></div>
+</div>
+<div class="mobileOnly"><select id="categories" aria-label="图形分类"></select></div>
+<div class="searchrow"><label class="search"><svg class="ico"><use href="#i-search"/></svg><input id="search" type="search" autocomplete="off" placeholder="搜索图号、图名或用途，如 A07、雷达、均值区间" aria-label="搜索图形"><kbd>/</kbd></label>
+<select id="byPalette" aria-label="按实例配色筛选"><option value="">全部配色</option></select>
+<select id="sorting" aria-label="排序方式"><option value="best">精选排序</option><option value="id">按分类编号</option><option value="abc">按英文名称</option></select>
+<div class="seg view" id="view"><button data-view="type" title="每种图形显示一张代表图">按图形</button><button data-view="case" title="展开全部场景">按实例</button></div>
+</div>
+<div class="filters" id="tags"></div>
+<div class="resultBar"><div id="summary" role="status"></div><button id="reset" class="textbutton" data-i="reload">清除筛选</button><div class="flex"></div><div id="topPager" class="pager small"></div></div>
+<div id="cards" class="cards"></div>
+<div id="pager" class="pager"></div>
+<footer><span>Plot Atlas 04 · 合成数据仅作绘图演示</span><span>预览由 MATLAB R2024a 与 Matplotlib 实际生成</span></footer>
+</main>
+</div>
+<section id="lab" class="rail" hidden></section>
+<dialog id="detail"><div class="modalTop"><div><div id="crumb"></div><h2 id="detailTitle"></h2></div>
+<div class="toolbar"><button class="icon" id="detailStar" title="收藏" data-i="star" aria-label="收藏"></button><button class="icon" id="prevChart" title="上一张" data-i="back" aria-label="上一张"></button><button class="icon" id="nextChart" title="下一张" data-i="next" aria-label="下一张"></button><button class="icon" id="detailClose" title="关闭" data-i="x" aria-label="关闭详情"></button></div>
+</div><div class="detailBody"><div id="preview"></div><div id="settings"></div></div></dialog>
+<dialog id="large"><button data-i="x" class="icon" title="关闭" aria-label="关闭大图"></button><img alt="放大预览"></dialog>
+<dialog id="guideDialog" class="article"><div class="modalTop"><h2>使用指南</h2><button class="icon" title="关闭" data-i="x" aria-label="关闭指南"></button></div>
+<section>
+<h3>挑一张图</h3><p>从分类或标签进入，按 <kbd>/</kbd> 搜索中文名、英文名、图形 ID、应用或实例名。「按实例」展开所有场景。打开详情可用左右方向键切换，按 Esc 关闭。收藏保存在当前浏览器，移动 HTML 后可能需要重新收藏。</p>
+<h3>用 MATLAB 或 Python 复现</h3><p>选择场景，再下载独立代码。文件自带同类型的全部演示数据，默认运行当前场景。MATLAB 请保留文件名，打开后点击运行，或在当前文件夹调用函数。Python 版本需要 NumPy、SciPy、Matplotlib。运行下载的脚本可导出 PDF 或可编辑的 MATLAB 图窗。</p>
+<pre>f = atlas_zoom_dual(1,'balance',[],'result.pdf');
+python atlas_zoom_dual.py --case 1 --palette balance -o result.pdf</pre>
+<h3>换成自己的数据</h3><p>在详情的「数据」里下载 CSV，按列名、单位和分组替换。普通多源折线使用首列时间、其后各列信号。回归、删失和概率图的列定义不同，请先看各图说明。不要把模拟数据或演示指标当作实验结论。</p>
+<pre>atlas_zoom_dual(1,'fusion','my.csv','result.fig');
+python atlas_zoom_dual.py --data my.csv -o result.svg</pre>
+<h3>按配色选图</h3><p>在「配色库」点色块复制 HEX，或复制整组 MATLAB 与 Python 数值。14 组色卡保留参考图顺序，另提供一组 12 路组合。折线优先模式把深浅或不同色相交错排列。热图及有序渐变仍沿预设色带插值。选择配色筛选会匹配实际使用该方案的实例。</p><h3>局部放大与标注</h3><p>折线工作台可以导入本地 CSV，逐条设置颜色、线型、标记，在主图拖选放大范围，单击数据点加标注。点「保存工程」会把数据和样式写入本地 JSON 文件，之后可点「打开工程」恢复。切换场景或刷新页面前请先保存。工作台导出的是当前工作台图形的独立代码，与图形库的统计和分析模板分开。不要把含有私有数据的导出脚本发给未经授权的人。</p>
+<h3>离线使用与出图</h3><p>本地页面读取同级 previews 文件夹中的 PNG。数据和代码可离线下载。完整 FIG 和 PDF 可在 GitHub 版本页按包下载。在双语脚本里设置字体、画幅和分辨率，默认白底，黑色标题、刻度与四边框。请根据目标期刊的最终版面复核字号和线宽。建议用近期版本的 Edge、Chrome、Firefox 或 Safari 打开。外部链接仅在点击后访问。</p>
+</section></dialog>
+<dialog id="paletteDialog" aria-labelledby="colorTitle">
+<div class="modalTop"><div><div class="over">COLOUR REFERENCE</div><h2 id="colorTitle">配色库</h2></div><div class="toolbar"><div class="seg solid" id="colorOrder"><button data-order="raw">截图原序</button><button data-order="colors">折线优先</button></div><button id="colorsClose" class="icon" data-i="x" aria-label="关闭配色库"></button></div></div>
+<div class="colorIntro">7 张参考图 · 14 组配色 · 102 个色位。点色块复制 HEX，也可以复制整组代码或套用到折线工作台。最后一组将两排颜色组合成 12 路。</div>
+<div id="colorCards"></div>
+</dialog>
+<dialog id="codeDialog" class="article"><div class="modalTop"><h2 id="codeTitle">独立代码</h2><div class="toolbar"><button id="copyAll" class="plain" data-i="copy">复制</button><button id="codeSave" class="primary" data-i="download">下载</button><button id="codeClose" data-i="x" class="icon" aria-label="关闭源代码"></button></div></div><pre id="sourceBox" tabindex="0"></pre></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script id="indexData" type="application/json">{{INDEX}}</script>
+<script>
+'use strict';
+{{JS}}
+const PY_BODY={{LABPY}};
+const MATLAB_BODY={{LABMAT}};
+{{STUDIO}}
+window.addEventListener('DOMContentLoaded',init,{once:true});
+</script>
+{{PAYLOAD}}
+</body>
+</html>

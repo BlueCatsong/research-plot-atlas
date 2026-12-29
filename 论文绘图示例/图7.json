@@ -1,0 +1,35 @@
+{
+  "figure": "Fig07",
+  "template": "D12",
+  "case": 6,
+  "engine": "both",
+  "width_mm": 182,
+  "dpi": 600,
+  "demo": true,
+  "source": "data/演示指标评分.csv",
+  "columns": [
+    "精度得分",
+    "召回得分",
+    "速度得分",
+    "鲁棒得分",
+    "能效得分",
+    "稳定得分"
+  ],
+  "labels": [
+    "Precision",
+    "Recall",
+    "Speed",
+    "Robustness",
+    "Efficiency",
+    "Stability"
+  ],
+  "title": "Benchmark scores on a common 0–1 scale",
+  "palette": "fusion",
+  "options": {
+    "names": [
+      "Baseline",
+      "Model A",
+      "Model B"
+    ]
+  }
+}

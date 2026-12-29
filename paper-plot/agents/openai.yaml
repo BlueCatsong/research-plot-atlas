@@ -1,0 +1,4 @@
+interface:
+  display_name: "论文绘图助手"
+  short_description: "调用本地科研图册，用真实实验数据生成可复现的 MATLAB 或 Python 论文图"
+  default_prompt: "请用 $paper-plot 按本论文项目的实验数据选择模板并生成可编辑论文图。"
