@@ -21,7 +21,10 @@ def scale_chart(source, target, mm=182, pad_mm=0):
     reader = PdfReader(src)
     if len(reader.pages) != 1:
         raise ValueError('Expected a single figure page')
-    page = reader.pages[0]
+    # pypdf 7 requires a writer-owned page before editing the content stream.
+    # Copy first so the transformation also works on pypdf 5 and 6.
+    doc = PdfWriter()
+    page = doc.add_page(reader.pages[0])
     if page.rotation:
         page.transfer_rotation_to_content()
     # Expand all page boxes around the vector content. This retains labels even when
@@ -36,8 +39,6 @@ def scale_chart(source, target, mm=182, pad_mm=0):
         edges = (0, 0, mm * 72 / 25.4, float(box.height) + pad * 2)
         for field in ('mediabox', 'cropbox', 'bleedbox', 'trimbox', 'artbox'):
             setattr(page, field, RectangleObject(edges))
-    doc = PdfWriter()
-    doc.add_page(page)
     dest.parent.mkdir(parents=True, exist_ok=True)
     with dest.open('xb') as stream:
         doc.write(stream)

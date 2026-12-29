@@ -6,8 +6,8 @@
 
 | 文件 | 适用场景 | 文件数 | 大小 |
 |---|---|---:|---:|
-| `Research_Plot_Template_Library_v4.zip` | 离线浏览、双语脚本、完整 PNG、FIG、单图 PDF、51 页速查和单文件图册 | 5,782 | 583.3 MB |
-| `Research_Plot_MATLAB_v4.zip` | 只用 MATLAB 选图、载入数据、二次编辑原始 FIG | 3,418 | 196.1 MB |
+| `Research_Plot_Template_Library_v4.0.0.zip` | 离线浏览、双语脚本、完整 PNG、FIG、单图 PDF、51 页速查和单文件图册 | 5,782 | 583.3 MB |
+| `Research_Plot_MATLAB_v4.0.0.zip` | 只用 MATLAB 选图、载入数据、二次编辑原始 FIG | 3,418 | 196.1 MB |
 
 请把压缩包解压到**新建的空目录**。两包使用同名顶层文件夹。请勿覆盖自己的工作副本。
 
@@ -22,11 +22,11 @@
 在仓库根目录运行以下命令。文件路径换为实际下载位置。Python 3.11 及以上即可，无第三方依赖。
 
 ```shell
-python tools/verify_download.py --deep Research_Plot_Template_Library_v4.zip
-python tools/verify_download.py --deep Research_Plot_MATLAB_v4.zip
+python tools/verify_download.py --deep Research_Plot_Template_Library_v4.0.0.zip
+python tools/verify_download.py --deep Research_Plot_MATLAB_v4.0.0.zip
 ```
 
-校验程序读取仓库中的 [SHA256SUMS.txt](SHA256SUMS.txt)，检查下载文件名、SHA-256 和包内文件数。`--deep` 还会逐个核对压缩包内文件的 CRC。校验失败时请停止解压，重新下载。仅使用 MATLAB 的电脑也可以在 PowerShell 中执行 `Get-FileHash -Algorithm SHA256 .\Research_Plot_MATLAB_v4.zip`，对照清单核实。
+校验程序读取仓库中的 [SHA256SUMS.txt](SHA256SUMS.txt)，检查下载文件名、SHA-256 和包内文件数。`--deep` 还会逐个核对压缩包内文件的 CRC。校验失败时请停止解压，重新下载。仅使用 MATLAB 的电脑也可以在 PowerShell 中执行 `Get-FileHash -Algorithm SHA256 .\Research_Plot_MATLAB_v4.0.0.zip`，对照清单核实。
 
 ## 数据与使用范围
 

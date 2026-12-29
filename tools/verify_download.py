@@ -9,8 +9,8 @@ from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[1]
 COUNTS = {
-    "Research_Plot_Template_Library_v4.zip": 5782,
-    "Research_Plot_MATLAB_v4.zip": 3418,
+    "Research_Plot_Template_Library_v4.0.0.zip": 5782,
+    "Research_Plot_MATLAB_v4.0.0.zip": 3418,
 }
 
 
