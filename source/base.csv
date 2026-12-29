@@ -1,0 +1,135 @@
+﻿category,category_cn,chart_id,chart_cn,chart_en,application,style_count,standalone_code,data,reference_urls
+A,类别比较与排名,bar,普通柱状图,Bar chart,方法总体指标比较,4,standalone/bar.py,example_data/bar.npz,https://matplotlib.org/stable/gallery/; https://www.mathworks.com/help/matlab/creating_plots/types-of-matlab-plots.html
+A,类别比较与排名,grouped_bar,分组柱状图,Grouped bar chart,不同负载/工况的多方法比较,4,standalone/grouped_bar.py,example_data/grouped_bar.npz,https://matplotlib.org/stable/gallery/; https://github.com/piermorel/gramm
+A,类别比较与排名,stacked_bar,堆叠柱状图,Stacked bar chart,各阶段耗时组成,4,standalone/stacked_bar.py,example_data/stacked_bar.npz,https://matplotlib.org/stable/gallery/; https://python-graph-gallery.com/all-charts/
+A,类别比较与排名,horizontal_bar,横向柱状图,Horizontal bar chart,长标签的算法排名,4,standalone/horizontal_bar.py,example_data/horizontal_bar.npz,https://matplotlib.org/stable/gallery/; https://python-graph-gallery.com/all-charts/
+A,类别比较与排名,error_bar,误差棒柱状图,Bar chart with error bars,均值和标准差（明确误差定义）,4,standalone/error_bar.py,example_data/error_bar.npz,https://matplotlib.org/stable/gallery/; https://seaborn.pydata.org/examples/
+A,类别比较与排名,lollipop,棒棒糖图,Lollipop chart,性能排序和特征重要性,4,standalone/lollipop.py,example_data/lollipop.npz,https://python-graph-gallery.com/all-charts/; https://github.com/Kkkakania/matlab-scientific-figures
+A,类别比较与排名,dumbbell,哑铃图,Dumbbell chart,改进前后同一对象对比,4,standalone/dumbbell.py,example_data/dumbbell.npz,https://python-graph-gallery.com/all-charts/; https://github.com/Kkkakania/matlab-scientific-figures
+A,类别比较与排名,waterfall,瀑布图,Waterfall chart,累计贡献与增减变化,4,standalone/waterfall.py,example_data/waterfall.npz,https://python-graph-gallery.com/all-charts/; https://github.com/Kkkakania/matlab-scientific-figures
+A,类别比较与排名,diverging_bar,发散柱状图,Diverging bar chart,正负误差与增减,4,standalone/diverging_bar.py,example_data/diverging_bar.npz,https://python-graph-gallery.com/all-charts/; https://matplotlib.org/stable/gallery/
+A,类别比较与排名,dot_interval,点区间图,Dot and interval plot,点估计及95%区间,4,standalone/dot_interval.py,example_data/dot_interval.npz,https://seaborn.pydata.org/examples/; https://github.com/rougier/scientific-visualization-book
+A,类别比较与排名,bullet,子弹图,Bullet chart,目标与实测指标对照,4,standalone/bullet.py,example_data/bullet.npz,https://python-graph-gallery.com/all-charts/; https://matplotlib.org/stable/gallery/
+A,类别比较与排名,percent_stacked,百分比堆叠柱状图,100% stacked bar,比例构成对比,4,standalone/percent_stacked.py,example_data/percent_stacked.npz,https://python-graph-gallery.com/all-charts/; https://matplotlib.org/stable/gallery/
+A,类别比较与排名,butterfly,蝴蝶图,Butterfly chart,两个群体的对称比较,4,standalone/butterfly.py,example_data/butterfly.npz,https://github.com/Kkkakania/matlab-scientific-figures; https://python-graph-gallery.com/all-charts/
+A,类别比较与排名,pareto_chart,帕累托累计贡献图,Pareto chart,故障原因的频数和累计贡献,4,standalone/pareto_chart.py,example_data/pareto_chart.npz,https://www.mathworks.com/help/matlab/creating_plots/types-of-matlab-plots.html; https://matplotlib.org/stable/gallery/
+A,类别比较与排名,slope,斜率图,Slopegraph,条件切换后的指标排序变化,4,standalone/slope.py,example_data/slope.npz,https://python-graph-gallery.com/all-charts/; https://github.com/Kkkakania/matlab-scientific-figures
+B,曲线、时序与轨迹,multiline,多组折线图,Multi-line plot,多个算法变化趋势,4,standalone/multiline.py,example_data/multiline.npz,https://github.com/garrettj403/SciencePlots/wiki/Gallery; https://matplotlib.org/stable/gallery/
+B,曲线、时序与轨迹,function_curve,函数曲线图,Function curve,解析物理模型曲线,4,standalone/function_curve.py,example_data/function_curve.npz,https://github.com/rougier/scientific-visualization-book; https://matplotlib.org/stable/gallery/
+B,曲线、时序与轨迹,marker_line,带标记折线图,Line with markers,离散试验点趋势,4,standalone/marker_line.py,example_data/marker_line.npz,https://github.com/garrettj403/SciencePlots/wiki/Gallery; https://matplotlib.org/stable/gallery/
+B,曲线、时序与轨迹,confidence_band,置信区间曲线图,Confidence band,重复试验均值与置信区间,4,standalone/confidence_band.py,example_data/confidence_band.npz,https://github.com/raacampbell/shadedErrorBar; https://matplotlib.org/stable/gallery/
+B,曲线、时序与轨迹,inset_zoom,局部放大图,Inset zoom,碰撞瞬时或局部差异,4,standalone/inset_zoom.py,example_data/inset_zoom.npz,https://matplotlib.org/stable/gallery/; https://github.com/Kkkakania/matlab-scientific-figures
+B,曲线、时序与轨迹,area,面积图,Area chart,累积量或包络,4,standalone/area.py,example_data/area.npz,https://python-graph-gallery.com/all-charts/; https://matplotlib.org/stable/gallery/
+B,曲线、时序与轨迹,step_plot,阶梯图,Step plot,控制指令和离散状态,4,standalone/step_plot.py,example_data/step_plot.npz,https://matplotlib.org/stable/gallery/; https://www.mathworks.com/help/matlab/creating_plots/types-of-matlab-plots.html
+B,曲线、时序与轨迹,stacked_timeseries,多通道堆叠时序,Stacked time series,六关节信号对齐对比,4,standalone/stacked_timeseries.py,example_data/stacked_timeseries.npz,https://github.com/Kkkakania/matlab-scientific-figures; https://matplotlib.org/stable/gallery/
+B,曲线、时序与轨迹,dual_axis,双纵坐标图,Dual-axis plot,不同单位同步变量（需标清）,4,standalone/dual_axis.py,example_data/dual_axis.npz,https://matplotlib.org/stable/gallery/; https://www.mathworks.com/help/matlab/creating_plots/types-of-matlab-plots.html
+B,曲线、时序与轨迹,semilog,半对数曲线,Semilog plot,泄漏和收敛,4,standalone/semilog.py,example_data/semilog.npz,https://github.com/garrettj403/SciencePlots/wiki/Gallery; https://matplotlib.org/stable/gallery/
+B,曲线、时序与轨迹,loglog,双对数曲线,Log-log plot,幂律拟合,4,standalone/loglog.py,example_data/loglog.npz,https://github.com/garrettj403/SciencePlots/wiki/Gallery; https://matplotlib.org/stable/gallery/
+B,曲线、时序与轨迹,fan_chart,扇形区间图,Uncertainty fan chart,预测分位数区间,4,standalone/fan_chart.py,example_data/fan_chart.npz,https://github.com/Kkkakania/matlab-scientific-figures; https://python-graph-gallery.com/all-charts/
+B,曲线、时序与轨迹,residual_curve,残差时序图,Residual time series,预测偏差随时间,4,standalone/residual_curve.py,example_data/residual_curve.npz,https://matplotlib.org/stable/gallery/; https://github.com/rougier/scientific-visualization-book
+B,曲线、时序与轨迹,trajectory2d,二维轨迹对比图,2D trajectory,参考与跟踪路径,4,standalone/trajectory2d.py,example_data/trajectory2d.npz,https://www.mathworks.com/help/matlab/creating_plots/types-of-matlab-plots.html; https://matplotlib.org/stable/gallery/
+B,曲线、时序与轨迹,rolling_trend,平滑趋势和原始信号,Rolling trend,噪声与缓慢趋势,4,standalone/rolling_trend.py,example_data/rolling_trend.npz,https://matplotlib.org/stable/gallery/; https://python-graph-gallery.com/all-charts/
+B,曲线、时序与轨迹,event_raster,事件栅格图,Event raster,重复事件触发时刻,4,standalone/event_raster.py,example_data/event_raster.npz,https://matplotlib.org/stable/gallery/; https://github.com/rougier/scientific-visualization-book
+B,曲线、时序与轨迹,autocorrelation,自相关图,Autocorrelation plot,序列周期及依赖,4,standalone/autocorrelation.py,example_data/autocorrelation.npz,https://matplotlib.org/stable/gallery/; https://docs.scipy.org/doc/scipy/reference/signal.html
+B,曲线、时序与轨迹,broken_axis,断轴曲线图,Broken-axis line plot,明确分隔的量级区间,4,standalone/broken_axis.py,example_data/broken_axis.npz,https://matplotlib.org/stable/gallery/; https://github.com/rougier/scientific-visualization-book
+C,分布与统计推断,box,箱线图,Box plot,中位数和四分位数,4,standalone/box.py,example_data/box.npz,https://seaborn.pydata.org/examples/; https://matplotlib.org/stable/gallery/
+C,分布与统计推断,grouped_box,分组箱线图,Grouped box plot,方法×工况分布,4,standalone/grouped_box.py,example_data/grouped_box.npz,https://seaborn.pydata.org/examples/; https://github.com/piermorel/gramm
+C,分布与统计推断,box_jitter,箱线图与散点,Box + jitter,显示小样本原始观测,4,standalone/box_jitter.py,example_data/box_jitter.npz,https://seaborn.pydata.org/examples/; https://github.com/raacampbell/notBoxPlot
+C,分布与统计推断,violin,小提琴图,Violin plot,展示概率密度,4,standalone/violin.py,example_data/violin.npz,https://github.com/bastibe/Violinplot-Matlab; https://seaborn.pydata.org/examples/
+C,分布与统计推断,half_violin,半小提琴图,Half violin plot,紧凑分布比较,4,standalone/half_violin.py,example_data/half_violin.npz,https://github.com/RainCloudPlots/RainCloudPlots; https://seaborn.pydata.org/examples/
+C,分布与统计推断,raincloud,雨云图,Raincloud plot,密度、分位数和原始点,4,standalone/raincloud.py,example_data/raincloud.npz,https://github.com/RainCloudPlots/RainCloudPlots; https://python-graph-gallery.com/all-charts/
+C,分布与统计推断,boxen,箱增强图,Boxen plot,大样本多层分位数,4,standalone/boxen.py,example_data/boxen.npz,https://seaborn.pydata.org/examples/
+C,分布与统计推断,beeswarm,蜂群图,Beeswarm plot,避免原始点遮挡,4,standalone/beeswarm.py,example_data/beeswarm.npz,https://seaborn.pydata.org/examples/
+C,分布与统计推断,ridgeline,山脊图,Ridgeline plot,多工况分布变化,4,standalone/ridgeline.py,example_data/ridgeline.npz,https://seaborn.pydata.org/examples/; https://python-graph-gallery.com/all-charts/
+C,分布与统计推断,kde,核密度图,Kernel density plot,连续分布估计,4,standalone/kde.py,example_data/kde.npz,https://seaborn.pydata.org/examples/; https://matplotlib.org/stable/gallery/
+C,分布与统计推断,ecdf,经验累积分布图,ECDF,误差或延迟累计概率,4,standalone/ecdf.py,example_data/ecdf.npz,https://seaborn.pydata.org/examples/; https://python-graph-gallery.com/all-charts/
+C,分布与统计推断,paired,配对样本图,Paired plot,同一实验对象前后配对,4,standalone/paired.py,example_data/paired.npz,https://seaborn.pydata.org/examples/; https://python-graph-gallery.com/all-charts/
+C,分布与统计推断,forest,森林图,Forest plot,效应量及95%区间,4,standalone/forest.py,example_data/forest.npz,https://python-graph-gallery.com/all-charts/; https://github.com/Kkkakania/matlab-scientific-figures
+C,分布与统计推断,qq,Q-Q 图,Q-Q plot,正态性可视检查,4,standalone/qq.py,example_data/qq.npz,https://matplotlib.org/stable/gallery/; https://seaborn.pydata.org/examples/
+C,分布与统计推断,histogram,直方图,Histogram,频数分布,4,standalone/histogram.py,example_data/histogram.npz,https://matplotlib.org/stable/gallery/; https://seaborn.pydata.org/examples/
+C,分布与统计推断,hist_kde,直方图与密度曲线,Histogram + KDE,密度形状与样本分布,4,standalone/hist_kde.py,example_data/hist_kde.npz,https://seaborn.pydata.org/examples/; https://python-graph-gallery.com/all-charts/
+C,分布与统计推断,rug,地毯密度图,Rug density,展示样本位置及密度,4,standalone/rug.py,example_data/rug.npz,https://seaborn.pydata.org/examples/
+C,分布与统计推断,survival,经验生存曲线,Empirical survival,无删失寿命/超过阈值概率,4,standalone/survival.py,example_data/survival.npz,https://matplotlib.org/stable/gallery/; https://seaborn.pydata.org/examples/
+C,分布与统计推断,mean_sd,均值标准差与原始点,Mean + SD + points,高可读小样本比较,4,standalone/mean_sd.py,example_data/mean_sd.npz,https://github.com/raacampbell/notBoxPlot; https://seaborn.pydata.org/examples/
+C,分布与统计推断,significance,带统计显著性标注箱线图,Annotated box plot,预定义双组检验及p值,4,standalone/significance.py,example_data/significance.npz,https://github.com/trevismd/statannotations; https://seaborn.pydata.org/examples/
+D,相关、矩阵与多变量,scatter,散点图,Scatter plot,两个物理量关联,4,standalone/scatter.py,example_data/scatter.npz,https://matplotlib.org/stable/gallery/; https://seaborn.pydata.org/examples/
+D,相关、矩阵与多变量,regression,回归拟合图,Regression plot,实验与模型线性趋势,4,standalone/regression.py,example_data/regression.npz,https://seaborn.pydata.org/examples/; https://github.com/rougier/scientific-visualization-book
+D,相关、矩阵与多变量,bubble,气泡图,Bubble chart,三变量关系,4,standalone/bubble.py,example_data/bubble.npz,https://python-graph-gallery.com/all-charts/; https://matplotlib.org/stable/gallery/
+D,相关、矩阵与多变量,density_scatter,密度散点图,Density scatter,密集样本着色,4,standalone/density_scatter.py,example_data/density_scatter.npz,https://matplotlib.org/stable/gallery/; https://python-graph-gallery.com/all-charts/
+D,相关、矩阵与多变量,hexbin,六边形密度图,Hexbin plot,大规模点云密度,4,standalone/hexbin.py,example_data/hexbin.npz,https://matplotlib.org/stable/gallery/
+D,相关、矩阵与多变量,joint,边缘分布散点图,Joint plot,相关及边缘分布,4,standalone/joint.py,example_data/joint.npz,https://seaborn.pydata.org/examples/; https://github.com/rougier/scientific-visualization-book
+D,相关、矩阵与多变量,pairplot,散点矩阵图,Pair plot,多特征联合分布,4,standalone/pairplot.py,example_data/pairplot.npz,https://seaborn.pydata.org/examples/
+D,相关、矩阵与多变量,correlation,相关性热图,Correlation heatmap,特征相关性,4,standalone/correlation.py,example_data/correlation.npz,https://seaborn.pydata.org/examples/; https://github.com/slandarer/matlab-special-heatmap
+D,相关、矩阵与多变量,clustermap,聚类热图,Cluster map,行列层次聚类,4,standalone/clustermap.py,example_data/clustermap.npz,https://seaborn.pydata.org/examples/; https://github.com/slandarer/matlab-special-heatmap
+D,相关、矩阵与多变量,triangular_heatmap,三角矩阵热图,Triangular heatmap,去除对称重复信息,4,standalone/triangular_heatmap.py,example_data/triangular_heatmap.npz,https://github.com/slandarer/matlab-special-heatmap; https://seaborn.pydata.org/examples/
+D,相关、矩阵与多变量,bubble_corr,气泡相关矩阵,Bubble correlogram,大小和颜色编码相关性,4,standalone/bubble_corr.py,example_data/bubble_corr.npz,https://github.com/slandarer/matlab-special-heatmap; https://python-graph-gallery.com/all-charts/
+D,相关、矩阵与多变量,radar,雷达图,Radar chart,多指标概要（同向归一化）,4,standalone/radar.py,example_data/radar.npz,https://github.com/NewGuy012/spider_plot; https://matplotlib.org/stable/gallery/
+D,相关、矩阵与多变量,parallel,平行坐标,Parallel coordinates,多目标方案比较,4,standalone/parallel.py,example_data/parallel.npz,https://github.com/Kkkakania/matlab-scientific-figures; https://python-graph-gallery.com/all-charts/
+D,相关、矩阵与多变量,bland_altman,Bland–Altman一致性图,Bland–Altman plot,测量差异与一致性界限,4,standalone/bland_altman.py,example_data/bland_altman.npz,https://github.com/Kkkakania/matlab-scientific-figures; https://matplotlib.org/stable/gallery/
+D,相关、矩阵与多变量,ternary,三元相图,Ternary plot,三组分比例,4,standalone/ternary.py,example_data/ternary.npz,https://python-graph-gallery.com/all-charts/; https://github.com/Kkkakania/matlab-scientific-figures
+D,相关、矩阵与多变量,matrix_heatmap,矩阵热图,Matrix heatmap,工况×参数性能矩阵,4,standalone/matrix_heatmap.py,example_data/matrix_heatmap.npz,https://seaborn.pydata.org/examples/; https://matplotlib.org/stable/gallery/
+D,相关、矩阵与多变量,density_contour,二维密度等高线,2D KDE contour,二维概率密度,4,standalone/density_contour.py,example_data/density_contour.npz,https://seaborn.pydata.org/examples/; https://matplotlib.org/stable/gallery/
+D,相关、矩阵与多变量,hist2d,二维直方图,2D histogram,二维样本计数,4,standalone/hist2d.py,example_data/hist2d.npz,https://matplotlib.org/stable/gallery/; https://seaborn.pydata.org/examples/
+D,相关、矩阵与多变量,binned_scatter,分箱散点图,Binned scatter,降低噪声展示统计趋势,4,standalone/binned_scatter.py,example_data/binned_scatter.npz,https://matplotlib.org/stable/gallery/; https://seaborn.pydata.org/examples/
+D,相关、矩阵与多变量,marginal_box,散点和边缘箱线图,Joint scatter with boxplots,联合关系及边缘四分位数,4,standalone/marginal_box.py,example_data/marginal_box.npz,https://github.com/rougier/scientific-visualization-book; https://seaborn.pydata.org/examples/
+E,机器学习与模型评价,roc,ROC曲线,ROC curve,二分类接收者工作特征,4,standalone/roc.py,example_data/roc.npz,https://scikit-learn.org/stable/auto_examples/index.html
+E,机器学习与模型评价,pr,PR曲线,Precision–recall curve,不平衡分类评估,4,standalone/pr.py,example_data/pr.npz,https://scikit-learn.org/stable/auto_examples/index.html
+E,机器学习与模型评价,confusion,混淆矩阵,Confusion matrix,分类错误模式,4,standalone/confusion.py,example_data/confusion.npz,https://scikit-learn.org/stable/auto_examples/index.html; https://seaborn.pydata.org/examples/
+E,机器学习与模型评价,loss,训练与验证损失曲线,Training loss,训练过程,4,standalone/loss.py,example_data/loss.npz,https://matplotlib.org/stable/gallery/; https://scikit-learn.org/stable/auto_examples/index.html
+E,机器学习与模型评价,learning,学习曲线,Learning curve,样本量与泛化性能,4,standalone/learning.py,example_data/learning.npz,https://scikit-learn.org/stable/auto_examples/index.html
+E,机器学习与模型评价,tsne,t-SNE 特征分布,t-SNE embedding,高维特征可视化,4,standalone/tsne.py,example_data/tsne.npz,https://scikit-learn.org/stable/auto_examples/index.html
+E,机器学习与模型评价,umap,UMAP 嵌入可视化,UMAP embedding,二维坐标展示；示例为模拟嵌入,4,standalone/umap.py,example_data/umap.npz,https://github.com/lmcinnes/umap
+E,机器学习与模型评价,shap,SHAP 特征贡献蜂群图,SHAP beeswarm,线性加性示例的精确独立基线贡献,4,standalone/shap.py,example_data/shap.npz,https://github.com/shap/shap
+E,机器学习与模型评价,feature_importance,特征重要性排名,Feature importance,特征贡献大小,4,standalone/feature_importance.py,example_data/feature_importance.npz,https://scikit-learn.org/stable/auto_examples/index.html; https://python-graph-gallery.com/all-charts/
+E,机器学习与模型评价,feature_corr,特征相关性热图,Feature-correlation matrix,识别特征冗余,4,standalone/feature_corr.py,example_data/feature_corr.npz,https://seaborn.pydata.org/examples/; https://scikit-learn.org/stable/auto_examples/index.html
+E,机器学习与模型评价,calibration,校准曲线,Calibration curve,分类概率可靠性,4,standalone/calibration.py,example_data/calibration.npz,https://scikit-learn.org/stable/auto_examples/index.html
+E,机器学习与模型评价,efficiency,精度—计算量散点图,Accuracy–cost tradeoff,效率与精度权衡,4,standalone/efficiency.py,example_data/efficiency.npz,https://matplotlib.org/stable/gallery/; https://scikit-learn.org/stable/auto_examples/index.html
+E,机器学习与模型评价,threshold_sweep,阈值扫描图,Threshold sweep,选择分类阈值,4,standalone/threshold_sweep.py,example_data/threshold_sweep.npz,https://scikit-learn.org/stable/auto_examples/index.html
+E,机器学习与模型评价,det,DET 曲线,Detection error tradeoff,漏检与误检权衡,4,standalone/det.py,example_data/det.npz,https://scikit-learn.org/stable/auto_examples/index.html
+E,机器学习与模型评价,parity,预测与实测一致性图,Parity plot,回归模型误差,4,standalone/parity.py,example_data/parity.npz,https://matplotlib.org/stable/gallery/; https://scikit-learn.org/stable/auto_examples/index.html
+E,机器学习与模型评价,residual_model,残差与拟合值散点,Residual vs fitted,模型误差诊断,4,standalone/residual_model.py,example_data/residual_model.npz,https://scikit-learn.org/stable/auto_examples/index.html; https://seaborn.pydata.org/examples/
+E,机器学习与模型评价,pca,PCA 得分图,PCA score plot,线性降维与分布,4,standalone/pca.py,example_data/pca.npz,https://scikit-learn.org/stable/auto_examples/index.html
+E,机器学习与模型评价,silhouette,轮廓系数图,Silhouette plot,聚类质量,4,standalone/silhouette.py,example_data/silhouette.npz,https://scikit-learn.org/stable/auto_examples/index.html
+E,机器学习与模型评价,hyperparam,超参数搜索热图,Hyperparameter heatmap,模型调参表现,4,standalone/hyperparam.py,example_data/hyperparam.npz,https://scikit-learn.org/stable/auto_examples/index.html; https://seaborn.pydata.org/examples/
+F,工程、控制与信号,psd,功率谱密度图,Power spectral density,振动信号 Welch PSD,4,standalone/psd.py,example_data/psd.npz,https://docs.scipy.org/doc/scipy/reference/signal.html; https://matplotlib.org/stable/gallery/
+F,工程、控制与信号,fft,傅里叶幅值频谱,FFT amplitude spectrum,故障频率,4,standalone/fft.py,example_data/fft.npz,https://docs.scipy.org/doc/scipy/reference/signal.html; https://www.mathworks.com/help/matlab/creating_plots/types-of-matlab-plots.html
+F,工程、控制与信号,stft,短时傅里叶时频图,STFT spectrogram,瞬时频率变化,4,standalone/stft.py,example_data/stft.npz,https://docs.scipy.org/doc/scipy/reference/signal.html; https://matplotlib.org/stable/gallery/
+F,工程、控制与信号,cwt,连续小波时频图,Morlet scalogram,瞬态时频特征,4,standalone/cwt.py,example_data/cwt.npz,https://docs.scipy.org/doc/scipy/reference/signal.html; https://www.mathworks.com/help/matlab/creating_plots/types-of-matlab-plots.html
+F,工程、控制与信号,step_response,阶跃响应图,Step response,控制动态响应,4,standalone/step_response.py,example_data/step_response.npz,https://docs.scipy.org/doc/scipy/reference/signal.html; https://www.mathworks.com/help/matlab/creating_plots/types-of-matlab-plots.html
+F,工程、控制与信号,bode,伯德图,Bode plot,开环频率响应,4,standalone/bode.py,example_data/bode.npz,https://docs.scipy.org/doc/scipy/reference/signal.html; https://www.mathworks.com/help/matlab/creating_plots/types-of-matlab-plots.html
+F,工程、控制与信号,phase,相平面图,Phase portrait,状态演化与矢量场,4,standalone/phase.py,example_data/phase.npz,https://matplotlib.org/stable/gallery/; https://www.mathworks.com/help/matlab/creating_plots/types-of-matlab-plots.html
+F,工程、控制与信号,surface,三维响应曲面图,3D response surface,多参数响应,4,standalone/surface.py,example_data/surface.npz,https://matplotlib.org/stable/gallery/; https://www.mathworks.com/help/matlab/creating_plots/types-of-matlab-plots.html
+F,工程、控制与信号,trajectory3d,三维轨迹对比,3D trajectory,机械臂空间运动,4,standalone/trajectory3d.py,example_data/trajectory3d.npz,https://matplotlib.org/stable/gallery/; https://www.mathworks.com/help/matlab/creating_plots/types-of-matlab-plots.html
+F,工程、控制与信号,contour,填充等高线图,Filled contour,压力或温度场,4,standalone/contour.py,example_data/contour.npz,https://matplotlib.org/stable/gallery/; https://www.mathworks.com/help/matlab/creating_plots/types-of-matlab-plots.html
+F,工程、控制与信号,quiver,矢量场图,Vector field,流动/位移方向,4,standalone/quiver.py,example_data/quiver.npz,https://matplotlib.org/stable/gallery/; https://www.mathworks.com/help/matlab/creating_plots/types-of-matlab-plots.html
+F,工程、控制与信号,streamline,流线图,Streamline plot,流场可视化,4,standalone/streamline.py,example_data/streamline.npz,https://matplotlib.org/stable/gallery/; https://www.mathworks.com/help/matlab/creating_plots/types-of-matlab-plots.html
+F,工程、控制与信号,waterfall_spectrum,瀑布频谱图,Waterfall spectrum,多工况频谱,4,standalone/waterfall_spectrum.py,example_data/waterfall_spectrum.npz,https://www.mathworks.com/help/matlab/creating_plots/types-of-matlab-plots.html; https://matplotlib.org/stable/gallery/
+F,工程、控制与信号,pareto_front,Pareto 前沿,Pareto front,多目标最小化解,4,standalone/pareto_front.py,example_data/pareto_front.npz,https://matplotlib.org/stable/gallery/; https://github.com/Kkkakania/matlab-scientific-figures
+F,工程、控制与信号,sensitivity,灵敏度分析图,Sensitivity tornado,参数扰动影响,4,standalone/sensitivity.py,example_data/sensitivity.npz,https://matplotlib.org/stable/gallery/; https://python-graph-gallery.com/all-charts/
+F,工程、控制与信号,impulse,脉冲响应图,Impulse response,系统瞬态行为,4,standalone/impulse.py,example_data/impulse.npz,https://docs.scipy.org/doc/scipy/reference/signal.html; https://www.mathworks.com/help/matlab/creating_plots/types-of-matlab-plots.html
+F,工程、控制与信号,nyquist,Nyquist 频率响应,Nyquist plot,频域稳定性分析,4,standalone/nyquist.py,example_data/nyquist.npz,https://docs.scipy.org/doc/scipy/reference/signal.html; https://www.mathworks.com/help/matlab/creating_plots/types-of-matlab-plots.html
+F,工程、控制与信号,root_locus,根轨迹图,Root locus,闭环极点随增益变化,4,standalone/root_locus.py,example_data/root_locus.npz,https://docs.scipy.org/doc/scipy/reference/signal.html; https://www.mathworks.com/help/matlab/creating_plots/types-of-matlab-plots.html
+F,工程、控制与信号,coherence,频域相干图,Coherence spectrum,传感器间频率相关性,4,standalone/coherence.py,example_data/coherence.npz,https://docs.scipy.org/doc/scipy/reference/signal.html
+F,工程、控制与信号,crosscorrelation,互相关延迟图,Cross-correlation,信号时延,4,standalone/crosscorrelation.py,example_data/crosscorrelation.npz,https://docs.scipy.org/doc/scipy/reference/signal.html; https://matplotlib.org/stable/gallery/
+F,工程、控制与信号,hysteresis,滞回回线图,Hysteresis loop,加载卸载滞回,4,standalone/hysteresis.py,example_data/hysteresis.npz,https://matplotlib.org/stable/gallery/; https://www.mathworks.com/help/matlab/creating_plots/types-of-matlab-plots.html
+F,工程、控制与信号,surface_mesh,三维网格图,3D wireframe,响应曲面网格,4,standalone/surface_mesh.py,example_data/surface_mesh.npz,https://matplotlib.org/stable/gallery/; https://www.mathworks.com/help/matlab/creating_plots/types-of-matlab-plots.html
+F,工程、控制与信号,scatter3d,三维散点云,3D scatter cloud,点云/参数空间,4,standalone/scatter3d.py,example_data/scatter3d.npz,https://matplotlib.org/stable/gallery/; https://www.mathworks.com/help/matlab/creating_plots/types-of-matlab-plots.html
+F,工程、控制与信号,polar,极坐标方向图,Polar directional plot,方向性响应,4,standalone/polar.py,example_data/polar.npz,https://matplotlib.org/stable/gallery/; https://www.mathworks.com/help/matlab/creating_plots/types-of-matlab-plots.html
+F,工程、控制与信号,error_field,空间误差等值图,Signed error field,正负预测误差,4,standalone/error_field.py,example_data/error_field.npz,https://matplotlib.org/stable/gallery/; https://www.fabiocrameri.ch/colourmaps/
+G,组成、流程与网络,pie,饼图,Pie chart,少量类别比例,4,standalone/pie.py,example_data/pie.npz,https://matplotlib.org/stable/gallery/; https://python-graph-gallery.com/all-charts/
+G,组成、流程与网络,donut,环形图,Donut chart,类别构成,4,standalone/donut.py,example_data/donut.npz,https://python-graph-gallery.com/all-charts/; https://matplotlib.org/stable/gallery/
+G,组成、流程与网络,treemap,矩形树图,Treemap-like partition,层级构成；固定分组示例,4,standalone/treemap.py,example_data/treemap.npz,https://python-graph-gallery.com/all-charts/
+G,组成、流程与网络,waffle,华夫格图,Waffle chart,百分比网格,4,standalone/waffle.py,example_data/waffle.npz,https://python-graph-gallery.com/all-charts/; https://github.com/Kkkakania/matlab-scientific-figures
+G,组成、流程与网络,sankey,桑基图,Sankey diagram,守恒流量与流程分配,4,standalone/sankey.py,example_data/sankey.npz,https://github.com/slandarer/MATLAB-sankey-plot; https://matplotlib.org/stable/gallery/
+G,组成、流程与网络,chord,弦式关系图,Chord-style network,类别间关系（线宽编码）,4,standalone/chord.py,example_data/chord.npz,https://github.com/slandarer/MATLAB-chord-diagram; https://python-graph-gallery.com/all-charts/
+G,组成、流程与网络,network,节点关系网络图,Node-link diagram,系统组件连接和权重,4,standalone/network.py,example_data/network.npz,https://python-graph-gallery.com/all-charts/; https://matplotlib.org/stable/gallery/
+G,组成、流程与网络,dendrogram,树状聚类图,Dendrogram,层次聚类结构,4,standalone/dendrogram.py,example_data/dendrogram.npz,https://seaborn.pydata.org/examples/; https://github.com/slandarer/matlab-special-heatmap
+G,组成、流程与网络,upset,集合交集图,UpSet-style plot,多条件集合交集计数,4,standalone/upset.py,example_data/upset.npz,https://python-graph-gallery.com/all-charts/
+H,高级复合与扩展,small_multiples,小倍数面板图,Small multiples,多工况共享坐标轴,4,standalone/small_multiples.py,example_data/small_multiples.npz,https://github.com/rougier/scientific-visualization-book; https://matplotlib.org/stable/gallery/
+H,高级复合与扩展,profile_band,测量剖面与区间,Profile with uncertainty,物理剖面与误差区间,4,standalone/profile_band.py,example_data/profile_band.npz,https://github.com/raacampbell/shadedErrorBar; https://github.com/rougier/scientific-visualization-book
+H,高级复合与扩展,spectrum_time_combo,时域与频域组合图,Time–frequency panels,信号响应和频谱联动,4,standalone/spectrum_time_combo.py,example_data/spectrum_time_combo.npz,https://docs.scipy.org/doc/scipy/reference/signal.html; https://github.com/rougier/scientific-visualization-book
+H,高级复合与扩展,interval_timeline,区间事件时间轴,Interval timeline,检测窗口与事件持续时间,4,standalone/interval_timeline.py,example_data/interval_timeline.npz,https://matplotlib.org/stable/gallery/; https://python-graph-gallery.com/all-charts/
+H,高级复合与扩展,calendar_heatmap,日历热图,Calendar heatmap,实验日程和运行次数,4,standalone/calendar_heatmap.py,example_data/calendar_heatmap.npz,https://github.com/Kkkakania/matlab-scientific-figures; https://python-graph-gallery.com/all-charts/
+H,高级复合与扩展,polar_hist,玫瑰直方图,Rose histogram,周期方向分布,4,standalone/polar_hist.py,example_data/polar_hist.npz,https://matplotlib.org/stable/gallery/; https://www.mathworks.com/help/matlab/creating_plots/types-of-matlab-plots.html
+H,高级复合与扩展,contour_surface,等高线投影曲面,Surface with contour projection,三维与二维联合表示,4,standalone/contour_surface.py,example_data/contour_surface.npz,https://matplotlib.org/stable/gallery/; https://www.mathworks.com/help/matlab/creating_plots/types-of-matlab-plots.html
+H,高级复合与扩展,qq_residual,回归诊断多面板,Regression diagnostics,残差、Q-Q、预测一致性,4,standalone/qq_residual.py,example_data/qq_residual.npz,https://seaborn.pydata.org/examples/; https://scikit-learn.org/stable/auto_examples/index.html

@@ -1,0 +1,210 @@
+{
+  "dabest": {
+    "read": "https://raw.githubusercontent.com/ACCLAB/DABEST-python/master/README.md",
+    "sha256": "e5f7a1a4942078653876ba378bd5e9ba001cce38f90b44415621d780c0d3b719"
+  },
+  "raincloud": {
+    "read": "https://raw.githubusercontent.com/RainCloudPlots/RainCloudPlots/master/README.md",
+    "sha256": "713d6124889a5dc0cab22c7780c7553cc057f6d6079a20ec7c0388e3272daa72"
+  },
+  "forest": {
+    "read": "https://raw.githubusercontent.com/LSYS/forestplot/main/README.md",
+    "sha256": "a3d136cae88d40d4c3acdfbef1412ccc4393da0fa40b526e42b0d363d78415ac"
+  },
+  "spider": {
+    "read": "https://raw.githubusercontent.com/NewGuy012/spider_plot/master/README.md",
+    "sha256": "5a8887aaa2b85b971df72d9f25fe2cbb9bffa5518fab7f563dc787cdf156b8e2"
+  },
+  "radar": {
+    "read": "https://matplotlib.org/stable/gallery/specialty_plots/radar_chart.html",
+    "sha256": "237532ad9da28307ea116a65e3182e33e172d36ef66562e27e1aa9f79f8d3162"
+  },
+  "patch": {
+    "read": "https://raw.githubusercontent.com/thomasp85/patchwork/master/README.md",
+    "sha256": "13bcb5517f6aa677928975aba8e6e4b92e25449f83ed49e7bb60141878c94c14"
+  },
+  "matlabgramm": {
+    "read": "https://raw.githubusercontent.com/piermorel/gramm/master/README.md",
+    "sha256": "037337ac3ea36b40fb529258f65f13175182ab5df0e7d6ba4e07dbedaafeab31"
+  },
+  "cleveland": {
+    "read": "https://www.data-to-viz.com/graph/lollipop.html",
+    "sha256": "a27276afc5020931596bbe26d3a9291909236bdd6018e4d189b79eb9c663bfee"
+  },
+  "waterfall": {
+    "read": "https://raw.githubusercontent.com/chrispaulca/waterfall/master/README.md",
+    "sha256": "06b4613fb125d2e4e4e373cdd924266a64e6f40eaf50ca73b298217ea636a485"
+  },
+  "seaborn": {
+    "read": "https://seaborn.pydata.org/examples/grouped_boxplot.html",
+    "sha256": "df0c511e34baa64cfbe16ba51b50b0873dc7bb568fdf9c2a40fd0a8ce063e848"
+  },
+  "heatmap": {
+    "read": "https://raw.githubusercontent.com/jokergoo/ComplexHeatmap/master/README.md",
+    "sha256": "293870a8fee8da952f5de62c880b3aa0c660eb0ca39eb3399b7e963c09cd24e2"
+  },
+  "ggradar": {
+    "read": "https://raw.githubusercontent.com/ricardo-bion/ggradar/master/README.md",
+    "sha256": "f1b0d868c7d89c64f35e9cb8c8646e8f61ae325fe94ca954e8d978d2421025c2"
+  },
+  "upt": {
+    "read": "https://raw.githubusercontent.com/hms-dbmi/UpSetR/master/README.md",
+    "sha256": "760f8ab79124c1917d7c56dc5dc03cb85b8fc748a3c468b2c84670bb64ab8936"
+  },
+  "bar": {
+    "read": "https://matplotlib.org/stable/gallery/lines_bars_and_markers/bar_label_demo.html",
+    "sha256": "34d1da2226808575f0af22f16c6018382233523d3d970dd38adf7fbaf2f705be"
+  },
+  "ggalt": {
+    "read": "https://raw.githubusercontent.com/hrbrmstr/ggalt/master/README.md",
+    "sha256": "8b967deb7ea28f22cf82224bb76f0f6b1239cf72003f5fcb67596900fb495072"
+  },
+  "ggdist": {
+    "read": "https://raw.githubusercontent.com/mjskay/ggdist/master/README.md",
+    "sha256": "d75173cf12610210963cfc82e582c5706311c94361a2e78bcbe615085963b7d5"
+  },
+  "slope": {
+    "read": "https://raw.githubusercontent.com/leeper/slopegraph/master/README.md",
+    "sha256": "4a971be9e20bf8ea248127291f9cd63380db146e2dbdb495ef504410e67004a6"
+  },
+  "ggbump": {
+    "read": "https://raw.githubusercontent.com/davidsjoberg/ggbump/master/README.md",
+    "sha256": "2d24fb247467b0fd34572e8c8bec879a0e3c32e8f98e4db223062c40464bb421"
+  },
+  "ggstats": {
+    "read": "https://raw.githubusercontent.com/IndrajeetPatil/ggstatsplot/main/README.md",
+    "sha256": "d95e9efb6b58e6151a81fe6531029860f75b366fb356f818bfab6d71ade0c327"
+  },
+  "likert": {
+    "read": "https://raw.githubusercontent.com/jbryer/likert/master/README.md",
+    "sha256": "b4008a68c12935001e7f0c62e33a0eb25ff59c3ebf3711af4443c4c500964d99"
+  },
+  "circlize": {
+    "read": "https://raw.githubusercontent.com/jokergoo/circlize/master/README.md",
+    "sha256": "b2472a9442414e36eb31a588cd7bb87cc6359e2d648e30711e91c48d03a8bb41"
+  },
+  "dumbbell": {
+    "read": "https://r-graph-gallery.com/web-extended-dumbbell-plot-ggplot2.html",
+    "sha256": "25e354e263d612ab061ac6f2949b1754ae0bdb0700198261b447d3491d50fd5e"
+  },
+  "graphbars": {
+    "read": "https://raw.githubusercontent.com/jorvlan/raincloudplots/master/README.md",
+    "sha256": "13c09313356ad373b7f47c03344bd92a8a9d2b854e14959676d4578891a2f48f"
+  },
+  "stem": {
+    "read": "https://python-graph-gallery.com/parallel-plot/",
+    "sha256": "1b6c99c705fc0d3521056e969107abd48690ff1828fdb3f0e146fbe75c8be687"
+  },
+  "bkm": {
+    "read": "https://raw.githubusercontent.com/holoviz/holoviews/main/README.md",
+    "sha256": "eeb2be2f00292cc110ad8d9998be4b6e1d5ec5cc1f0cae46f96eb49b2c23aed4"
+  },
+  "raincloud2": {
+    "read": "https://raw.githubusercontent.com/pog87/PtitPrince/master/README.md",
+    "sha256": "f9ad5e745e39fcdc625b6b854e250a40dca6ba90c843d3b4d3d48743d46083a9"
+  },
+  "matsteps": {
+    "read": "https://matplotlib.org/stable/gallery/lines_bars_and_markers/step_demo.html",
+    "sha256": "00ec41a7fe01c70247293c7f9a8b02f75318f2e12d4cc72f71ee0cc2a6dfaa5b"
+  },
+  "events": {
+    "read": "https://matplotlib.org/stable/gallery/lines_bars_and_markers/eventplot_demo.html",
+    "sha256": "5748dfd3ec8c7c84ccf523a1896f6a073477d99491d4b7b545113e5c711fd8cd"
+  },
+  "fft": {
+    "read": "https://docs.scipy.org/doc/scipy/tutorial/fft.html",
+    "sha256": "14bde17c0ebac0fdd27a7c2bc0e4be155a7081babe75b429d676ce53af9e3575"
+  },
+  "control": {
+    "read": "https://raw.githubusercontent.com/python-control/python-control/main/README.rst",
+    "sha256": "43d3ef35769266991dc845a9e2a5d63d91bd623951980efcdd2597f726c0847e"
+  },
+  "network": {
+    "read": "https://raw.githubusercontent.com/networkx/networkx/main/README.rst",
+    "sha256": "ac07e076559de153dbf8aa0f692ca5eb3a7e11a58e9e3ac7923f2bee70f55511"
+  },
+  "matpie": {
+    "read": "https://matplotlib.org/stable/gallery/pie_and_polar_charts/pie_and_donut_labels.html",
+    "sha256": "0e0d469a42ef166b77bbf0b52ec0419b3d6ba2de2ab3c1e999dc4cbeecbfce11"
+  },
+  "prob": {
+    "read": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.probplot.html",
+    "sha256": "0d542b2214f4ca9fa0444e4c60fb6a2bca84ab22ff68572bed190bfa53f8cd8f"
+  },
+  "corrplot": {
+    "read": "https://raw.githubusercontent.com/taiyun/corrplot/master/README.md",
+    "sha256": "0d01ce63d2734e70c64e5f423b2d1b48b62a3024940b271ef1a0458271d241b5"
+  },
+  "eval": {
+    "read": "https://scikit-learn.org/stable/auto_examples/model_selection/plot_confusion_matrix.html",
+    "sha256": "d08f5dcef48fccfd2db4e641fbf4a24a7813b9760d5b568c72f81f90b02e9517"
+  },
+  "bland": {
+    "read": "https://www.statsmodels.org/stable/generated/statsmodels.graphics.agreement.mean_diff_plot.html",
+    "sha256": "452ae1aae7e15a2eadacfc8b26b1823fa2f1b756e7fe611854f4c6618c839b0f"
+  },
+  "wilson": {
+    "read": "https://www.statsmodels.org/stable/generated/statsmodels.stats.proportion.proportion_confint.html",
+    "sha256": "1d677c9b5ba15e3b4bbe135e547277fe489ff09f9e0fe9dfaf72733d712c61f2"
+  },
+  "polar": {
+    "read": "https://matplotlib.org/stable/gallery/pie_and_polar_charts/polar_bar.html",
+    "sha256": "9fc3eb17689c4b5d5752ec850fa3537ff98997f87f64ea3f2781299eb1ee6b6f"
+  },
+  "interval": {
+    "read": "https://matplotlib.org/stable/gallery/lines_bars_and_markers/broken_barh.html",
+    "sha256": "cae9e15d2e267e818c6494b17347cf6c736aab85e187ed836c57b871a5e3cb30"
+  },
+  "plotly": {
+    "read": "https://raw.githubusercontent.com/plotly/plotly.py/main/README.md",
+    "sha256": "a8e38d3c57002a0a31164d078c4f1750cca7a0ca87e30a4676b158156dc19c87"
+  },
+  "life": {
+    "read": "https://lifelines.readthedocs.io/en/latest/fitters/univariate/NelsonAalenFitter.html",
+    "sha256": "5fd18aaee140fe6ee0e72e4cef6793c327463d763eeba203b55613012ab97621"
+  },
+  "risk": {
+    "read": "https://lifelines.readthedocs.io/en/latest/lifelines.plotting.html",
+    "sha256": "b8f7526cc986007fd3c95b135a2c655a4d02806a4029939b53e7ed28e6a03118"
+  },
+  "welch": {
+    "read": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.welch.html",
+    "sha256": "e051ac508a3765c4470f3c5e7bbdb79cec462db6968c3dd94a99df92aa824cfb"
+  },
+  "umapref": {
+    "read": "https://raw.githubusercontent.com/lmcinnes/umap/master/README.rst",
+    "sha256": "6d87ed4dcb2751d35b9ce64e94f587af33b7e0a4711e4bee1863ee1ccd00851a"
+  },
+  "ols": {
+    "read": "https://www.statsmodels.org/stable/examples/notebooks/generated/linear_regression_diagnostics_plots.html",
+    "sha256": "24ef2459c1236da90108ec0328fe9ca58077fcd120452e942bd9d8c3c489ab49"
+  },
+  "bee": {
+    "read": "https://seaborn.pydata.org/generated/seaborn.swarmplot.html",
+    "sha256": "a9fca4f7e15645b4332957f31f8b169f29f8243308f000c779260e5f26e59d76"
+  },
+  "detcurve": {
+    "read": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.det_curve.html",
+    "sha256": "c652c671691c887ed184e71730df8b165a786515cb735a275d9ecda8e9bb2935"
+  },
+  "snkde": {
+    "read": "https://seaborn.pydata.org/generated/seaborn.rugplot.html",
+    "sha256": "b7058f00924b859232862d5f7315d280d07880c9e806e1734c46b48022c9660c"
+  },
+  "fit": {
+    "read": "https://raw.githubusercontent.com/ggobi/ggally/master/README.md",
+    "sha256": "6ff1b231883d48e2aacb86e013f5b424b7ba5ef11a860ab33accc208cdf2e2a8"
+  },
+  "maty": {
+    "read": "https://matplotlib.org/stable/gallery/subplots_axes_and_figures/two_scales.html",
+    "sha256": "e129a98506e56a631d1d7405a801a4f18ecc4f57b9fd2146d4c6f4346ef6c433"
+  },
+  "roll": {
+    "read": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.rolling.html",
+    "sha256": "e681dfd812e5322bdf1b07c4a58ac7312b8c9c010c4a23ddb3907e5e37fbb885"
+  },
+  "series": {
+    "read": "https://keras.io/examples/vision/image_classification_from_scratch/",
+    "sha256": "b98ff95fe8f2289ad3463f83cddd637fb03e6bbf1ed15a5c02c2b433627a2885"
+  }
+}

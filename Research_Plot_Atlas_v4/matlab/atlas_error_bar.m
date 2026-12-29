@@ -1,0 +1,433 @@
+function f = atlas_error_bar(scenario, palette, source, output, options)
+% 误差棒柱与均值区间  /  Bar chart with confidence intervals    ·   error_bar
+% 均值和 95% t 区间，配区间细节与原始观测
+% 直接运行此函数即可查看图形。全部示例都是合成数据，末尾可直接编辑。
+% 例  f = atlas_error_bar(2,'balance',[],'myplot.pdf');
+% 例  f = atlas_error_bar(1,'auto','my.csv','',struct('width',2.1));
+% source 接受带一行表头的 CSV、数值矩阵或 []。output 可用 PNG/PDF/SVG/FIG。
+%   01  准确率评测   /   coral   ·   每列为一种方法，每行是一次独立试验。 区间为各组均值的双侧 95% Student t 区间。
+%   02  工艺良品率   /   wash   ·   每列为一种方法，每行是一次独立试验。 区间为各组均值的双侧 95% Student t 区间。
+%   03  任务完成率   /   balance   ·   每列为一种方法，每行是一次独立试验。 区间为各组均值的双侧 95% Student t 区间。
+%   04  多模型识别率   /   bloom   ·   每列为一种方法，每行为一次独立试验。 区间为各组均值的双侧 95% Student t 区间。
+%   05  多站点检出率   /   fusion   ·   每列为一种方法，每行为一次独立试验。 区间为各组均值的双侧 95% Student t 区间。
+%   06  抗扰任务完成率   /   mineral   ·   每列为一种方法，每行为一次独立试验。 区间为各组均值的双侧 95% Student t 区间。
+% 参考入口  https://github.com/mjskay/ggdist  ·  https://matplotlib.org/stable/gallery/lines_bars_and_markers/bar_label_demo.html
+
+% -------- 可修改的默认值 --------
+if nargin<1 || isempty(scenario), scenario=1; end
+if nargin<2 || isempty(palette), palette='auto'; end
+if nargin<3, source=[]; end
+if nargin<4, output=''; end
+if nargin<5, options=struct(); end
+o.width=1.65; o.size=6.3; o.marks=10;
+o.markers={'o','s','^','d','v','<','>','p','h','x','*','+'};
+o.styles={'-','--','-.',':','-','--',':','-.','-','--','-.',':'};
+o.fill=false; o.font='Arial'; o.fontsize=11; o.grid=false; o.ordered=false;
+o.zoom=[]; o.zoom2=[]; o.focus=1; o.threshold=[]; o.names={}; o.groups={}; o.reference=[];
+o.visible='on'; o.dpi=450; o.figsize=[881 460];
+fields=fieldnames(options);
+for it=1:numel(fields)
+    assert(isfield(o,fields{it}),'Unknown option: %s',fields{it});
+    o.(fields{it})=options.(fields{it});
+end
+assert(o.width>0 && o.size>0 && o.marks>=0 && ~isempty(o.styles),'Invalid styles.');
+key='error_bar'; s=scenario;
+assert(isscalar(s) && s>=1 && s<=6 && fix(s)==s,'Unknown case.');
+[D,h,xl,yl,automatic]=demoData(s);
+if ~isempty(source)
+    if isnumeric(source)
+        D=double(source);
+    else
+        linesIn=readlines(source,'Encoding','UTF-8');
+        h=cellstr(strip(split(linesIn(1),',')))';
+        D=readmatrix(source,'NumHeaderLines',1,'Delimiter',',');
+    end
+end
+assert(~isempty(D) && ismatrix(D) && size(D,2)==numel(h),'The data shape does not match the header.');
+assert(~any(isinf(D),'all'),'Infinite input.');
+assert(~any(isnan(D),'all') || ismember(key,{'async_lines','line_gaps','ribbon_forecast'}),'Non-finite input.');
+if strcmpi(palette,'auto'), palette=automatic; end
+[P,rawRGB,seqRGB,divRGB]=colorsOf(palette,o.ordered);
+ink=[0 0 0]; grey=[119 119 119]/255; gridColor=[220 220 220]/255;
+cm=interp1(linspace(0,1,size(seqRGB,1)),seqRGB,linspace(0,1,256));
+div=interp1(linspace(0,1,size(divRGB,1)),divRGB,linspace(0,1,256));
+% 运行后还原原来的随机数状态，不会清空已有窗口或变量。
+oldRng=rng; rngGuard=onCleanup(@()rng(oldRng)); %#ok<NASGU>
+rng(731+s,'twister');
+f=figure('Color','w','Visible',o.visible,'Units','pixels','Position',[65 65 o.figsize],...
+    'NumberTitle','off','Name',sprintf('%s  /  %02d',key,s),'InvertHardcopy','off');
+flag='off'; if o.grid, flag='on'; end
+set(f,'DefaultAxesFontName',o.font,'DefaultAxesFontSize',o.fontsize,'DefaultTextFontName',o.font,...
+    'DefaultAxesBox','on','DefaultAxesLineWidth',.95,'DefaultAxesTickDir','in',...
+    'DefaultAxesXColor',ink,'DefaultAxesYColor',ink,'DefaultAxesZColor',ink,...
+    'DefaultAxesXGrid',flag,'DefaultAxesYGrid',flag,'DefaultAxesGridColor',gridColor,...
+    'DefaultAxesGridAlpha',.55,'DefaultAxesTickLabelInterpreter','tex',...
+    'DefaultTextInterpreter','none','DefaultLegendInterpreter','none','DefaultTextColor',ink,...
+    'DefaultAxesColorOrder',P(1:12,:),'DefaultLineLineWidth',o.width);
+a=axes('Parent',f); hold(a,'on'); colormap(a,cm);
+% -------- 绘图主体 --------
+n=numel(h);mu=mean(D,1);ci=strcmp(key,'error_bar');err=zeros(1,n);
+if ci,err=intervalWidth(D);end
+lim=spanPad([D(:)' mu-err mu+err],.11);
+a.Position=[.084 .171 .385 .689];b=axes('Parent',f,'Position',[.57 .171 .397 .689]);hold(b,'on');
+bound=spanPad([mu-err mu+err 0],.137);
+if min(mu-err)>=0,bound(1)=0;end
+ylim(a,bound);ylim(b,lim);
+for ax=[a b]
+    set(ax,'XLim',[.45 n+.55],'XTick',1:n,'XTickLabel',h,'TickLabelInterpreter','none','YGrid','on','FontSize',9.25,'GridColor',[.82 .86 .91],'GridAlpha',.52);
+    if n>5,xtickangle(ax,35);if isprop(ax.XAxis,'TickLabelGapOffset'),ax.XAxis.TickLabelGapOffset=4;end;else,xtickangle(ax,0);end
+    ylabel(ax,yl,'FontSize',10);
+end
+plot(a,[.45 n+.55],[0 0],'k-','LineWidth',.8);ts=9.4;if n>5,ts=8.35;end
+for j=1:n
+    c=P(j,:);if ci,c=P(1,:);end
+    edge=tint(c,-.25);v=mu(j);
+    patch(a,j+[-1 1 1 -1]*.33,[0 0 v v],tint(c,.34),'EdgeColor',edge,'LineWidth',.9);
+    if ci,errorbar(a,j,v,err(j),'CapSize',7.4,'LineWidth',1.3,'Color',edge,'LineStyle','none');end
+    centerLabel(a,j,v+err(j)+.048*diff(bound),sprintf('%.1f',v),ts,'center',true);
+    vals=D(:,j);
+    scatter(b,j+swarm(vals,.234),vals,14,'MarkerFaceColor',tint(c,.72),'MarkerEdgeColor',tint(c,.065),'LineWidth',.65);
+    if ci
+        errorbar(b,j,v,err(j),'s','MarkerSize',5.4,'CapSize',8,'MarkerFaceColor',c,'MarkerEdgeColor',edge,'Color',edge,'LineWidth',1.7);
+    else
+        plot(b,[j-.32 j+.32],[v v],'-','Color',edge,'LineWidth',2.15);
+    end
+end
+if ci,panelName(a,'Means and 95% CI');panelName(b,'Trials and 95% CI');
+else,panelName(a,'Mean by method');panelName(b,'Trials and group means');end
+blackFrame(f,key);
+% -------- 输出 --------
+if ~isempty(output)
+    [folder,~,ext]=fileparts(output);
+    if ~isempty(folder) && ~isfolder(folder), mkdir(folder); end
+    switch lower(ext)
+        case '.fig'
+            savefig(f,output);
+        case '.svg'
+            print(f,output,'-dsvg','-vector');
+        case '.pdf'
+            exportgraphics(f,output,'ContentType','vector','BackgroundColor','white');
+        otherwise
+            exportgraphics(f,output,'Resolution',o.dpi,'BackgroundColor','white');
+    end
+end
+    function lh=drawLine(ha,xx0,yy0,idx0,lab0,doMark,varargin)
+        if nargin<5, lab0=''; end
+        if nargin<6, doMark=true; end
+        sty=o.styles{mod(idx0-1,numel(o.styles))+1};
+        rgb=P(mod(idx0-1,size(P,1))+1,:);
+        lh=plot(ha,xx0,yy0,'Color',rgb,'LineStyle',sty,'LineWidth',o.width,'DisplayName',lab0);
+        if doMark && o.marks>0 && ~isempty(o.markers)
+            mk=o.markers{mod(idx0-1,numel(o.markers))+1};
+            gap=max(1,round(numel(xx0)/o.marks));
+            first=1+floor(gap*mod((idx0-1)*.381966,1));
+            fillCol=[1 1 1]; if o.fill, fillCol=rgb; end
+            set(lh,'Marker',mk,'MarkerIndices',first:gap:numel(xx0),'MarkerFaceColor',fillCol,'MarkerSize',o.size);
+        end
+        if ~isempty(varargin),set(lh,varargin{:});end
+    end
+
+end
+
+function [C,raw,seqC,divC]=colorsOf(name,ordered)
+if isnumeric(name)
+    assert(~isempty(name) && size(name,2)==3 && all(isfinite(name),'all') && all(name>=0 & name<=1,'all'),'Use N-by-3 RGB values in [0,1].');
+    raw=double(name);C=raw;seqC=[1 1 1;raw];divC=raw;
+    if size(raw,1)<3,divC=[raw(1,:);1 1 1;raw(end,:)];end
+else
+    switch lower(char(name))
+        case 'tide', hex='A50026D73027F46D43FDAE61FEE090E0F3F8ABD9E974ADD14575B4313695'; order=[10 1 3 9 4 8 2 7 5 6]; seq='E0F3F8ABD9E974ADD14575B4313695'; diverging='A50026D73027F46D43FDAE61FEE090E0F3F8ABD9E974ADD14575B4313695';
+        case 'prism', hex='0ADFFF1A9CFC8488FD2F3DFAFF5359FD7E21FFBB1AFFFF03'; order=[4 5 2 6 3 7 1 8]; seq='0ADFFF1A9CFC2F3DFA'; diverging='2F3DFA1A9CFC0ADFFFFFFF03FFBB1AFD7E21FF5359';
+        case 'coral', hex='D73221E35235E48070FCB777FDE699FEF4AE4573B46491C1D2EDF2'; order=[7 1 8 3 2 4 5 9 6]; seq='D2EDF26491C14573B4'; diverging='D73221E35235E48070FCB777FDE699FEF4AED2EDF26491C14573B4';
+        case 'mist', hex='D7312DF2724DFEE395FEF9B7ACD2E56090C1'; order=[1 6 2 5 3 4]; seq='FEF9B7ACD2E56090C1'; diverging='D7312DF2724DFEE395FEF9B7ACD2E56090C1';
+        case 'wash', hex='D43325E45238EF764FFBB475FFF2ADF4FAD44476B37DACD1B8D7E9'; order=[1 7 3 8 4 2 9 5 6]; seq='B8D7E97DACD14476B3'; diverging='D43325E45238EF764FFBB475FFF2ADF4FAD4B8D7E97DACD14476B3';
+        case 'ember', hex='AB2428FB8275F79015DAA81C115FA482C9FF'; order=[5 1 3 6 2 4]; seq='82C9FF115FA4'; diverging='AB2428FB8275F79015DAA81C82C9FF115FA4';
+        case 'balance', hex='B2182BD6604DF4A582FDDBC7D1E5F092C5DE4393C32166AC'; order=[1 8 2 7 3 6 4 5]; seq='D1E5F092C5DE4393C32166AC'; diverging='B2182BD6604DF4A582FDDBC7D1E5F092C5DE4393C32166AC';
+        case 'petal', hex='E6DDECD9E2F2D8EBE7FFF9E7FBE7DAF8E2E3'; order=[1 2 3 4 5 6]; seq='FFF9E7FBE7DAF8E2E3'; diverging='F8E2E3FBE7DAFFF9E7D8EBE7D9E2F2E6DDEC';
+        case 'pastel', hex='BEA5CC9BB2DE99CBC1FFF0C1F4C09EEDB4B5'; order=[1 2 3 4 5 6]; seq='FFF0C1F4C09EEDB4B5'; diverging='EDB4B5F4C09EFFF0C199CBC19BB2DEBEA5CC';
+        case 'bloom', hex='9E78B36589CC6CB4A6EFD37CEB945BDE7476'; order=[2 6 3 1 5 4]; seq='EFD37C6CB4A66589CC'; diverging='DE7476EB945BEFD37C6CB4A66589CC9E78B3';
+        case 'fusion', hex='7951903961AD499082DBB336D06925CD3134'; order=[2 6 3 5 1 4]; seq='DBB3364990823961AD'; diverging='CD3134D06925DBB3364990823961AD795190';
+        case 'mineral', hex='543863274377326359987C248949208D2224'; order=[2 6 3 4 1 5]; seq='987C24326359274377'; diverging='8D2224894920987C24326359274377543863';
+        case 'spectrum', hex='3288BD66C2A5ABDDA4E6F598FEE08BFDAE61F46D43D53E4F'; order=[1 8 2 7 6 3 5 4]; seq='E6F598ABDDA466C2A53288BD'; diverging='3288BD66C2A5ABDDA4E6F598FEE08BFDAE61F46D43D53E4F';
+        case 'thermal', hex='B2182BE34A33FDAE61FEE391F0F2F5ABD9E94393C32166AC'; order=[8 1 3 7 2 6 4 5]; seq='F0F2F5ABD9E94393C32166AC'; diverging='B2182BE34A33FDAE61FEE391F0F2F5ABD9E94393C32166AC';
+        case 'duo', hex='7951903961AD499082DBB336D06925CD31349E78B36589CC6CB4A6EFD37CEB945BDE7476'; order=[2 6 3 5 1 4 9 12 8 7 11 10]; seq='6589CC3961AD'; diverging='CD3134D06925EFD37C6CB4A66589CC3961AD';
+        otherwise, error('Unknown palette.');
+    end
+    raw=hexRGB(hex);seqC=hexRGB(seq);divC=hexRGB(diverging);
+    if ordered,C=raw;else,C=raw(order,:);end
+end
+C=C(mod(0:63,size(C,1))+1,:);
+end
+function rgb=hexRGB(values)
+rgb=reshape(sscanf(values,'%2x'),3,[])'/255;
+end
+function blackFrame(fig,key)
+% 统一面板、放大窗、左右双轴及色条。隐藏坐标的结构图只恢复边框。
+black=[0 0 0];
+for ax=reshape(findall(fig,'Type','axes'),1,[])
+    if strcmp(ax.Visible,'off')
+        set(ax,'XTick',[],'YTick',[],'ZTick',[],'Visible','on','Color','none');
+        grid(ax,'off');
+    end
+    set(ax,'Box','on','XColor',black,'YColor',black,'ZColor',black,...
+        'LineWidth',.95,'TickDir','in','BoxStyle','full');
+    if isequal(ax.View,[0 90]),ax.Layer='top';end
+    for yaxis=reshape(ax.YAxis,1,[])
+        yaxis.Color=black;yaxis.Label.Color=black;
+    end
+    ax.XLabel.Color=black;ax.YLabel.Color=black;ax.ZLabel.Color=black;ax.Title.Color=black;
+    if isprop(ax,'Subtitle'),ax.Subtitle.Color=black;end
+end
+for ax=reshape(findall(fig,'Type','polaraxes'),1,[])
+    set(ax,'RColor',black,'ThetaColor',black,'LineWidth',.95);
+    ax.Title.Color=black;
+    % Polar labels need a little more room than the visible plotting circle.
+    if strcmp(key,'error_rose')
+        ax.Position=[.64 .555 .21 .302];pos=[.592 .49 .31 .445];
+    elseif ismember(key,{'radar','polar'})
+        ax.Position=[.16 .222 .68 .658];pos=[.044 .116 .912 .85];
+        lg=findall(fig,'Type','legend');
+        if ~isempty(lg)
+            lg(1).Units='normalized';bounds=lg(1).Position;
+            lg(1).Position=[.5-bounds(3)/2 .024 bounds(3:4)];
+        end
+    else
+        ax.Position=[.13 .136 .74 .672];pos=[.045 .045 .91 .915];
+    end
+    annotation(fig,'rectangle',pos,'Color','k','LineWidth',.95,'Tag','atlas-polar-frame');
+end
+for cb=reshape(findall(fig,'Type','colorbar'),1,[])
+    cb.Color=black;cb.Label.Color=black;cb.Box='on';cb.LineWidth=.95;cb.TickDirection='in';
+end
+for lg=reshape(findall(fig,'Type','legend'),1,[])
+    lg.TextColor=black;lg.Title.Color=black;
+end
+end
+
+function c=tint(rgb,q)
+if nargin<2,q=.6;end
+c=max(0,min(1,rgb.*(1-abs(q))+max(0,q)));
+end
+
+function labelAxes(ax,xlab,ylab,caption)
+if nargin>1 && ~isempty(xlab),xlabel(ax,xlab);end
+if nargin>2 && ~isempty(ylab),ylabel(ax,ylab);end
+if nargin>3 && ~isempty(caption),title(ax,caption,'FontWeight','bold','HorizontalAlignment','center');end
+end
+
+function lg=topLegend(ax,handles,names,ncol)
+if nargin<4,ncol=4;end
+lg=legend(ax,handles,names,'Location','northoutside','Box','off','NumColumns',min(ncol,numel(names)),...
+    'FontSize',max(8,ax.FontSize-1),'AutoUpdate','off');
+lg.ItemTokenSize=[28 14];
+end
+
+function aa=panels(f,n,m)
+delete(findobj(f,'Type','axes'));
+layout=tiledlayout(f,n,m,'Padding','compact','TileSpacing','compact');
+aa=gobjects(n*m,1);
+for p=1:n*m
+    aa(p)=nexttile(layout);hold(aa(p),'on');
+end
+end
+function z=swarm(v,amp)
+if nargin<2,amp=.18;end
+[~,k]=sort(v);z=zeros(size(v));
+z(k)=amp*(2*mod((0:numel(k)-1)*.61803398875+.5,1)-1);
+end
+
+function lim=spanPad(v,pad)
+if nargin<2,pad=.08;end
+lo=min(v(:));hi=max(v(:));d=hi-lo;
+if d==0,d=max(.1,abs(lo)*.1);end
+lim=[lo-pad*d hi+pad*d];
+end
+
+function panelName(ax,txt)
+title(ax,txt,'FontSize',11,'FontWeight','bold','Interpreter','none');
+end
+
+function t=centerLabel(ax,x,y,txt,sz,ha,bold)
+if nargin<5,sz=9.4;end
+if nargin<6,ha='center';end
+if nargin<7,bold=false;end
+t=text(ax,x,y,txt,'Color','k','FontSize',sz,'VerticalAlignment','middle','HorizontalAlignment',ha,'Interpreter','none');
+if bold,t.FontWeight='bold';end
+end
+
+function err=intervalWidth(D)
+n=size(D,1);assert(n>=2,'At least two independent observations per group.');
+err=tcrit(n)*std(D,0,1)/sqrt(n);
+end
+
+function q=tcrit(n)
+assert(n>1,'Need at least two independent observations.');
+v=n-1;u=betaincinv(.05,v/2,.5);q=sqrt(v*(1-u)/u);
+end
+% -------- 独立示例数据，可直接替换 D 或读取自己的 CSV --------
+function [D,h,xl,yl,pal]=demoData(s)
+switch s
+    case 1  % 准确率评测
+        h={'CNN','SVM','LSTM','Fusion'};
+        xl='Method'; yl='Accuracy (%)'; pal='coral';
+        D=[
+        74.9216114 81.5095172 85.6689331 93.2199468;
+        78.334275 81.64763 86.7504685 95.7244914;
+        75.1602888 82.5464326 85.2511215 91.3273326;
+        77.2881672 85.3853148 86.6937447 93.0496587;
+        79.5670439 86.1665145 87.1774483 92.9829225;
+        74.64841 82.8310842 88.9932448 93.2887224;
+        79.3062809 82.6104406 84.8029098 91.7897472;
+        82.6159035 82.4825634 84.3760759 90.6683835;
+        83.9009911 81.5967094 86.3607933 92.7104965;
+        78.632756 86.2129896 87.2819207 92.478603;
+        80.2424522 84.6317408 87.0619699 92.5445828;
+        80.9953342 85.2120954 85.2204068 91.6809565;
+        ];
+    case 2  % 工艺良品率
+        h={'Line1','Line2','Line3','Line4'};
+        xl='Method'; yl='Yield (%)'; pal='wash';
+        D=[
+        95.5234389 85.2217016 93.4336809 83.6303625;
+        91.1042081 84.5412727 91.7817683 85.0140293;
+        93.3122411 86.3007333 92.1358283 85.6281868;
+        88.1219805 85.3354519 91.0638879 82.7600195;
+        91.5633034 86.651735 92.3653494 85.0406557;
+        92.141716 84.2538824 92.5121665 86.3322321;
+        92.7845464 84.4280313 92.0507717 84.2476752;
+        90.6838615 86.9296829 93.5647806 83.7062563;
+        94.048972 84.9910225 92.512808 83.5802962;
+        93.0042118 85.7886689 93.2984237 83.5760713;
+        97.2962091 84.8881465 92.1849505 84.1126224;
+        91.0949667 81.157065 94.9932187 85.6336155;
+        88.802735 84.5413186 91.626757 85.1266657;
+        91.8411318 89.0241868 92.3967931 85.9405539;
+        89.333396 86.1595646 93.2887991 84.8863416;
+        92.5414329 84.5945432 94.5978262 87.6484642;
+        93.6676763 85.6908027 91.8735698 83.3903931;
+        92.0228129 83.7132505 93.5178255 84.1772642;
+        ];
+    case 3  % 任务完成率
+        h={'Arm1','Arm2','Arm3','Arm4'};
+        xl='Method'; yl='Success rate (%)'; pal='balance';
+        D=[
+        70.9488088 83.3094741 91.7204609 88.4123811;
+        76.0728166 79.527811 93.8052934 85.1471415;
+        70.3078267 80.3177505 92.1700687 84.6146894;
+        71.3516082 82.9265943 91.4218943 89.973486;
+        69.5991832 79.2246309 92.8690047 86.2462818;
+        66.186505 84.6507309 92.1381324 90.774748;
+        69.9781023 82.661479 92.6422837 88.7955245;
+        67.7350989 83.4548177 94.2375066 91.1171702;
+        70.1225556 83.4338896 93.1777664 89.0566486;
+        69.5155543 80.2125685 89.9124418 90.8039013;
+        68.2265584 82.0969436 90.7315482 89.048942;
+        69.1333331 82.0110126 93.7187165 86.5270507;
+        72.7212894 81.6265376 91.4785209 90.8155956;
+        69.5467734 82.7813725 92.949088 89.5987504;
+        70.745638 81.0201787 93.2736563 85.6537364;
+        71.0472978 81.9198465 93.4564761 89.4740284;
+        73.6505144 84.480363 93.3982499 89.555034;
+        65.539248 79.4206181 93.3223745 91.4486372;
+        66.102847 82.16321 89.1173853 89.2737381;
+        71.4380486 81.4615306 95.8742633 86.2555529;
+        72.9931965 82.5332383 94.117872 85.6856549;
+        68.5259459 80.7344988 95.5760809 89.6448298;
+        70.7524198 84.0146244 95.4368709 86.7167681;
+        67.407751 80.6638661 91.0625121 88.2398506;
+        ];
+    case 4  % 多模型识别率
+        h={'SVM','RF','KNN','LSTM','GRU','CNN','TCN','Fusion'};
+        xl='Method'; yl='Accuracy (%)'; pal='bloom';
+        D=[
+        73.2500915 86.2693681 73.7235164 81.5972637 85.8033423 82.9605785 89.0446532 92.5604556;
+        75.9572877 85.3419308 76.5223584 83.9405238 87.7655027 78.125625 90.410025 94.2850485;
+        75.6263435 83.8608386 73.2032791 83.5904333 82.3849516 84.7787302 90.053524 89.3228883;
+        81.2964764 86.5139265 69.7566256 85.6361722 84.733075 85.7633602 89.7431547 95.5476837;
+        73.3227302 88.8378766 69.8763736 85.1937199 88.2528273 75.8864619 88.2746097 93.6352908;
+        79.6284876 88.9001976 74.225723 87.4744781 88.2790682 79.0329301 89.2886324 91.0534198;
+        75.0641668 84.7303093 70.4400985 86.1951417 86.5448735 84.7087652 89.4294487 92.8654832;
+        77.2516141 86.7120201 79.2185745 84.7153522 87.5536445 83.2095552 91.4978379 93.0426712;
+        84.7265136 87.247325 72.615132 86.2719548 88.9964593 83.3889035 89.685627 92.9329753;
+        76.3717936 85.8783549 75.9356774 86.1850599 83.2020594 84.3804254 87.8820223 95.390128;
+        74.7908808 82.3356499 71.5124456 84.5958053 91.225902 81.9897921 89.3784908 89.3234037;
+        72.4471411 79.3577494 76.8999501 80.1726195 88.2137504 84.8845183 92.7170041 96.9312813;
+        74.0262272 81.5575646 70.6233395 84.7080412 92.2740135 82.9775642 86.7241276 93.7787256;
+        83.7867417 84.717729 79.9353307 85.3562465 92.4154598 83.5089945 88.7718871 95.3665471;
+        80.6721338 82.0767235 75.6554251 84.098587 89.727686 84.1915436 89.6071419 93.1763907;
+        74.8108521 82.2190045 77.492936 89.3901598 90.248102 79.9968924 88.8060228 93.7594003;
+        75.4448021 83.027917 73.5821275 84.2285461 88.0385925 80.3390086 89.1437351 92.2539209;
+        79.6753532 85.9050749 75.4526533 84.8419609 90.6739331 85.7514531 87.1364234 93.8303945;
+        76.4059259 85.3416084 71.3793859 85.1229013 87.1432804 82.6906805 88.9671226 89.9089472;
+        79.9902417 80.7364828 73.5941001 85.529489 83.9408348 83.9254092 90.0756227 88.4837593;
+        70.764113 86.7470065 80.2860552 83.7994946 90.9144335 76.8847248 90.2894169 93.9340475;
+        76.2722693 84.6136766 75.8384457 87.9702943 84.373827 81.0996741 89.967087 95.0103889;
+        ];
+    case 5  % 多站点检出率
+        h={'North','West','South','East','Coast','Hills','Lake','City'};
+        xl='Method'; yl='Recall (%)'; pal='fusion';
+        D=[
+        76.3129946 88.2873171 87.2708785 86.1596332 85.7147392 80.7249267 90.0203113 93.5053381;
+        78.3449778 87.7086219 72.76486 86.5845614 88.438247 76.7112039 90.7113946 91.3543351;
+        77.32965 85.0206392 69.2834316 87.4024358 92.2137188 85.1156665 88.7868841 95.4054905;
+        80.2239162 89.4780397 75.1264692 91.0865686 86.1819403 79.0938987 92.1283478 92.7919266;
+        74.8368684 93.3136194 73.5848975 87.1401548 86.8902003 82.4587496 90.801565 92.736654;
+        79.862489 89.152912 67.338358 86.134918 86.6873456 79.3875715 90.0454525 89.9525696;
+        75.3853063 88.7293907 77.2783186 84.7056303 91.0532557 76.5966672 90.4092403 89.2807646;
+        76.0213151 86.7465995 78.3084753 85.3316939 90.7183272 80.255272 92.957181 94.1406723;
+        79.9985839 83.3942632 76.9736518 86.5633655 90.5044655 84.8317008 90.8234136 89.7749763;
+        78.3738247 91.631848 73.4476541 82.8852408 88.8815793 78.2631301 92.1936225 94.1828484;
+        75.7884939 88.3645715 63.5919642 86.7011005 94.0012015 84.4522597 91.6363757 88.909962;
+        82.3090399 84.8977578 68.9714465 86.9951843 85.9744927 80.7570018 91.3433715 92.4681765;
+        75.7635617 83.9316193 68.2667178 88.780632 94.8011543 84.2836846 90.3434967 89.9488377;
+        83.4864615 84.8849113 69.5590083 86.8492158 94.7835214 82.5019189 92.2348579 93.9700136;
+        72.5449138 86.1252803 61.610176 87.2314523 87.5775766 83.6769553 90.2783059 92.2993093;
+        75.0727774 85.7502415 79.3905853 84.1936132 88.5557219 77.8699005 92.2807968 91.8023846;
+        73.7584188 77.4094856 69.2520922 86.49124 85.9103147 84.3441139 89.7727806 91.1055023;
+        82.8138736 89.9754169 66.3958851 85.8642521 89.891537 79.6788375 93.9377375 94.5944924;
+        82.7262328 82.5647225 81.2795991 91.1637952 89.1927626 85.2034871 90.9848605 94.2175884;
+        76.6245756 87.7025935 72.8323382 89.5737302 90.4941842 78.3498033 90.0464759 92.6977414;
+        81.1826575 86.016167 73.9383091 86.4627092 90.4526827 78.7438781 91.6753557 92.6964297;
+        75.3754945 88.0470761 76.1750752 87.2923747 86.9245212 76.799872 88.8162046 94.2060333;
+        76.5879647 83.6762312 69.5641566 88.9403413 87.6959257 79.5315307 93.1205067 94.023641;
+        75.5257754 84.7797295 77.1079391 89.7812375 87.4457504 74.2548529 88.9991341 89.7221652;
+        75.5796311 83.0247549 76.0132867 87.4002486 89.4460784 82.1110426 90.9145584 92.5701796;
+        83.7254612 87.3873668 72.0096923 86.5119235 86.4441223 80.3242835 91.6161944 93.203481;
+        ];
+    case 6  % 抗扰任务完成率
+        h={'PID','MPC','LQR','SMC','TD3','PPO','SAC','Hybrid'};
+        xl='Method'; yl='Success rate (%)'; pal='mineral';
+        D=[
+        77.8099534 82.0156097 72.027001 87.2551137 88.6286282 81.8749552 91.0329825 92.0661275;
+        83.805473 79.6879333 77.3593857 85.8773546 84.9177562 77.6631948 90.9785271 91.424503;
+        76.1722977 83.615398 73.4489919 88.8169834 87.4921539 80.3903116 88.4701877 93.3795314;
+        77.0747575 82.4584808 73.1075364 86.3595327 91.2859974 79.0522046 90.0719458 93.1971568;
+        78.9159252 79.7917674 68.6520631 89.0084263 91.4548742 75.5228179 92.6321791 90.3305265;
+        78.2625699 80.9767146 73.9148814 87.8466278 91.5328585 77.3102075 87.646902 89.4582548;
+        81.4497909 82.0955358 77.4984646 87.0418766 84.8553106 79.6296503 90.0675506 92.1187392;
+        79.1279927 83.9994776 82.5352206 88.0524034 81.6695307 78.2375798 89.1300353 94.2728769;
+        77.6394249 82.8951263 78.2331371 83.464783 86.7660269 73.9410515 91.4628208 92.0538022;
+        77.5191511 81.738166 74.6644328 88.5303724 86.2123837 75.0636047 92.0081115 91.8724768;
+        83.2832704 84.0797953 78.1890546 88.9877521 89.9135565 71.9771322 87.6430991 95.0277305;
+        75.3290583 85.6222845 73.9938262 85.6536605 89.3561709 79.8908556 91.945824 90.8928956;
+        72.5306992 82.7965195 73.4213465 89.8119026 90.4091949 81.3547865 93.0881603 95.3454218;
+        76.0137289 80.7692192 74.8068275 85.0751756 87.5529911 77.9991418 91.6078844 91.5500869;
+        75.7526782 81.8327338 75.2739301 88.6991805 85.0768143 78.0552065 92.0970866 92.3920494;
+        85.3317177 82.1344192 78.1633177 87.1626631 84.5175148 78.6519075 91.2585762 92.0592219;
+        85.8658954 84.4614403 72.6904055 84.7182513 86.7933186 80.8532863 92.0884877 94.8934971;
+        85.0290811 85.6104452 80.5587176 90.4000887 92.266578 74.3862745 89.8019961 91.4358502;
+        74.6279209 81.3013247 74.9808467 86.576564 89.1709087 83.1263028 91.4773994 87.7625173;
+        78.8138558 84.6289705 73.3585591 86.7809669 89.1821186 74.6385977 90.8907764 94.6274261;
+        75.9668025 81.5621653 73.9001111 85.8053223 83.3996999 77.2623162 90.1149833 91.1990687;
+        81.1081277 81.7277745 72.6190904 86.5326266 87.9913096 80.4896492 93.6446512 92.7622831;
+        74.5293302 82.2354287 81.3148544 88.0575225 87.2251008 76.5865055 90.0570972 88.5735136;
+        81.0765756 81.9615212 73.1019844 86.4004081 86.7006789 75.4980375 89.3465278 89.9046624;
+        81.3259724 82.5946911 74.4155448 86.3818097 85.9374702 76.0699933 91.6145841 93.8909523;
+        82.5636611 82.6792327 80.5564514 84.0665804 88.7251569 81.2531706 90.6319792 94.494178;
+        71.6837423 82.7957594 78.872969 84.5609145 87.7153488 81.9160049 91.1157467 91.5121814;
+        73.2112782 83.3396387 74.1295604 89.5651192 94.1793185 73.3544622 91.6350967 92.2248498;
+        73.2137269 81.0358062 72.7307152 85.6844517 88.8853802 75.7048854 90.8271765 91.0242793;
+        81.4245569 80.1438441 77.4856225 90.5944026 85.2110147 82.0917067 90.7617741 91.2222101;
+        ];
+end
+end

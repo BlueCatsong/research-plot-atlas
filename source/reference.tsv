@@ -1,0 +1,16 @@
+I gradient_profiles|分组渐变峰群折线图|Ordered response profiles|横向对比连续工况的响应峰，按工况次序在色带上定位每条线
+I profile_ribbons|四组响应与置信带|Four response ribbons|展示四组测量均值、逐点置信区间与共同参考水平
+I frequency_fan|多转速共振峰迁移图|Resonance peak migration|沿不同转速的峰值连线读出主频漂移，并标注首末峰频率
+I event_cycle|多源周期叠加与分段放大|Cycle overlay and detail|以相位百分比对齐多条周期曲线，标记最高点并查看指定相位区间
+J gradient_boxes|有序分箱渐变箱线图|Box plots across ordered bins|按连续分箱显示样本分布，同时标出中位数与均值
+J dose_response|对数剂量响应与区间|Log-dose response with intervals|在对数浓度轴比较四组重复试验，标示共同的 50% 响应水平
+J interval_compare|标准差与不确定性对照|SD, SE, confidence interval and range|同一组数据并列比较样本标准差、标准误、均值置信区间与极差
+J paired_change|配对变化与差值置信区间|Paired differences by cohort|显示每位对象的有符号变化量，并计算各组平均差的 t 置信区间
+K calibration_grid|四模型密度回归对照|Density regression matrix|同尺度对照四种测量方法，图内标出决定系数、偏差与均方根误差
+K bubble_pairs|双条件分组气泡回归|Paired condition bubble regressions|对照两个工况中分组测量的线性关系和样本权重，实线为普通最小二乘拟合
+K field_comparison|双工况场与差值剖面|Pair of fields and difference profile|两个工况共用色阶，对比空间差值及最大差异所在行的剖面
+K profile_events|事件分区与纵深剖面|Events and depth profiles|把越界时段、深度异常和阈值等值线按同一时间轴对齐
+K trend_boxes|双指标分箱与趋势联图|Two aligned box-plot trends|以相同分箱并列两个响应量的分布和中位数走势
+D density_fit|密度散点与回归指标|Density fit with agreement diagnostics|以等宽格的观测数给散点着色，叠加回归线、恒等线与误差指标
+D class_bubble|分组气泡与双图例|Categorical bubbles with a size key|用色相区分组别、点面积对应样本量，给出可核对的两套图例
+F anomaly_band|正负异常剖面与阈值轮廓|Signed anomaly section|使用以零为中心的发散色带区分正负异常，叠加正负等值线和极值定位

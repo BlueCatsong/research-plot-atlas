@@ -1,0 +1,143 @@
+@@ boxGlyph
+def boxGlyph(a,x,y,c,w=.48,horizontal=False,outliers=True):
+    v=np.ravel(y);q1,med,q3=np.percentile(v,[25,50,75]);gap=1.5*(q3-q1)
+    lo=v[v>=q1-gap].min();hi=v[v<=q3+gap].max()
+    def line(u,z,**kw):
+        a.plot(*( (z,u) if horizontal else (u,z) ),**kw)
+    line([x,x],[lo,hi],c=c,lw=1.15)
+    for end in [lo,hi]:line([x-w*.22,x+w*.22],[end,end],c=c,lw=1.15)
+    rect=Rectangle((q1,x-w/2),q3-q1,w) if horizontal else Rectangle((x-w/2,q1),w,q3-q1)
+    rect.set(edgecolor=c,facecolor=tint(c,.69),linewidth=1.35,zorder=3);a.add_patch(rect)
+    line([x-w/2,x+w/2],[med,med],c=tint(c,-.4),lw=1.95,zorder=4)
+    if outliers:
+        out=v[(v<lo)|(v>hi)]
+        line(np.full(len(out),x),out,ls='none',marker='o',mfc='white',mec=c,ms=3.8)
+%%
+function hg=boxGlyph(ax,x,y,c,w,horizontal,outliers)
+if nargin<5,w=.48;end
+if nargin<6,horizontal=false;end
+if nargin<7,outliers=true;end
+v=y(:);q=sampleQuant(v,[.25 .50 .75]);gap=1.5*(q(3)-q(1));
+lo=min(v(v>=q(1)-gap));hi=max(v(v<=q(3)+gap));
+u=[x x NaN x-w*.22 x+w*.22 NaN x-w*.22 x+w*.22];
+z=[lo hi NaN lo lo NaN hi hi];
+b=x+[-1 1 1 -1]*w/2;d=q([1 1 3 3]);out=v(v<lo | v>hi);
+if horizontal
+    plot(ax,z,u,'Color',c,'LineWidth',1.15);
+    hg=patch(ax,d,b,tint(c,.69),'EdgeColor',c,'LineWidth',1.35);
+    plot(ax,q([2 2]),b(1:2),'Color',tint(c,-.4),'LineWidth',1.95);
+    if outliers,plot(ax,out,repmat(x,size(out)),'o','Color',c,'MarkerSize',4,'LineWidth',1);end
+else
+    plot(ax,u,z,'Color',c,'LineWidth',1.15);
+    hg=patch(ax,b,d,tint(c,.69),'EdgeColor',c,'LineWidth',1.35);
+    plot(ax,b(1:2),q([2 2]),'Color',tint(c,-.4),'LineWidth',1.95);
+    if outliers,plot(ax,repmat(x,size(out)),out,'o','Color',c,'MarkerSize',4,'LineWidth',1);end
+end
+end
+@@ kdeShape
+def kdeShape(a,i,z,c,sign=0,w=.38,horiz=False):
+    grid=np.linspace(z.min()-.19*z.std(),z.max()+.19*z.std(),160)
+    density=sampleKde(z,grid);delta=w*density/max(density.max(),1e-12)
+    u=i-delta if sign<=0 else np.full_like(grid,i)
+    v=i+delta if sign>=0 else np.full_like(grid,i)
+    (a.fill_between if horiz else a.fill_betweenx)(grid,u,v,fc=tint(c,.52),ec=c,lw=1.15)
+%%
+function hh=kdeShape(ax,i,z,c,side,w,horiz)
+if nargin<5,side=0;end
+if nargin<6,w=.38;end
+if nargin<7,horiz=false;end
+q=linspace(min(z)-.19*std(z),max(z)+.19*std(z),160)';
+d=sampleKde(z,q);offset=w*d/max(eps,max(d));
+u=i-offset*(side<=0);v=i+offset*(side>=0);
+p=[u;flipud(v)];t=[q;flipud(q)];
+if horiz,hh=patch(ax,t,p,tint(c,.52),'EdgeColor',c,'LineWidth',1.15);
+else,hh=patch(ax,p,t,tint(c,.52),'EdgeColor',c,'LineWidth',1.15);end
+end
+@@ swarm
+def swarm(y,width):
+    # Place the next sorted point in the nearest vacant slot.
+    height=max(.029*width,1e-9)
+    u=np.zeros(len(y))
+    slots=np.r_[0,np.array([[q,-q] for q in range(1,25)]).ravel()]*.058
+    for j in range(1,len(y)):
+        sel=np.abs(y[j]-y[:j])<height
+        dist=((slots[:,None]-u[:j][sel])/.056)**2+((y[j]-y[:j][sel])/height)**2
+        u[j]=slots[np.all(dist>1,axis=1)][0]
+    return u
+%%
+function u=swarm(y,width)
+height=max(.029*width,1e-9);u=zeros(size(y));slots=[0 reshape([1:24;-(1:24)],1,[])]'*.058;
+for j=2:numel(y)
+    sel=find(abs(y(j)-y(1:j-1))<height);
+    if isempty(sel),continue;end
+    dist=((slots-reshape(u(sel),1,[]))/.056).^2+((y(j)-reshape(y(sel),1,[]))/height).^2;
+    u(j)=slots(find(all(dist>1,2),1));
+end
+end
+@@ ecdfPoints
+def ecdfPoints(y):
+    val,count=np.unique(y,return_counts=True)
+    p=np.r_[0,np.cumsum(count)/len(y)]
+    return np.repeat(val,2),np.repeat(p,2)[1:-1]
+%%
+function [xx,yy]=ecdfPoints(y)
+[val,~,ids]=unique(y(:));counts=accumarray(ids,1);
+p=[0;cumsum(counts)/numel(y)];xx=repelem(val,2);pp=repelem(p,2);yy=pp(2:end-1);
+end
+@@ welchCI
+def welchCI(z1,z2):
+    v1=z1.var(ddof=1)/len(z1);v2=z2.var(ddof=1)/len(z2)
+    se=np.sqrt(v1+v2);diff=np.mean(z2)-np.mean(z1)
+    df=(v1+v2)**2/(v1*v1/(len(z1)-1)+v2*v2/(len(z2)-1))
+    return diff,se*stats.t.ppf(.975,df),2*stats.t.sf(abs(diff)/se,df)
+%%
+function [d,half,p]=welchCI(z1,z2)
+v1=var(z1)/numel(z1);v2=var(z2)/numel(z2);se=sqrt(v1+v2);
+d=mean(z2)-mean(z1);df=(v1+v2)^2/(v1^2/(numel(z1)-1)+v2^2/(numel(z2)-1));
+p=betainc(df/(df+(d/se)^2),df/2,.5);half=tcrit(df+1)*se;
+end
+@@ pairedLines
+def pairedLines(ax,D,P,ink):
+    ax.plot([1,2],D.T,lw=.95,c='#C3CBD2',zorder=1)
+    for j,v in enumerate(D.T):
+        ax.scatter(np.full(len(v),j+1),v,c=[P[j]],s=28,alpha=.74,edgecolor='white',lw=.6,zorder=3)
+    ax.plot([1,2],D.mean(0),lw=2.3,c=ink,marker='D',ms=7.2,zorder=5)
+    ax.set_xticks([1,2],['Before','After']);ax.set_xlim(.67,2.33);ax.grid(False,axis='x')
+%%
+function pairedLines(ax,D,P,ink)
+plot(ax,[1 2],D','Color',[.76 .8 .83],'LineWidth',.95);
+for j=1:2
+    scatter(ax,repmat(j,size(D,1),1),D(:,j),33,P(j,:),'filled','MarkerEdgeColor','w','MarkerFaceAlpha',.78);
+end
+plot(ax,[1 2],mean(D,1),'d-','Color',ink,'LineWidth',2.3,'MarkerFaceColor',ink,'MarkerSize',7);
+xticks(ax,[1 2]);xticklabels(ax,{'Before','After'});xlim(ax,[.67 2.33]);ax.XGrid='off';
+end
+@@ histSeries
+def histSeries(ax,y,bins,c,density=False,alpha=.78,horizontal=False):
+    counts,edges=np.histogram(y,bins=bins,density=density)
+    q=(edges[1:]+edges[:-1])*.5;w=np.diff(edges)
+    return (ax.barh if horizontal else ax.bar)(q,counts,w,color=c,alpha=alpha,edgecolor='white',lw=.65)
+%%
+function b=histSeries(ax,y,bins,c,density,opacity,horizontal)
+if nargin<5,density=false;end
+if nargin<6,opacity=.78;end
+if nargin<7,horizontal=false;end
+if isscalar(bins),bins=linspace(min(y),max(y)+eps(max(y)),bins+1);end
+counts=histcounts(y,bins);q=(bins(1:end-1)+bins(2:end))/2;
+if density,counts=counts./(sum(counts)*diff(bins));end
+if horizontal,b=barh(ax,q,counts,1);else,b=bar(ax,q,counts,1);end
+set(b,'FaceColor',c,'FaceAlpha',opacity,'EdgeColor','w','LineWidth',.65);
+end
+@@ horizontalCI
+def horizontalCI(ax,y,lo,mid,hi,c,marker='o',ms=6):
+    ax.plot([lo,hi],[y,y],c=c,lw=1.6)
+    ax.plot([lo,hi],[y,y],c=c,marker='|',ms=7,ls='none',mew=1.25)
+    return ax.plot(mid,y,marker=marker,c=c,ms=ms,lw=0)[0]
+%%
+function hp=horizontalCI(ax,y,lo,mid,hi,c,mark,ms)
+if nargin<7,mark='o';end
+if nargin<8,ms=6;end
+plot(ax,[lo hi],[y y],'Color',c,'LineWidth',1.6);
+plot(ax,[lo hi],[y y],'|','Color',c,'MarkerSize',7,'LineWidth',1.25);
+hp=plot(ax,mid,y,mark,'Color',c,'MarkerSize',ms,'MarkerFaceColor',c);
+end

@@ -1,0 +1,94 @@
+@@ rates
+def rates(y,score):
+    y=y.astype(int);ix=np.argsort(-score,kind='stable')
+    if not 0<y.sum()<len(y): raise ValueError('Both classes required')
+    npos=y.sum();nneg=len(y)-npos
+    end=np.r_[np.nonzero(np.diff(score[ix]))[0],len(ix)-1]
+    tp=np.cumsum(y[ix])[end];fp=end+1-tp
+    fpr=np.r_[0,fp/nneg];tpr=np.r_[0,tp/npos];prec=np.r_[1,tp/(tp+fp)]
+    auc=np.sum(np.diff(fpr)*(tpr[1:]+tpr[:-1])*.5)
+    ap=np.dot(np.diff(tpr),prec[1:])
+    return fpr,tpr,prec,auc,ap
+%%
+function [fpr,tpr,prec,auc,ap]=rates(y,score)
+[sorted,ix]=sort(score,'descend');npos=sum(y);nneg=numel(y)-npos;
+assert(npos>0 && nneg>0,'Both classes required.');
+stop=[find(diff(sorted)~=0);numel(ix)];
+tp=cumsum(y(ix));tp=tp(stop);fp=stop-tp;
+fpr=[0;fp/nneg];tpr=[0;tp/npos];prec=[1;tp./(tp+fp)];
+auc=trapz(fpr,tpr);ap=sum(diff(tpr).*prec(2:end));
+end
+@@ reliability
+def reliability(y,score):
+    cuts=np.linspace(0,1,11);g=np.clip(np.searchsorted(cuts,score,side='right')-1,0,9)
+    count=np.bincount(g,minlength=10)
+    p=np.bincount(g,weights=score,minlength=10);rate=np.bincount(g,weights=y,minlength=10)
+    use=count>0
+    return p[use]/count[use],rate[use]/count[use],count
+%%
+function [x,yhat,count]=reliability(y,score)
+g=min(10,max(1,1+floor(score*10)));
+count=accumarray(g,1,[10 1]);p=accumarray(g,score,[10 1]);frac=accumarray(g,y,[10 1]);
+keep=count>0;x=p(keep)./count(keep);yhat=frac(keep)./count(keep);
+end
+@@ classTable
+def classTable(y,pred,classes):
+    table=np.zeros((classes,classes),dtype=int)
+    np.add.at(table,(y.astype(int),pred.astype(int)),1)
+    return table
+%%
+function M=classTable(y,pred,ncl)
+M=accumarray([y+1 double(pred)+1],1,[ncl ncl]);
+end
+@@ frontIndex
+def frontIndex(X):
+    # Minimize the first column and maximize the second. Cost ties favor higher scores.
+    order=np.lexsort((-X[:,1],X[:,0]));sel=[];best=-np.inf
+    for j in order:
+        if X[j,1]>best:sel.append(j);best=X[j,1]
+    return np.array(sel,dtype=int)
+%%
+function selection=frontIndex(X)
+[~,idx]=sortrows(X,[1 -2]);selection=[];best=-Inf;
+for j=idx(:)'
+    if X(j,2)>best
+        selection(end+1)=j;best=X(j,2);
+    end
+end
+end
+@@ pcaCalc
+def pcaCalc(F):
+    X=(F-F.mean(0))/F.std(0,ddof=1)
+    u,s,vt=np.linalg.svd(X,full_matrices=False)
+    U=vt.T[:,:2]
+    U*=np.sign(U[abs(U).argmax(axis=0),np.arange(2)])
+    return X@U,U,s[:2]**2/(s@s)
+%%
+function [Z,U,pct]=pcaCalc(F)
+X=(F-mean(F,1))./std(F,0,1);[~,S,U]=svd(X,'econ');
+U=U(:,1:2);
+for i=1:2,[~,j]=max(abs(U(:,i)));U(:,i)=U(:,i)*sign(U(j,i));end
+v=diag(S).^2;pct=v(1:2)/sum(v);Z=X*U;
+end
+@@ clusterSilhouette
+def clusterSilhouette(F,g):
+    from scipy.spatial.distance import cdist
+    M=cdist(F,F);u=np.unique(g);S=np.zeros(len(g))
+    for i,row in enumerate(M):
+        same=g==g[i]
+        if sum(same)<=1:continue
+        within=row[same].sum()/(same.sum()-1)
+        other=min(row[g==c].mean() for c in u if c!=g[i])
+        S[i]=(other-within)/max(other,within,1e-12)
+    return S
+%%
+function S=clusterSilhouette(F,g)
+groups=unique(g);n=numel(g);S=zeros(n,1);
+for i=1:n
+    dist=sqrt(sum((F-F(i,:)).^2,2));same=g==g(i);
+    if sum(same)<=1,continue;end
+    within=sum(dist(same))/(sum(same)-1);other=Inf;
+    for j=groups(groups~=g(i))',other=min(other,mean(dist(g==j)));end
+    S(i)=(other-within)/max([other within 1e-12]);
+end
+end

@@ -1,0 +1,80 @@
+﻿id,source,url,how_used
+mpl,Matplotlib example gallery,https://matplotlib.org/stable/gallery/,Reference/examples; local templates are independently implemented
+mpltypes,Matplotlib plot types,https://matplotlib.org/stable/plot_types/index.html,Reference/examples; local templates are independently implemented
+sns,Seaborn example gallery,https://seaborn.pydata.org/examples/,Reference/examples; local templates are independently implemented
+pg,Python Graph Gallery,https://python-graph-gallery.com/all-charts/,Reference/examples; local templates are independently implemented
+rougier,Scientific Visualization: Python & Matplotlib,https://github.com/rougier/scientific-visualization-book,Reference/examples; local templates are independently implemented
+science,SciencePlots styles,https://github.com/garrettj403/SciencePlots/wiki/Gallery,Reference/examples; local templates are independently implemented
+matlab,MathWorks plot types,https://www.mathworks.com/help/matlab/creating_plots/types-of-matlab-plots.html,Reference/examples; local templates are independently implemented
+gramm,gramm MATLAB visualization,https://github.com/piermorel/gramm,Reference/examples; local templates are independently implemented
+matfig,MATLAB Scientific Figures,https://github.com/Kkkakania/matlab-scientific-figures,Reference/examples; local templates are independently implemented
+rain,RainCloudPlots,https://github.com/RainCloudPlots/RainCloudPlots,Reference/examples; local templates are independently implemented
+violin,Violinplot-Matlab,https://github.com/bastibe/Violinplot-Matlab,Reference/examples; local templates are independently implemented
+notbox,notBoxPlot,https://github.com/raacampbell/notBoxPlot,Reference/examples; local templates are independently implemented
+shaded,shadedErrorBar,https://github.com/raacampbell/shadedErrorBar,Reference/examples; local templates are independently implemented
+heat,MATLAB Special Heatmap,https://github.com/slandarer/matlab-special-heatmap,Reference/examples; local templates are independently implemented
+spider,spider_plot,https://github.com/NewGuy012/spider_plot,Reference/examples; local templates are independently implemented
+skl,scikit-learn examples,https://scikit-learn.org/stable/auto_examples/index.html,Reference/examples; local templates are independently implemented
+signal,SciPy signal processing,https://docs.scipy.org/doc/scipy/reference/signal.html,Reference/examples; local templates are independently implemented
+cmap,Scientific Colour Maps,https://www.fabiocrameri.ch/colourmaps/,Reference/examples; local templates are independently implemented
+nature,Nature research figure guide,https://research-figure-guide.nature.com/,Further reading only. Official website responded HTTP 503 on 2026-12-25. No requirements inferred.
+sankey,MATLAB Sankey Plot,https://github.com/slandarer/MATLAB-sankey-plot,Reference/examples; local templates are independently implemented
+chord,MATLAB Chord Diagram,https://github.com/slandarer/MATLAB-chord-diagram,Reference/examples; local templates are independently implemented
+stat,statannotations,https://github.com/trevismd/statannotations,Reference/examples; local templates are independently implemented
+export,export_fig,https://github.com/altmany/export_fig,Reference/examples; local templates are independently implemented
+umap,UMAP project,https://github.com/lmcinnes/umap,Reference/examples; local templates are independently implemented
+shap,SHAP project,https://github.com/shap/shap,Reference/examples; local templates are independently implemented
+zoom,Matplotlib · inset axes,https://matplotlib.org/stable/gallery/subplots_axes_and_figures/zoom_inset_axes.html,Public documentation / further reading
+lines,Matplotlib · markers,https://matplotlib.org/stable/gallery/lines_bars_and_markers/marker_reference.html,Public documentation / further reading
+tiles,MathWorks · tiledlayout,https://www.mathworks.com/help/matlab/ref/tiledlayout.html,Public documentation / further reading
+styles,MathWorks · line properties,https://www.mathworks.com/help/matlab/ref/matlab.graphics.chart.primitive.line-properties.html,Public documentation / further reading
+stats,SciPy · statistics,https://docs.scipy.org/doc/scipy/reference/stats.html,Public documentation / further reading
+boot,SciPy · bootstrap,https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html,Public documentation / further reading
+ml,scikit-learn · metrics,https://scikit-learn.org/stable/modules/model_evaluation.html,Public documentation / further reading
+hist,Matplotlib · statistical plots,https://matplotlib.org/stable/gallery/statistics/index.html,Public documentation / further reading
+zoommat,MathWorks · axes,https://www.mathworks.com/help/matlab/ref/axes.html,Public documentation / further reading
+colmap,Matplotlib · color maps,https://matplotlib.org/stable/users/explain/colors/colormaps.html,Public documentation / further reading
+ieee-size,IEEE Author Center · Resolution and Size,https://journals.ieeeauthorcenter.ieee.org/create-your-ieee-journal-article/create-graphics-for-your-article/resolution-and-size/,"Format, font and size guidance, checked 2026-12-25"
+ieee-formats,IEEE Author Center · File Formatting,https://journals.ieeeauthorcenter.ieee.org/create-your-ieee-journal-article/create-graphics-for-your-article/file-formatting/,"Format, font and size guidance, checked 2026-12-25"
+ref_bar,matplotlib.org / bar,https://matplotlib.org/stable/gallery/lines_bars_and_markers/bar_label_demo.html,Visual method only. Independent MATLAB and Python implementation.
+ref_cleveland,www.data-to-viz.com / cleveland,https://www.data-to-viz.com/graph/lollipop.html,Visual method only. Independent MATLAB and Python implementation.
+ref_ggdist,mjskay/ggdist,https://github.com/mjskay/ggdist,Visual method only. Independent MATLAB and Python implementation.
+ref_dumbbell,r-graph-gallery.com / dumbbell,https://r-graph-gallery.com/web-extended-dumbbell-plot-ggplot2.html,Visual method only. Independent MATLAB and Python implementation.
+ref_ggalt,hrbrmstr/ggalt,https://github.com/hrbrmstr/ggalt,Visual method only. Independent MATLAB and Python implementation.
+ref_waterfall,chrispaulca/waterfall,https://github.com/chrispaulca/waterfall,Visual method only. Independent MATLAB and Python implementation.
+ref_forest,LSYS/forestplot,https://github.com/LSYS/forestplot,Visual method only. Independent MATLAB and Python implementation.
+ref_slope,leeper/slopegraph,https://github.com/leeper/slopegraph,Visual method only. Independent MATLAB and Python implementation.
+ref_ggbump,davidsjoberg/ggbump,https://github.com/davidsjoberg/ggbump,Visual method only. Independent MATLAB and Python implementation.
+ref_heatmap,jokergoo/ComplexHeatmap,https://github.com/jokergoo/ComplexHeatmap,Visual method only. Independent MATLAB and Python implementation.
+ref_likert,jbryer/likert,https://github.com/jbryer/likert,Visual method only. Independent MATLAB and Python implementation.
+ref_dabest,ACCLAB/DABEST-python,https://github.com/ACCLAB/DABEST-python,Visual method only. Independent MATLAB and Python implementation.
+ref_radar,matplotlib.org / radar,https://matplotlib.org/stable/gallery/specialty_plots/radar_chart.html,Visual method only. Independent MATLAB and Python implementation.
+ref_stem,python-graph-gallery.com / stem,https://python-graph-gallery.com/parallel-plot/,Visual method only. Independent MATLAB and Python implementation.
+ref_ggradar,ricardo-bion/ggradar,https://github.com/ricardo-bion/ggradar,Visual method only. Independent MATLAB and Python implementation.
+ref_patch,thomasp85/patchwork,https://github.com/thomasp85/patchwork,Visual method only. Independent MATLAB and Python implementation.
+ref_circlize,jokergoo/circlize,https://github.com/jokergoo/circlize,Visual method only. Independent MATLAB and Python implementation.
+ref_matsteps,matplotlib.org / matsteps,https://matplotlib.org/stable/gallery/lines_bars_and_markers/step_demo.html,Visual method only. Independent MATLAB and Python implementation.
+ref_events,matplotlib.org / events,https://matplotlib.org/stable/gallery/lines_bars_and_markers/eventplot_demo.html,Visual method only. Independent MATLAB and Python implementation.
+ref_prob,docs.scipy.org / prob,https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.probplot.html,Visual method only. Independent MATLAB and Python implementation.
+ref_polar,matplotlib.org / polar,https://matplotlib.org/stable/gallery/pie_and_polar_charts/polar_bar.html,Visual method only. Independent MATLAB and Python implementation.
+ref_corrplot,taiyun/corrplot,https://github.com/taiyun/corrplot,Visual method only. Independent MATLAB and Python implementation.
+ref_bland,www.statsmodels.org / bland,https://www.statsmodels.org/stable/generated/statsmodels.graphics.agreement.mean_diff_plot.html,Visual method only. Independent MATLAB and Python implementation.
+ref_eval,scikit-learn.org / eval,https://scikit-learn.org/stable/auto_examples/model_selection/plot_confusion_matrix.html,Visual method only. Independent MATLAB and Python implementation.
+ref_fft,docs.scipy.org / fft,https://docs.scipy.org/doc/scipy/tutorial/fft.html,Visual method only. Independent MATLAB and Python implementation.
+ref_control,python-control/python-control,https://github.com/python-control/python-control,Visual method only. Independent MATLAB and Python implementation.
+ref_plotly,plotly/plotly.py,https://github.com/plotly/plotly.py,Visual method only. Independent MATLAB and Python implementation.
+ref_matpie,matplotlib.org / matpie,https://matplotlib.org/stable/gallery/pie_and_polar_charts/pie_and_donut_labels.html,Visual method only. Independent MATLAB and Python implementation.
+ref_network,networkx/networkx,https://github.com/networkx/networkx,Visual method only. Independent MATLAB and Python implementation.
+ref_interval,matplotlib.org / interval,https://matplotlib.org/stable/gallery/lines_bars_and_markers/broken_barh.html,Visual method only. Independent MATLAB and Python implementation.
+ref_wilson,www.statsmodels.org / wilson,https://www.statsmodels.org/stable/generated/statsmodels.stats.proportion.proportion_confint.html,Visual method only. Independent MATLAB and Python implementation.
+ref_maty,matplotlib.org / maty,https://matplotlib.org/stable/gallery/subplots_axes_and_figures/two_scales.html,Visual method only. Independent MATLAB and Python implementation.
+ref_fit,ggobi/ggally,https://github.com/ggobi/ggally,Visual method only. Independent MATLAB and Python implementation.
+ref_roll,pandas.pydata.org / roll,https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.rolling.html,Visual method only. Independent MATLAB and Python implementation.
+ref_bee,seaborn.pydata.org / bee,https://seaborn.pydata.org/generated/seaborn.swarmplot.html,Visual method only. Independent MATLAB and Python implementation.
+ref_snkde,seaborn.pydata.org / snkde,https://seaborn.pydata.org/generated/seaborn.rugplot.html,Visual method only. Independent MATLAB and Python implementation.
+ref_ols,www.statsmodels.org / ols,https://www.statsmodels.org/stable/examples/notebooks/generated/linear_regression_diagnostics_plots.html,Visual method only. Independent MATLAB and Python implementation.
+ref_series,keras.io / series,https://keras.io/examples/vision/image_classification_from_scratch/,Visual method only. Independent MATLAB and Python implementation.
+ref_detcurve,scikit-learn.org / detcurve,https://scikit-learn.org/stable/modules/generated/sklearn.metrics.det_curve.html,Visual method only. Independent MATLAB and Python implementation.
+ref_welch,docs.scipy.org / welch,https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.welch.html,Visual method only. Independent MATLAB and Python implementation.
+ref_risk,lifelines.readthedocs.io / risk,https://lifelines.readthedocs.io/en/latest/lifelines.plotting.html,Visual method only. Independent MATLAB and Python implementation.
+ref_life,lifelines.readthedocs.io / life,https://lifelines.readthedocs.io/en/latest/fitters/univariate/NelsonAalenFitter.html,Visual method only. Independent MATLAB and Python implementation.

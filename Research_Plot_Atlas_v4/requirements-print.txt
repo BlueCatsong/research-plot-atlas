@@ -1,0 +1,2 @@
+# Optional. Only needed for paper_size.py.
+pypdf>=5

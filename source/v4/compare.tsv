@@ -1,0 +1,33 @@
+A01|bar|均值柱与试验点|Means and individual observations|零起点柱图与试验分布并排，保留均值与所有观测|bar raincloud|8.4 4.7|原始点 分布
+A02|grouped_bar|分组柱与工况差异|Grouped bars and condition profiles|按工况比较各方法的均值，配同尺度局部曲线|bar matlabgramm|9 4.8|多面板 多工况
+A03|stacked_bar|分阶段堆叠柱|Stacked cost breakdown|逐段标出用量和总量，识别成本来源|bar|8 4.65|组成
+A04|horizontal_bar|横向排名柱与波动|Ranked bars and dispersion|零起点绝对量与标准差并列，区分均值和稳定性|bar cleveland|8.7 4.5|排序 排名
+A05|error_bar|误差棒柱与均值区间|Bar chart with confidence intervals|均值和 95% t 区间，配区间细节与原始观测|ggdist bar|8.9 4.65|置信区间 原始点
+A06|lollipop|排序棒棒糖与重复观测|Ranked lollipops with replicates|以全体均值为参照，对齐每组样本、均值和离散程度|cleveland ggdist|8.85 4.65|排序 原始点
+A07|dumbbell|前后哑铃与净变化|Dumbbell and change bars|连接同一对象的两个读数，右侧对齐有符号变化量|dumbbell ggalt|8.95 4.65|前后对比 差值
+A08|waterfall|增减瀑布与累计轨迹|Running totals and contributions|起始量、逐步贡献和累计值，保留零基线|waterfall|8.15 4.8|消融
+A09|diverging_bar|基准偏差与达标比例|Diverging bars and target attainment|差值围绕指定阈值，附均值 95% t 区间和达标次数|ggdist bar|8.95 4.65|基准线 置信区间
+A10|dot_interval|点区间与森林读数表|Dot intervals with estimates|独立重复观测、均值和 95% t 区间，逐行对齐读数|forest ggdist|8.95 4.65|置信区间 原始点 森林图
+A11|bullet|目标子弹图与分位带|Bullet plot and quantiles|以观测范围、四分位距和均值核对目标值|ggdist cleveland|8.5 4.65|基准线 分布
+A12|percent_stacked|百分比堆叠与总用量|Composition and absolute totals|按方案核对各分量占比和绝对规模|bar|8.8 4.7|组成
+A13|butterfly|双侧镜像与增减量|Back-to-back bars with differences|共用量尺，逐项核对两个条件的水平及其差值|dumbbell bar|8.7 4.65|前后对比
+A14|pareto_chart|帕累托累计贡献图|Pareto chart and cumulative share|频数和累计占比纵向对齐，标记累计首次达到 80% 的类别|bar|8.25 4.95|排序
+A15|slope|双端直标斜率与排名|Directly labelled slopegraph|前后数值、排序和净变化，密集标签依次避让|slope ggbump|9 4.8|前后对比 排名
+A16|group_interval|多工况分组点区间|Faceted group intervals|按工况分面，在共用纵轴上核对每种方法的均值、标准误和重复观测|ggdist matlabgramm|9.75 4.85|多工况 多面板 原始点
+A17|marimekko|变宽堆叠与面积比较|Marimekko composition|宽度表示总量，高度表示组内比例，面积表示分量|bar|8.55 4.8|组成
+A18|range_bar|极差柱与分布区间|Range and interquartile bars|原始点、极差、四分位距、中位数和均值分层显示|ggdist raincloud|8.65 4.8|分布 原始点
+A19|deviation_table|逐次偏差与排名热图|Ranked deviation table|逐列显示相对整体均值的偏差，附均值与标准差|heatmap|9.45 4.65|排序 热力图
+A20|metric_matrix|多指标基准矩阵|Benchmark matrix and column leaders|各列独立比较同向指标，标出列最高值与每个方案的范围|heatmap|9.35 4.8|热力图 多指标
+A21|rank_bump|多阶段排名轨迹|Rank trajectories|按各阶段数值降序排名，连接名次并保留端点实测值|ggbump slope|9.35 4.95|排名 多工况
+A22|likert_share|双向量表构成|Diverging Likert responses|中性选项居中，五级回答占比与每项样本量对照|likert|9 4.75|组成
+A23|paired_forest|配对差值森林与原始变化|Paired changes with intervals|同一受试对象配对相减，分组展示变化分布与均值区间|dabest forest|9.2 4.8|配对 置信区间 森林图
+A24|win_matrix|两两胜率与平均胜率|Pairwise win fractions|同任务逐对比较，平局计半，主对角线留空|heatmap|8.7 5.3|矩阵 多指标
+A25|task_delta|多任务相对基线热图|Task-wise baseline differences|相对首列基线逐任务计算有符号差与平均差|heatmap dabest|9.6 4.9|热力图 基准线 差值
+D12|radar|雷达轮廓与指标读数|Radar and score matrix|同向 0–1 评分，多方法雷达叠加，右侧矩阵可直接读数|radar spider heatmap|9.6 5|雷达对比 多指标
+D13|parallel|平行坐标与逐项领先差|Parallel coordinates and gaps|同向量表的指标轮廓与相对逐项最高分的差距|stem heatmap|9 5.45|多指标 多面板
+D27|radar_facets|同尺度分面雷达|Small-multiple radar charts|逐个方案与相同的首行基线对照，各面板固定 0–1|spider ggradar patch|10.35 4.15|雷达对比 多面板 基准线
+D28|radar_band|重复测量四分位雷达|Quantile envelope radar|同向评分的中位轮廓与四分位带，配逐指标原始点|spider ggdist|9.7 5|雷达对比 分布 原始点
+D29|radar_delta|两条件雷达与逐项差值|Paired radar with signed changes|保留两组完整轮廓，对齐逐项增减及数值|radar dumbbell|9.6 5|雷达对比 差值 前后对比
+D30|radial_groups|径向分组柱与读数表|Grouped polar bars and values|共用零点的成组径向柱，附同尺度精确读数|circlize bar|9.65 5|径向 多指标
+D31|radar_target|目标雷达与缺口分解|Target radar and deficits|首行为逐指标目标，逐方案对比超出量与缺口|spider heatmap|9.8 5|雷达对比 基准线
+D32|ring_heatmap|同心环热图与线性对照|Ring heatmap with profiles|同心层表示方法，扇区表示指标，旁列折线供精确比较|circlize heatmap|9.7 5|径向 热力图

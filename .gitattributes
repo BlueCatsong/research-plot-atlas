@@ -1,0 +1,17 @@
+* text=auto eol=lf
+*.png binary
+*.pdf binary
+*.fig binary
+*.zip binary
+*.csv text eol=lf
+*.plot text eol=lf
+*.hplot text eol=lf
+*.mt text eol=lf
+*.pyt text eol=lf
+**/打开图册.html linguist-generated=true
+/论文绘图助手.html linguist-generated=true
+/docs/gallery/*.md linguist-generated=true
+/Research_Plot_Atlas_v4/data/** linguist-generated=true
+/Research_Plot_Atlas_v4/previews/** linguist-generated=true
+/Research_Plot_Atlas_v4/*.json linguist-generated=true
+/Research_Plot_Atlas_v4/*.csv linguist-generated=true

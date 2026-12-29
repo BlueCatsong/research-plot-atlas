@@ -1,0 +1,3 @@
+# Optional. Rebuilding the standalone scripts uses Black as a deterministic formatter.
+-r requirements.txt
+black==26.12.0

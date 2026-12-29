@@ -1,0 +1,149 @@
+@@ ^lineSet
+def lineSet(ax,x,Y,h,trace,marks=True,show=True):
+    for i,y in enumerate(Y.T): trace(ax,x,y,i,h[i+1],marks)
+    ax.set_xlim(x[0],x[-1])
+    if show:legend(ax,4 if Y.shape[1]>=7 else min(6,Y.shape[1]))
+%%
+function handles0=lineSet(ax0,x0,Y0,h0,marks0,show0)
+    if nargin<5,marks0=true;end
+    if nargin<6,show0=true;end
+    n0=size(Y0,2); handles0=gobjects(n0,1);
+    for jj0=1:n0
+        handles0(jj0)=drawLine(ax0,x0,Y0(:,jj0),jj0,h0{jj0+1},marks0);
+    end
+    xlim(ax0,[x0(1) x0(end)]);
+    if show0
+        nc0=6;if n0>=7,nc0=4;end
+        topLegend(ax0,handles0,h0(2:end),nc0);
+    end
+end
+@@ band
+def band(ax,x,lo,hi,c,alpha=.2):
+    return ax.fill_between(x,lo,hi,color=c,alpha=alpha,linewidth=0,label='_nolegend_')
+%%
+function hp=band(ax,x,lo,hi,c,alpha)
+if nargin<6, alpha=.2; end
+x=x(:);lo=lo(:);hi=hi(:);keep=isfinite(x+lo+hi);
+x=x(keep);lo=lo(keep);hi=hi(keep);
+hp=patch(ax,[x;flipud(x)],[lo;flipud(hi)],c,'FaceAlpha',alpha,'EdgeColor','none','HandleVisibility','off');
+end
+@@ vspan
+def vspan(ax,lo,hi,c,q=.12):
+    return ax.axvspan(lo,hi,color=c,alpha=q,lw=0,zorder=0)
+%%
+function hp=vspan(ax,lo,hi,c,q)
+if nargin<5,q=.12;end
+lim=ylim(ax);ylim(ax,lim);
+hp=patch(ax,[lo hi hi lo],lim([1 1 2 2]),c,'FaceAlpha',q,'EdgeColor','none','HandleVisibility','off');
+uistack(hp,'bottom');
+end
+@@ windowRange
+def windowRange(x,Y,request,ratio):
+    if request is None:request=x[0]+(x[-1]-x[0])*np.array(ratio)
+    lo,hi=request[:2]
+    select=(x>=lo)&(x<=hi)
+    if select.sum()<2:raise ValueError("Zoom window needs at least two data points")
+    val=Y[select]
+    y0,y1=np.nanmin(val),np.nanmax(val)
+    pad=max(.12*(y1-y0),abs(y1)*.004,1e-9)
+    return (lo,hi,y0-pad,y1+pad) if len(request)==2 else tuple(request)
+%%
+function q=windowRange(x,Y,request,ratio)
+if isempty(request),request=x(1)+(x(end)-x(1))*ratio;end
+sel=x>=request(1) & x<=request(2);
+assert(sum(sel)>=2,'Zoom window needs at least two data points.');
+if numel(request)==4,q=request;return;end
+part=Y(sel,:); low=min(part,[],'all','omitnan'); high=max(part,[],'all','omitnan');
+pad=max([.12*(high-low) abs(high)*.004 1e-9]);
+q=[request(1:2) low-pad high+pad];
+end
+@@ zoomLink
+def zoomLink(f,main,detail,region,c,top=True):
+    lo,hi,y0,y1=region
+    main.add_patch(Rectangle((lo,y0),hi-lo,y1-y0,lw=1.3,ls='--',edgecolor=c,facecolor=(*to_rgb(c),.055),zorder=5))
+    detail.set(xlim=(lo,hi),ylim=(y0,y1))
+    detail.tick_params(axis='both',labelsize=8,pad=2)
+    detail.xaxis.set_major_locator(MaxNLocator(4))
+    if detail.get_yscale()=='linear':detail.yaxis.set_major_locator(MaxNLocator(3))
+    for spine in detail.spines.values():spine.set(visible=True,edgecolor="black",linewidth=1)
+    for xx,u in [(lo,0),(hi,1)]:
+        line=ConnectionPatch((xx,y1 if top else y0),(u,-.132 if top else 1),coordsA='data',coordsB='axes fraction',axesA=main,axesB=detail,color=c,alpha=.58,lw=.8,ls='--',clip_on=False)
+        line.set_in_layout(False)
+        f.add_artist(line)
+%%
+function zoomLink(f,main,detail,box,col,top)
+if nargin<6,top=true;end
+rectangle(main,'Position',[box(1) box(3) diff(box(1:2)) diff(box(3:4))],'EdgeColor',col,'LineStyle','--','LineWidth',1.3);
+xlim(detail,box(1:2));ylim(detail,box(3:4));set(detail,'Box','on','FontSize',9,'XColor','k','YColor','k','GridColor',[.86 .89 .91],'GridColorMode','manual','XMinorGrid','off','YMinorGrid','off');
+drawnow;
+mp=main.Position; dp=detail.Position; xr=xlim(main); yr=ylim(main); yy=box(3+top);
+if strcmp(main.YScale,'log'),yr=log(yr);yy=log(yy);end
+for side=0:1
+    xA=mp(1)+mp(3)*(box(1+side)-xr(1))/diff(xr);
+    yA=mp(2)+mp(4)*(yy-yr(1))/diff(yr);
+    annotation(f,'line',[xA dp(1)+side*dp(3)],[yA dp(2)+((~top)-.156*top)*dp(4)],'Color',tint(col,.35),'LineStyle','--','LineWidth',.8);
+end
+end
+@@ tcrit
+def tcrit(n):
+    return stats.t.ppf(.975,n-1)
+%%
+function q=tcrit(n)
+assert(n>1,'Need at least two independent observations.');
+v=n-1;u=betaincinv(.05,v/2,.5);q=sqrt(v*(1-u)/u);
+end
+@@ ^zoomDraw
+def zoomDraw(ax,x,Y,reg,trace,marks=False):
+    lo,hi,y0,y1=reg
+    mask=(x>=lo)&(x<=hi)
+    for i,row in enumerate(Y.T):trace(ax,x[mask],row[mask],i,None,marks,lw=1.28,ms=3.8)
+    ax.set(xlim=(lo,hi),ylim=(y0,y1))
+%%
+function zoomDraw(ha0,x0,Y0,q0,mark0)
+    if nargin<5,mark0=false;end
+    keep0=x0>=q0(1) & x0<=q0(2);
+    for jj0=1:size(Y0,2)
+        drawLine(ha0,x0(keep0),Y0(keep0,jj0),jj0,'',mark0,'LineWidth',1.25,'MarkerSize',4);
+    end
+    xlim(ha0,q0(1:2));ylim(ha0,q0(3:4));
+end
+@@ withPadding
+def withPadding(arr,lo=.06,hi=.12):
+    y0,y1=np.nanmin(arr),np.nanmax(arr);span=max(y1-y0,1e-8)
+    return y0-lo*span,y1+hi*span
+%%
+function lim=withPadding(arr,lo,hi)
+if nargin<2,lo=.06;end
+if nargin<3,hi=.12;end
+mn=min(arr,[],'all','omitnan');mx=max(arr,[],'all','omitnan');
+sp=max(mx-mn,1e-8);lim=[mn-lo*sp mx+hi*sp];
+end
+@@ rolling
+def rolling(y,n):
+    return np.convolve(y,np.ones(n)/n,mode='valid')
+%%
+function z=rolling(y,n)
+z=conv(y(:),ones(n,1)/n,'valid');
+end
+@@ tickText
+def tickText(ax,lab,y=False):
+    (ax.set_yticks if y else ax.set_xticks)(np.arange(1,len(lab)+1),lab)
+%%
+function tickText(ax,lab,onY)
+if nargin<3,onY=false;end
+if onY,yticks(ax,1:numel(lab));yticklabels(ax,lab);
+else,xticks(ax,1:numel(lab));xticklabels(ax,lab);end
+end
+@@ avoidOverlap
+def avoidOverlap(y,gap):
+    order=np.argsort(y)
+    z=y[order].copy()
+    for i in range(1,len(z)):z[i]=max(z[i],z[i-1]+gap)
+    z-=np.mean(z-y[order])
+    return z[np.argsort(order)]
+%%
+function out=avoidOverlap(y,gap)
+[z,order]=sort(y);
+for i=2:numel(z),z(i)=max(z(i),z(i-1)+gap);end
+z=z-mean(z-y(order));out=y;out(order)=z;
+end

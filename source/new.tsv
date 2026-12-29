@@ -1,0 +1,106 @@
+I zoom_dual|双窗局部放大折线图|Twin zoom windows|在同一张图中比较瞬态尖峰和稳定段的细微差异
+I multipeak|多源峰值追踪图|Labelled multi-peak traces|分离峰值点和数值标签，比较各通道的最大响应
+I zoom_stack|总览与分段放大图|Overview and detail strips|主图标出两个时间段，下方并排展开细节
+I end_label|曲线末端直标图|Direct end labels|错开相邻末端文字，快速识别密集曲线
+I multi_style|多源线型与点标记图|Multi-source line and marker plot|用颜色、线型和错位标记共同编码多路传感器
+I relative_base|多源基线偏差图|Deviation from a reference|共用时间轴显示绝对值和相对首通道的偏差
+I envelope_bundle|多源包络与中心线|Range and median bundle|用逐时刻极差和四分位带概括多条同步曲线
+I threshold_window|越限区间标注图|Threshold excursions|给出报警线，突出首通道越限片段及首次越限时刻
+I index_lines|同基期指数折线图|Indexed trajectories|以各通道起点为 100 比较相对变化，起点不能为零
+I line_gaps|缺测区间折线图|Gaps and missing samples|缺测保留断线，标记每个中断边界
+I async_lines|异步传感器采样图|Asynchronous samples|以各自的时间戳展示不同采样频率，不强行对齐
+I align_peak|峰值对齐前后图|Peak registration|对齐每条曲线的主峰，观察滞后和响应形状
+I cascade_lines|等距错层多通道图|Offset strip traces|中心化后纵向错开，保留共用时间轴与幅值比例
+I focus_context|单路高亮与背景曲线|Focus and context|保留全部对照趋势，强调选定通道与背景中位数
+I line_facet|分面多源对照图|One channel per panel|各个子图共享纵轴范围，并叠加总体中位数
+I interval_lines|重复测量误差棒折线|Replicate means with SD|按采样点显示重复试验均值和样本标准差
+I multi_ci|多组均值与置信带|Pointwise t intervals|重复测量的逐点双侧 95% t 区间，非同时置信带
+I ensemble_lines|多次试验轨迹与均值|Ensemble trajectories|展示各次轨迹，突出每组均值及重复次数
+I log_tail|收敛尾部放大图|Log convergence with tail zoom|对数纵轴比较多算法误差，放大末段的收敛差异
+I cross_lines|交叉点与领先区间|Crossings and lead intervals|比较两条曲线领先区间，线性插值定位交点
+I rank_trace|动态排名折线图|Bump chart|多时刻通道名次变迁，名次 1 表示数值最大
+I phase_lines|工况分区多源折线|Phase bands and transitions|用背景分区标出三个运行阶段
+I slope_track|局部变化率对照|Levels and local derivatives|在均匀采样下对比测量值及其数值导数
+I cumsum_lines|累计量对照曲线|Cumulative exposure|梯形积分对比各通道随时间的累计响应
+I rolling_rms|滑动均方根对照|Rolling RMS traces|同窗长提取波动强度，边界使用完整窗口
+I residual_map|多路残差热图联排|Traces with residual map|将密集折线与相对通道中位数的残差矩阵对齐
+I paired_sources|实测与预测双编码|Paired observed and fitted lines|颜色代表对象，实虚线区分实测及预测
+I stagger_step|错时阶跃与触发点|Staggered step responses|并列显示指令变化与不同源的触发时刻
+I dropout_zoom|故障片段局部放大|Dropout detail|框选传感器短时跌落，展开故障附近采样点
+I ribbon_forecast|历史与多模型预测带|Forecast splice and ribbons|区分历史观测、各模型预测和给定上下界
+J paired_boot|配对差值估计图|Paired estimation plot|保留配对连线，用自助法展示均值差和百分位区间
+J split_cloud|对开雨云图|Split raincloud|同一横坐标两侧排布配对条件的密度和原始点
+J shift_function|分位数位移图|Quantile shift function|对比两个独立样本在 10% 至 90% 分位处的差异和点区间
+J quantile_dots|分位点堆积图|Quantile dot plot|每个点代表相同概率质量，比较分布宽度和尾部
+J mean_ci_raw|原始点与均值区间|Samples with t intervals|每组叠加原始测量点、均值及 95% t 置信区间
+J ecdf_band|经验分布与同时带|ECDF with DKW bands|使用 DKW 不等式为各组独立样本的分布函数构造同时带
+J ecdf_delta|双样本分布差异图|ECDF differences|标明两条经验分布函数的最大绝对距离
+J bootstrap_dist|自助法抽样分布|Bootstrap sampling distribution|显示自助法均值的分布、原估计和百分位区间
+J permutation|置换零分布图|Permutation null|比较独立可交换样本的观测均值差与双侧置换零分布
+J paired_slope|个体变化与差值排序|Paired slopes with sorted changes|联查每个对象的前后测量和有符号变化
+J nested_intervals|多层区间森林图|Nested quantile intervals|并列中位数、中央 50% 和 90% 样本范围
+J funnel_precision|精度漏斗图|Funnel plot|展示估计与标准误，标出固定效应中心和近似界限
+J meta_forest|加权效应森林图|Fixed-effect forest plot|逆方差合并独立效应量，菱形显示共同效应及区间
+J wilson_rate|比例与威尔逊区间|Wilson score intervals|从成功次数和总次数计算二项比例与 95% 区间
+J km_censored|含删失的生存曲线|Kaplan–Meier with censoring|从时间、事件及分组计算生存概率，单列删失点和风险人数
+J hazard_steps|累积风险阶梯图|Nelson–Aalen estimator|按事件时间累加事件数与风险集人数之比
+J ba_trend|趋势型一致性分析|Bland–Altman with trend|显示差值、平均偏倚和一致性界限，检查比例偏差
+J variance_profile|位置与离散度联图|Location and dispersion|对比组均值、标准差及中位绝对偏差
+J prob_superiority|优势概率矩阵|Probability of superiority|计算各组随机观测胜过另一组的比例，平局各计一半
+J lorenz|洛伦兹曲线与基尼系数|Lorenz curves and Gini|非负样本按从小到大累加，量化集中程度
+J violin_horizontal|横向小提琴与区间|Horizontal violins|横向并置核密度、四分位数及中位数
+J ridgeline_cdf|概率密度与分布函数联图|Density and cumulative panels|对照密度与经验累积概率，区分高峰和长尾
+J pi_ci|回归置信带与预测带|Confidence and prediction bands|区分均值估计和单次新观测的 95% 区间
+J simultaneous_rank|自助法名次概率图|Bootstrap rank probabilities|组内独立重抽样，计算各组均值落入每个名次的频率
+K tracking_board|跟踪误差与局部细节|Tracking diagnostics|联排参考轨迹、局部放大、误差时序及误差直方图
+K impact_board|冲击过程与峰值分析|Impact diagnostics|定位冲击峰、展开局部时间窗并比较累计冲量
+K spectral_board|波形、频谱与时频联图|Waveform and spectrogram|关联原始波形、短时频谱与整段频谱
+K model_board|分类性能四联图|Classification dashboard|同一份标签及概率下的 ROC、PR、校准和混淆矩阵
+K residual_board|回归影响诊断四联图|Influence diagnostics|核对残差、杠杆值和 Cook 距离，定位高影响点
+K joint_cloud|分组联合密度与边缘分布|Grouped joint density|对照分组散点、边缘直方图及协方差椭圆
+K map_slices|二维场与正交剖面|Field and orthogonal slices|选取场峰值的行列，展示正交切面及位置
+K contour_paths|轨迹与代价等高线|Paths on a cost surface|对照多条迭代路径和沿程目标值
+K ablation_board|消融与代价联图|Ablation and computational cost|比较变体指标变化、时延和综合折中
+K error_rose|平面误差与方向直方图|Error direction diagnostics|用误差向量、方向频数与长度分布排查偏移
+K spectrum_peaks|频谱多峰与频段放大|Spectral peak details|标出主要频率，展开最强峰附近频段与低频范围
+K confusion_pair|双混淆矩阵与差值|Confusion matrix comparison|同一批样本的两个分类器按行归一化后作差
+K learn_board|训练曲线与泛化差距|Training dynamics|联排损失、准确率和泛化差距，标出验证损失最低轮
+K grouped_trade|多目标筛选与平行坐标|Selection across objectives|在成本与精度平面选取前沿，回看各项指标
+K time_dist|分阶段时程与统计分布|Phased series and distributions|按运行阶段汇总多通道分布，与原曲线对应
+K drift_board|漂移与滑窗诊断|Drift monitoring|对照原始数据、滑动中心和离散度随时间变化
+K motion_board|平面运动学联图|Planar kinematics|同时显示轨迹、速度模长和加速度模长
+K robustness_board|噪声鲁棒性与相对退化|Robustness profiles|跨噪声等级比较多个模型得分与相对基线的下降
+K corr_board|相关矩阵与选中变量|Correlation drilldown|矩阵定位最强非对角相关项，展开散点及残差
+K event_board|事件锁定平均与试次矩阵|Event-locked trials|同一时标下对齐试次热图、均值和逐点标准误
+A group_interval|分组点区间图|Grouped interval plot|不同方法与工况的均值和标准误
+A marimekko|变宽堆叠柱状图|Marimekko chart|柱宽编码总量，柱内高度编码占比
+A range_bar|极差柱与中心点|Range and midpoint chart|直接标出每组最小值、最大值和中位数
+A deviation_table|偏差色块排名表|Ranked deviation table|保留数值的同时用发散色阶显示偏离目标的方向
+B horizon|折叠分层时序图|Horizon graph|将正负波动按幅度折叠成同高色带，压缩纵向空间
+B lead_lag|滑窗滞后相关热图|Moving lag correlation|在多个时间窗内估计两路信号的滞后相关
+B difference_fill|双曲线差值填充图|Signed difference area|用两种填充区分正负差值
+B lissajous|李萨如轨迹与时间编码|Time-coded Lissajous|用颜色标明轨迹随时间的前进方向
+C letter_value|嵌套分位箱线图|Letter-value intervals|从四分位扩展到更深尾部分位，并标示极端点
+C mirrored_hist|镜像直方图|Back-to-back histograms|使用共用分箱比较两组频数
+C normal_pp|正态 P–P 图|Normal P–P plot|将样本累计概率与拟合正态概率进行比较
+C rad_box|环形分组区间图|Radial interval plot|围绕周期展示分组中位数与四分位范围
+D scatter_ellipse|散点与覆盖椭圆|Covariance ellipses|用二维正态近似绘制每组 95% 数据椭圆
+D partial_corr|偏相关矩阵|Partial correlations|从精度矩阵估计控制其他变量后的相关
+D correlogram|混合相关矩阵图|Mixed correlogram|上三角显示相关系数，下三角显示散点，对角显示分布
+D pca_biplot|主成分双标图|PCA biplot|同时绘制标准化数据的主成分得分和载荷方向
+E roc_zoom|低误报区 ROC 放大图|Low-FPR ROC detail|突出低误报区内三种模型的表现
+E pr_iso|等 F1 线与 PR 曲线|Iso-F1 precision–recall|沿 PR 曲线标记最佳 F1 点，并绘制参考等值线
+E lift_gain|提升与累计增益曲线|Lift and cumulative gain|按预测分数排序，评估优先检查样本的收益
+E reliability_hist|可靠性图与分箱样本量|Reliability and support|检查预测概率校准程度和每箱样本数
+E cv_folds|交叉验证配对结果图|Paired cross-validation scores|将共用的数据折逐一配对，展示折间差异
+F order_map|变速阶次谱图|Order map|从等角度采样信号计算不同转速下的阶次幅值
+F campbell|坎贝尔图|Campbell diagram|叠加转频谐波与固有频率，标出潜在共振转速
+F spectrogram_ridge|时频脊线追踪图|Spectrogram ridge|提取各时间窗的最大能量频点，叠加在短时频谱上
+F bode_multi|多系统频响与共振峰|Multi-system Bode plot|对比阻尼和固有频率不同的系统，并标明峰值
+F step_specs|阶跃性能指标标注图|Step response specifications|标出峰值、2% 稳态带和给定时窗内的调节时间
+F vect_stream|标量场与矢量场叠加图|Scalar field with vectors|叠加速度模长与抽稀的方向箭头
+G alluvial|多阶段流带图|Multi-stage alluvial chart|按路径计数展示不同阶段间的流向
+G sunburst|两级旭日图|Two-level sunburst|以内外环的共同角度范围编码父子占比
+G arc_links|线性节点弧线图|Arc diagram|编码有序节点的成对关系，线宽表示连接权重
+H matrix_tracks|热图与行列汇总|Heatmap with marginal totals|将矩阵与行总量、列总量精确对齐
+H scatter_zoom|散点簇与局部放大|Scatter detail window|框选密集区域并放大局部分布

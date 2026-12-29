@@ -1,0 +1,95 @@
+@@ windowFFT
+def windowFFT(x,fs,n=128,step=16):
+    if len(x)<n:raise ValueError('Not enough samples')
+    t=np.arange(0,len(x)-n+1,step);w=np.hanning(n)
+    frame=x[t[:,None]+np.arange(n)]
+    spec=np.fft.rfft(frame*w,n=n,axis=1).T
+    return np.arange(n//2+1)*fs/n,(t+(n-1)/2)/fs,spec,w
+%%
+function [fr,t,Z,w]=windowFFT(x,fs,n,step)
+if nargin<3,n=128;end
+if nargin<4,step=16;end
+assert(numel(x)>=n,'Not enough samples.');
+q=0:step:numel(x)-n;w=.5-.5*cos(2*pi*(0:n-1)'/(n-1));
+frames=x((1:n)'+q);Z=fft(reshape(frames,n,[]).*w,n,1);
+Z=Z(1:floor(n/2)+1,:);fr=(0:floor(n/2))'*fs/n;t=(q+(n-1)/2)/fs;
+end
+@@ spectrum1
+def spectrum1(x,fs):
+    n=len(x);freq=np.fft.rfftfreq(n,1/fs)
+    mag=np.abs(np.fft.rfft(x))/n
+    mag[1:(n+1)//2]*=2
+    return freq,mag
+%%
+function [freq,mag]=spectrum1(x,fs)
+n=numel(x);freq=(0:floor(n/2))'*fs/n;
+mag=abs(fft(x(:)))/n;mag=mag(1:numel(freq));
+mag(2:floor((n+1)/2))=2*mag(2:floor((n+1)/2));
+end
+@@ psdCurve
+def psdCurve(x,fs):
+    freq,t,S,w=windowFFT(x-np.mean(x),fs,256,128)
+    p=np.mean(abs(S)**2,axis=1)/(fs*np.sum(w**2))
+    p[1:-1]*=2
+    return freq,p
+%%
+function [fr,p]=psdCurve(x,fs)
+[fr,~,S,w]=windowFFT(x-mean(x),fs,256,128);
+p=mean(abs(S).^2,2)/(fs*sum(w.^2));p(2:end-1)=2*p(2:end-1);
+end
+@@ morletMap
+def morletMap(x,fs,freq):
+    power=[]
+    for v in freq:
+        scale=6*fs/(2*np.pi*v)
+        k=int(np.ceil(5*scale));q=np.arange(-k,k+1)/scale
+        wave=np.exp(6j*q-.5*q*q)/np.sqrt(scale)
+        power.append(abs(signal.fftconvolve(x,wave,'same'))**2)
+    return 10*np.log10(np.array(power)+1e-12)
+%%
+function Z=morletMap(x,fs,freq)
+Z=zeros(numel(freq),numel(x));
+for i=1:numel(freq)
+    scale=6*fs/(2*pi*freq(i));k=ceil(5*scale);q=(-k:k)'/scale;
+    w=exp(6i*q-.5*q.^2)/sqrt(scale);Z(i,:)=10*log10(abs(conv(x,w,'same')).^2+1e-12)';
+end
+end
+@@ signalTime
+def signalTime(x):
+    dt=np.diff(x)
+    if np.any(dt<=0) or np.ptp(dt)>1e-5*np.mean(dt):raise ValueError('Uniform, increasing sampling times required')
+    return 1/np.mean(dt)
+%%
+function fs=signalTime(t)
+dt=diff(t);assert(all(dt>0) && (max(dt)-min(dt))<=1e-5*mean(dt),'Uniform, increasing sampling times required.');
+fs=1/mean(dt);
+end
+@@ response2
+def response2(t,z,w,impulse=False):
+    if not (0<z<1 and w>0):raise ValueError("Use positive frequency and 0 < damping < 1")
+    wd=w*np.sqrt(1-z*z)
+    if impulse:return w**2/wd*np.exp(-z*w*t)*np.sin(wd*t)
+    return 1-np.exp(-z*w*t)*(np.cos(wd*t)+z*w/wd*np.sin(wd*t))
+%%
+function y=response2(t,z,w,impulse)
+assert(z>0 && z<1 && w>0,'Use positive frequency and 0 < damping < 1.');
+wd=w*sqrt(1-z^2);
+if impulse
+    y=w^2/wd*exp(-z*w*t).*sin(wd*t);
+else
+    y=1-exp(-z*w*t).*(cos(wd*t)+z*w/wd*sin(wd*t));
+end
+end
+@@ rectGrid
+def rectGrid(D):
+    x=np.unique(D[:,0]);y=np.unique(D[:,1]);X,Y=np.meshgrid(x,y)
+    if len(D)!=X.size or np.unique(D[:,:2],axis=0).shape[0]!=len(D):raise ValueError("Need a complete rectangular grid")
+    order=np.lexsort((D[:,0],D[:,1]))
+    return (X,Y,*[D[order,j].reshape(X.shape) for j in range(2,D.shape[1])])
+%%
+function [X,Y,A,B]=rectGrid(D)
+x=unique(D(:,1));y=unique(D(:,2));[X,Y]=meshgrid(x,y);
+assert(size(D,1)==numel(X) && size(unique(D(:,1:2),'rows'),1)==numel(X),'Need a complete rectangular grid.');
+Z=sortrows(D,[2 1]);A=reshape(Z(:,3),numel(x),numel(y))';B=[];
+if size(D,2)>3,B=reshape(Z(:,4),numel(x),numel(y))';end
+end

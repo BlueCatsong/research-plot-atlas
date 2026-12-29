@@ -1,0 +1,123 @@
+@@ scoreCheck
+def scoreCheck(D):
+    if np.min(D)<0 or np.max(D)>1 or D.shape[1]<3:
+        raise ValueError('Use at least three higher-is-better metrics, already on a common 0 to 1 scale')
+%%
+function scoreCheck(D)
+assert(all(D(:)>=0 & D(:)<=1) && size(D,2)>=3,'Use at least three higher-is-better metrics, already on a common 0 to 1 scale.');
+end
+@@ webFrame
+def webFrame(ax,h,mode=0,fs=9.25):
+    # The common scale is fixed. Never stretch a poor score to the outer ring.
+    t=np.pi/2-2*np.pi*np.arange(len(h))/len(h)
+    x=np.cos(t);y=np.sin(t)
+    ax.set(xlim=(-1.52,1.52),ylim=(-1.245,1.245),xticks=[],yticks=[])
+    ax.set_aspect('equal',adjustable='box')
+    ax.grid(False)
+    if mode<2:
+        for k in range(4,0,-1):
+            v=k*.25;tx=x;ty=y
+            if mode:
+                z=np.linspace(0,2*np.pi,241);tx=np.cos(z);ty=np.sin(z)
+            ax.fill(tx*v,ty*v,color='#eef2f7' if k%2==0 else '#ffffff',ec='#8897a6' if k==4 else '#b2becb',lw=.95 if k==4 else .62,zorder=-8+(4-k)*.3)
+        if not mode:
+            for xi,yi in zip(x,y):ax.plot([0,xi],[0,yi],lw=.7,color='#a3b0bf',zorder=-4)
+    for name,xi,yi in zip(h,x,y):
+        ha='center' if abs(xi)<.15 else ('left' if xi>0 else 'right')
+        centerLabel(ax,xi*1.064,yi*1.125,name,fs,ha)
+    return x,y
+%%
+function [x,y]=webFrame(ax,h,mode,fs)
+if nargin<3,mode=0;end
+if nargin<4,fs=9.25;end
+t=pi/2-2*pi*(0:numel(h)-1)/numel(h);
+x=cos(t);y=sin(t);
+set(ax,'XLim',[-1.52 1.52],'YLim',[-1.245 1.245],'XTick',[],'YTick',[],'DataAspectRatio',[1 1 1]);grid(ax,'off');
+if mode<2
+    for k=4:-1:1
+        v=k*.25;tx=x;ty=y;
+        if mode>0,z=linspace(0,2*pi,241);tx=cos(z);ty=sin(z);end
+        fillCol=[1 1 1];if mod(k,2)==0,fillCol=[238 242 247]/255;end
+        ec=[178 190 203]/255;lw=.62;
+        if k==4,ec=[136 151 166]/255;lw=.95;end
+        patch(ax,tx*v,ty*v,fillCol,'EdgeColor',ec,'LineWidth',lw);
+    end
+    if mode==0
+        for j=1:numel(h),plot(ax,[0 x(j)],[0 y(j)],'LineWidth',.7,'Color',[163 176 191]/255);end
+    end
+end
+for j=1:numel(h)
+    ha='center';if x(j)>.15,ha='left';elseif x(j)<-.15,ha='right';end
+    centerLabel(ax,x(j)*1.064,y(j)*1.125,h{j},fs,ha);
+end
+end
+@@ webTrace
+def webTrace(ax,x,y,v,c,j,fill=True,width=1.85):
+    X=x*v;Y=y*v
+    if fill:
+        ax.fill(X,Y,fc=c,alpha=.095,ec='none',zorder=1)
+    handle,=ax.plot(np.r_[X,X[0]],np.r_[Y,Y[0]],color=tint(c,-.075),lw=width,
+        ls=['-','--','-.',':'][j%4],marker='os^Dvp'[j%6],ms=5.45,mec=tint(c,-.16),mfc='white' if j%2 else c,mew=1.25,zorder=4+j*.05)
+    return handle
+%%
+function handle=webTrace(ax,x,y,v,c,j,doFill,width)
+if nargin<7,doFill=true;end
+if nargin<8,width=1.85;end
+X=x.*v;Y=y.*v;
+if doFill,patch(ax,X,Y,c,'FaceAlpha',.095,'EdgeColor','none');end
+ls={'-','--','-.',':'};mk={'o','s','^','d','v','p'};fc=c;
+if mod(j,2)==0,fc=[1 1 1];end
+handle=plot(ax,[X X(1)],[Y Y(1)],'Color',tint(c,-.075),'LineWidth',width,'LineStyle',ls{mod(j-1,4)+1},...
+    'Marker',mk{mod(j-1,6)+1},'MarkerSize',5.5,'MarkerEdgeColor',tint(c,-.16),'MarkerFaceColor',fc);
+end
+@@ radarPair
+def radarPair(f,a):
+    a.set_position([.024,.125,.49,.752])
+    b=f.add_axes([.63,.125,.345,.752])
+    return b
+%%
+function b=radarPair(f,a)
+a.Position=[.024 .125 .49 .752];
+b=axes('Parent',f,'Position',[.63 .125 .345 .752]);hold(b,'on');
+end
+@@ chipTable
+def chipTable(ax,values,colors,rows,cols,fmt='%.2f',signed=False,leaders=False,fs=9.65):
+    V=np.asarray(values);nr,nc=V.shape
+    ax.set(xlim=(.5,nc+.5),ylim=(nr+.5,.5),yticks=np.arange(1,nr+1),yticklabels=rows,xticks=np.arange(1,nc+1),xticklabels=cols)
+    ax.grid(False)
+    ax.tick_params(axis="both",length=0,pad=6)
+    for i in range(nr):
+        for j in range(nc):
+            v=V[i,j];bold=leaders and v==V[i].max()
+            c=colors[int(v<0)] if signed else colors[j]
+            col=tint(c,.96-.54*min(1,abs(v)))
+            ax.add_patch(Rectangle((j+.515,i+.515),.97,.97,fc=col,ec='white',lw=.7))
+            if bold:ax.add_patch(Rectangle((j+.544,i+.544),.912,.912,fc='none',ec=tint(c,-.32),lw=1.25))
+            centerLabel(ax,j+1,i+1,fmt%v,fs,'center',bold)
+%%
+function chipTable(ax,V,colors,rows,cols,fmt,signed,leaders,fs)
+if nargin<6,fmt='%.2f';end
+if nargin<7,signed=false;end
+if nargin<8,leaders=false;end
+if nargin<9,fs=9.65;end
+[nr,nc]=size(V);
+set(ax,'XLim',[.5 nc+.5],'YLim',[.5 nr+.5],'YDir','reverse','YTick',1:nr,'YTickLabel',rows,'XTick',1:nc,'XTickLabel',cols,'TickLength',[0 0],'TickLabelInterpreter','none');grid(ax,'off');
+for i=1:nr
+    for j=1:nc
+        v=V(i,j);bold=leaders && v==max(V(i,:));c=colors(j,:);
+        if signed,c=colors(1+(v<0),:);end
+        col=tint(c,.96-.54*min(1,abs(v)));
+        rectangle(ax,'Position',[j-.485 i-.485 .97 .97],'FaceColor',col,'EdgeColor','w','LineWidth',.7);
+        if bold,rectangle(ax,'Position',[j-.456 i-.456 .912 .912],'FaceColor','none','EdgeColor',tint(c,-.32),'LineWidth',1.25);end
+        centerLabel(ax,j,i,sprintf(fmt,v),fs,'center',bold);
+    end
+end
+end
+@@ webLabels
+def webLabels(h):
+    return [k if len(k)<=6 else k[:5]+'.' for k in h]
+%%
+function labels=webLabels(h)
+labels=h;
+for i=1:numel(h),if numel(h{i})>6,labels{i}=[h{i}(1:5) '.'];end,end
+end

@@ -1,0 +1,91 @@
+﻿编号,图形,英文ID,数据实例数,首选实例,可直接核对的内容,方法参考
+A01,均值柱与试验点,bar,6,4,零起点柱图与试验分布并排，保留均值与所有观测,https://matplotlib.org/stable/gallery/lines_bars_and_markers/bar_label_demo.html | https://github.com/RainCloudPlots/RainCloudPlots
+A02,分组柱与工况差异,grouped_bar,6,6,按工况比较各方法的均值，配同尺度局部曲线,https://matplotlib.org/stable/gallery/lines_bars_and_markers/bar_label_demo.html | https://github.com/piermorel/gramm
+A03,分阶段堆叠柱,stacked_bar,6,4,逐段标出用量和总量，识别成本来源,https://matplotlib.org/stable/gallery/lines_bars_and_markers/bar_label_demo.html
+A04,横向排名柱与波动,horizontal_bar,6,4,零起点绝对量与标准差并列，区分均值和稳定性,https://matplotlib.org/stable/gallery/lines_bars_and_markers/bar_label_demo.html | https://www.data-to-viz.com/graph/lollipop.html
+A05,误差棒柱与均值区间,error_bar,6,4,均值和 95% t 区间，配区间细节与原始观测,https://github.com/mjskay/ggdist | https://matplotlib.org/stable/gallery/lines_bars_and_markers/bar_label_demo.html
+A06,排序棒棒糖与重复观测,lollipop,6,4,以全体均值为参照，对齐每组样本、均值和离散程度,https://www.data-to-viz.com/graph/lollipop.html | https://github.com/mjskay/ggdist
+A07,前后哑铃与净变化,dumbbell,6,4,连接同一对象的两个读数，右侧对齐有符号变化量,https://r-graph-gallery.com/web-extended-dumbbell-plot-ggplot2.html | https://github.com/hrbrmstr/ggalt
+A08,增减瀑布与累计轨迹,waterfall,6,4,起始量、逐步贡献和累计值，保留零基线,https://github.com/chrispaulca/waterfall
+A09,基准偏差与达标比例,diverging_bar,6,4,差值围绕指定阈值，附均值 95% t 区间和达标次数,https://github.com/mjskay/ggdist | https://matplotlib.org/stable/gallery/lines_bars_and_markers/bar_label_demo.html
+A10,点区间与森林读数表,dot_interval,6,4,独立重复观测、均值和 95% t 区间，逐行对齐读数,https://github.com/LSYS/forestplot | https://github.com/mjskay/ggdist
+A11,目标子弹图与分位带,bullet,6,4,以观测范围、四分位距和均值核对目标值,https://github.com/mjskay/ggdist | https://www.data-to-viz.com/graph/lollipop.html
+A12,百分比堆叠与总用量,percent_stacked,6,4,按方案核对各分量占比和绝对规模,https://matplotlib.org/stable/gallery/lines_bars_and_markers/bar_label_demo.html
+A13,双侧镜像与增减量,butterfly,6,4,共用量尺，逐项核对两个条件的水平及其差值,https://r-graph-gallery.com/web-extended-dumbbell-plot-ggplot2.html | https://matplotlib.org/stable/gallery/lines_bars_and_markers/bar_label_demo.html
+A14,帕累托累计贡献图,pareto_chart,6,4,频数和累计占比纵向对齐，标记累计首次达到 80% 的类别,https://matplotlib.org/stable/gallery/lines_bars_and_markers/bar_label_demo.html
+A15,双端直标斜率与排名,slope,6,4,前后数值、排序和净变化，密集标签依次避让,https://github.com/leeper/slopegraph | https://github.com/davidsjoberg/ggbump
+A16,多工况分组点区间,group_interval,6,6,按工况分面，在共用纵轴上核对每种方法的均值、标准误和重复观测,https://github.com/mjskay/ggdist | https://github.com/piermorel/gramm
+A17,变宽堆叠与面积比较,marimekko,6,4,宽度表示总量，高度表示组内比例，面积表示分量,https://matplotlib.org/stable/gallery/lines_bars_and_markers/bar_label_demo.html
+A18,极差柱与分布区间,range_bar,6,4,原始点、极差、四分位距、中位数和均值分层显示,https://github.com/mjskay/ggdist | https://github.com/RainCloudPlots/RainCloudPlots
+A19,逐次偏差与排名热图,deviation_table,6,4,逐列显示相对整体均值的偏差，附均值与标准差,https://github.com/jokergoo/ComplexHeatmap
+A20,多指标基准矩阵,metric_matrix,6,4,各列独立比较同向指标，标出列最高值与每个方案的范围,https://github.com/jokergoo/ComplexHeatmap
+A21,多阶段排名轨迹,rank_bump,6,4,按各阶段数值降序排名，连接名次并保留端点实测值,https://github.com/davidsjoberg/ggbump | https://github.com/leeper/slopegraph
+A22,双向量表构成,likert_share,6,4,中性选项居中，五级回答占比与每项样本量对照,https://github.com/jbryer/likert
+A23,配对差值森林与原始变化,paired_forest,6,4,同一受试对象配对相减，分组展示变化分布与均值区间,https://github.com/ACCLAB/DABEST-python | https://github.com/LSYS/forestplot
+A24,两两胜率与平均胜率,win_matrix,6,4,同任务逐对比较，平局计半，主对角线留空,https://github.com/jokergoo/ComplexHeatmap
+A25,多任务相对基线热图,task_delta,6,4,相对首列基线逐任务计算有符号差与平均差,https://github.com/jokergoo/ComplexHeatmap | https://github.com/ACCLAB/DABEST-python
+B07,阶梯命令与逐段积分,step_plot,3,3,显示设定值、各段积分和时间加权均值,https://matplotlib.org/stable/gallery/lines_bars_and_markers/step_demo.html | https://matplotlib.org/stable/gallery/lines_bars_and_markers/bar_label_demo.html
+B09,双纵轴与同步观测关系,dual_axis,3,1,保留电流与力的不同单位，另用同步散点展示两者关系及时间顺序,https://matplotlib.org/stable/gallery/subplots_axes_and_figures/two_scales.html | https://github.com/ggobi/ggally
+B15,移动均值与局部波动,rolling_trend,3,1,15 点居中移动均值及样本标准差带，下方对齐原值与局部均值的差,https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.rolling.html
+B16,事件栅格与边际频数,event_raster,3,1,时间直方图和各试次计数对应到单个事件,https://matplotlib.org/stable/gallery/lines_bars_and_markers/eventplot_demo.html | https://github.com/thomasp85/patchwork
+C08,蜂群点与中位分布,beeswarm,3,1,各组观测点沿值轴排开，叠加中位数及四分位范围，配半密度轮廓,https://seaborn.pydata.org/generated/seaborn.swarmplot.html | https://github.com/RainCloudPlots/RainCloudPlots
+C12,配对轨迹与变化分布,paired,3,1,同一对象连线、两个边缘分布和配对变化,https://github.com/ACCLAB/DABEST-python | https://github.com/RainCloudPlots/RainCloudPlots
+C13,独立组差异森林图,forest,3,1,独立样本相对首组的均值差及 95% Welch 区间，配原始分布,https://github.com/LSYS/forestplot | https://github.com/mjskay/ggdist
+C14,正态 Q–Q 与偏离量,qq,3,1,分位数对照与直线拟合残差，定位尾部偏离,https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.probplot.html
+C17,地毯图与分组密度,rug,3,1,对齐各组原始测量刻线和核密度轮廓，直接读出中位数位置,https://seaborn.pydata.org/generated/seaborn.rugplot.html | https://github.com/mjskay/ggdist
+C19,标准差与组内波动,mean_sd,3,1,均值 ± 1 个样本标准差，原始点与组内波动并列，保留数值读数,https://github.com/mjskay/ggdist | https://github.com/RainCloudPlots/RainCloudPlots
+C23,正态 P–P 与概率差,normal_pp,3,1,拟合概率、经验概率和逐点偏差,https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.probplot.html
+C24,环形分位带与区间对照,rad_box,3,1,周期分组中位数、四分位带与逐组观测,https://matplotlib.org/stable/gallery/pie_and_polar_charts/polar_bar.html | https://github.com/mjskay/ggdist
+D02,回归区间与残差诊断,regression,3,1,回归直线与均值 95% 置信带，另列残差和样本量，检查趋势与拟合偏离,https://www.statsmodels.org/stable/examples/notebooks/generated/linear_regression_diagnostics_plots.html
+D10,三角相关热图与散点,triangular_heatmap,3,2,下三角 Pearson 相关、上三角原始点、对角线直方图,https://github.com/taiyun/corrplot | https://github.com/jokergoo/ComplexHeatmap
+D11,气泡相关与数值矩阵,bubble_corr,3,3,面积编码相关强度，逐对报告系数，对角线显示分布,https://github.com/taiyun/corrplot | https://github.com/jokergoo/ComplexHeatmap
+D12,雷达轮廓与指标读数,radar,6,6,同向 0–1 评分，多方法雷达叠加，右侧矩阵可直接读数,https://matplotlib.org/stable/gallery/specialty_plots/radar_chart.html | https://github.com/NewGuy012/spider_plot | https://github.com/jokergoo/ComplexHeatmap
+D13,平行坐标与逐项领先差,parallel,6,5,同向量表的指标轮廓与相对逐项最高分的差距,https://python-graph-gallery.com/parallel-plot/ | https://github.com/jokergoo/ComplexHeatmap
+D14,一致性界限与差值分布,bland_altman,3,1,偏倚、均值 ± 1.96 SD 一致性界限和差值频数,https://www.statsmodels.org/stable/generated/statsmodels.graphics.agreement.mean_diff_plot.html
+D19,分箱散点与箱内分布,binned_scatter,3,1,等频分箱，比较响应均值的 95% t 区间和每箱样本四分位数,https://github.com/mjskay/ggdist | https://github.com/ggobi/ggally
+D27,同尺度分面雷达,radar_facets,6,4,逐个方案与相同的首行基线对照，各面板固定 0–1,https://github.com/NewGuy012/spider_plot | https://github.com/ricardo-bion/ggradar | https://github.com/thomasp85/patchwork
+D28,重复测量四分位雷达,radar_band,6,4,同向评分的中位轮廓与四分位带，配逐指标原始点,https://github.com/NewGuy012/spider_plot | https://github.com/mjskay/ggdist
+D29,两条件雷达与逐项差值,radar_delta,6,6,保留两组完整轮廓，对齐逐项增减及数值,https://matplotlib.org/stable/gallery/specialty_plots/radar_chart.html | https://r-graph-gallery.com/web-extended-dumbbell-plot-ggplot2.html
+D30,径向分组柱与读数表,radial_groups,6,6,共用零点的成组径向柱，附同尺度精确读数,https://github.com/jokergoo/circlize | https://matplotlib.org/stable/gallery/lines_bars_and_markers/bar_label_demo.html
+D31,目标雷达与缺口分解,radar_target,6,5,首行为逐指标目标，逐方案对比超出量与缺口,https://github.com/NewGuy012/spider_plot | https://github.com/jokergoo/ComplexHeatmap
+D32,同心环热图与线性对照,ring_heatmap,6,6,同心层表示方法，扇区表示指标，旁列折线供精确比较,https://github.com/jokergoo/circlize | https://github.com/jokergoo/ComplexHeatmap
+E03,多模型混淆矩阵对照,confusion,3,2,同一批样本、同一阈值，核对计数与按真值归一化的比例,https://scikit-learn.org/stable/auto_examples/model_selection/plot_confusion_matrix.html
+E04,训练损失与验证准确率,loss,3,1,联看训练与验证轨迹，同步标记最小验证损失所在轮次及对应准确率,https://keras.io/examples/vision/image_classification_from_scratch/
+E07,UMAP 嵌入与组特征,umap,3,1,投影坐标和各类原始特征的平均标准分并排，避免仅凭投影距离解释分组,https://github.com/lmcinnes/umap | https://github.com/jokergoo/ComplexHeatmap
+E09,特征贡献与样本分布,feature_importance,3,1,指定线性模型的平均绝对贡献和每个样本的有符号贡献,https://github.com/RainCloudPlots/RainCloudPlots | https://www.data-to-viz.com/graph/lollipop.html
+E12,精度与资源开销,efficiency,3,1,时延与精度关系，配每个方法的内存及能耗,https://github.com/jokergoo/ComplexHeatmap | https://github.com/thomasp85/patchwork
+E13,分类阈值与指标权衡,threshold_sweep,3,1,在同一阈值格点上检查精确率、召回率和 F1，同时列出最优点与对应计数,https://scikit-learn.org/stable/auto_examples/model_selection/plot_confusion_matrix.html
+E14,误报与漏报局部对照,det,3,1,共用全域误报与漏报量尺，分出低误报区间，按真实阈值逐一计算各模型阶梯轨迹,https://scikit-learn.org/stable/modules/generated/sklearn.metrics.det_curve.html | https://scikit-learn.org/stable/auto_examples/model_selection/plot_confusion_matrix.html
+E15,预测一致性与误差,parity,3,1,实测与预测的恒等线对照及逐样本误差,https://www.statsmodels.org/stable/generated/statsmodels.graphics.agreement.mean_diff_plot.html | https://github.com/thomasp85/patchwork
+E16,回归残差与边际分布,residual_model,3,1,用共同纵轴对齐拟合残差与样本直方图，标出零线和均方根误差,https://www.statsmodels.org/stable/examples/notebooks/generated/linear_regression_diagnostics_plots.html | https://seaborn.pydata.org/generated/seaborn.rugplot.html
+E24,交叉验证配对与折间差,cv_folds,3,3,保留同一测试折的连线和相对首列模型的逐折差值,https://github.com/jokergoo/ComplexHeatmap | https://github.com/ACCLAB/DABEST-python
+F01,功率谱与主峰频带,psd,3,1,相同分段设置下核对输入和响应的 Welch 功率谱，单独放大输入主峰附近频段,https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.welch.html
+F02,全频谱与峰值细节,fft,3,2,单边幅值全谱、主要峰值和低幅分量，保留原始频率分辨率,https://docs.scipy.org/doc/scipy/tutorial/fft.html
+F05,阶跃响应与稳态局部,step_response,3,2,欠阻尼模型的阶跃响应、主要峰值和稳态误差放大,https://github.com/python-control/python-control
+F14,帕累托前沿与效率损失,pareto_front,3,1,以相同时延预算下的最佳准确率为参照，显示候选落差,https://github.com/plotly/plotly.py | https://github.com/thomasp85/patchwork
+F15,灵敏度与极端跨度,sensitivity,3,1,顺序比较低值及高值下的响应变化与跨度,https://r-graph-gallery.com/web-extended-dumbbell-plot-ggplot2.html | https://github.com/hrbrmstr/ggalt
+F16,脉冲响应与衰减细节,impulse,3,1,多阻尼比系统使用共用时间尺度并单列衰减尾部,https://github.com/python-control/python-control
+F17,奈奎斯特与频率响应,nyquist,3,1,保留正负频率支路，配对数频率下响应到临界点的距离，标记采样最小值,https://github.com/python-control/python-control
+F18,根轨迹与稳定裕量趋势,root_locus,3,1,增益扫描、极点轨迹及最大实部过零位置,https://github.com/python-control/python-control
+F24,极坐标与展开方向响应,polar,3,3,径向方向图配同数据线性角度对照,https://matplotlib.org/stable/gallery/pie_and_polar_charts/polar_bar.html
+F27,坎贝尔图与交叉转速,campbell,3,2,按模态、阶次和转速列出交点，供排查潜在共振,https://github.com/python-control/python-control | https://github.com/thomasp85/patchwork
+F30,阶跃超调与调节过程,step_specs,3,1,标出首个峰值、2% 稳态带及进入稳态带的采样时刻，右侧局部放大,https://github.com/python-control/python-control
+G01,饼图与绝对量对照,pie,3,1,将份额映射到扇区，按绝对量排序核对,https://matplotlib.org/stable/gallery/pie_and_polar_charts/pie_and_donut_labels.html | https://www.data-to-viz.com/graph/lollipop.html
+G02,环形图与组成排名,donut,3,1,总量、各分量占比与按大小排序的读数,https://matplotlib.org/stable/gallery/pie_and_polar_charts/pie_and_donut_labels.html | https://www.data-to-viz.com/graph/lollipop.html
+G06,弦图与连接权重,chord,3,2,对称非负连接的弦图与节点强度排名,https://github.com/jokergoo/circlize | https://github.com/networkx/networkx
+G07,节点网络与邻接热图,network,3,3,对照节点连接与邻接权重矩阵,https://github.com/networkx/networkx | https://github.com/jokergoo/ComplexHeatmap
+G12,弧线图与节点负载,arc_links,3,2,节点按原序排列，逐点对齐连接权重之和,https://github.com/networkx/networkx
+H04,事件时间轴与持续时间,interval_timeline,3,3,每项的起止区间与时长直接对齐,https://matplotlib.org/stable/gallery/lines_bars_and_markers/broken_barh.html
+H06,方向玫瑰与角度直方图,polar_hist,3,1,同一分箱的方向分布与角度频数，零度向右、逆时针增加,https://matplotlib.org/stable/gallery/pie_and_polar_charts/polar_bar.html
+I21,动态排名与原始读数,rank_trace,6,3,各时刻按数值从大到小排序，附同时间轴的信号读数,https://github.com/davidsjoberg/ggbump
+I28,错时阶跃与变化量,stagger_step,6,1,阶梯触发时刻及各次指令跳变量,https://matplotlib.org/stable/gallery/lines_bars_and_markers/step_demo.html
+J05,组均值区间与试验分布,mean_ci_raw,3,1,并排展示各组实测值、分布与样本均值的双侧 95% t 置信区间,https://github.com/mjskay/ggdist | https://github.com/RainCloudPlots/RainCloudPlots
+J11,多层区间与观测分布,nested_intervals,3,1,原始点、中位数、中央 50% 与 90% 经验区间,https://github.com/mjskay/ggdist | https://github.com/LSYS/forestplot
+J13,逆方差加权森林图,meta_forest,3,1,共同效应、逐项权重、效应量及 95% 正态区间,https://github.com/LSYS/forestplot
+J14,二项比例与威尔逊区间,wilson_rate,3,1,双侧 95% Wilson 区间、成功次数与总次数逐行对照,https://www.statsmodels.org/stable/generated/statsmodels.stats.proportion.proportion_confint.html | https://github.com/LSYS/forestplot
+J16,累积风险与在险人数,hazard_steps,3,1,Nelson–Aalen 阶梯估计，另表逐组对齐各时点前仍在险的样本数,https://lifelines.readthedocs.io/en/latest/lifelines.plotting.html | https://lifelines.readthedocs.io/en/latest/fitters/univariate/NelsonAalenFitter.html
+J20,洛伦兹曲线与均等差距,lorenz,3,1,各组累计份额、基尼系数及与完全均等线的差距,https://github.com/thomasp85/patchwork
+J24,自助法排名与均值分布,simultaneous_rank,3,3,各组重抽样均值分布与名次频率联合查看,https://github.com/jokergoo/ComplexHeatmap | https://github.com/mjskay/ggdist
+J27,标准差与不确定性对照,interval_compare,6,1,同一批观测上对照极差、标准差、标准误和均值置信区间,https://github.com/mjskay/ggdist | https://github.com/LSYS/forestplot
+J28,组内配对变化与增减构成,paired_change,6,1,保留每个对象的后测减前测，按组给出均值 95% t 区间及增减、持平人数,https://github.com/ACCLAB/DABEST-python | https://github.com/mjskay/ggdist
+K09,消融收益与三项开销,ablation_board,3,1,相对基准的准确率增益，对照各配置的时延、内存和能耗,https://github.com/jokergoo/ComplexHeatmap | https://matplotlib.org/stable/gallery/lines_bars_and_markers/bar_label_demo.html

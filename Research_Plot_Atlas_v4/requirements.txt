@@ -1,0 +1,4 @@
+# Core plotting dependencies. Optional embeddings have their own requirements file.
+numpy>=1.26
+scipy>=1.11
+matplotlib>=3.9

@@ -1,0 +1,65 @@
+@@ sampleQuant
+def sampleQuant(data,p):
+    return np.quantile(data,p,axis=0)
+%%
+function z=sampleQuant(data,p)
+% 采用与 NumPy 默认一致的线性插值顺序统计量，观测按行排列。
+if isvector(data),data=data(:);end
+X=sort(data,1);idx=1+(size(X,1)-1)*p(:);
+a=floor(idx);b=ceil(idx);w=idx-a;
+z=(1-w).*X(a,:)+w.*X(b,:);
+end
+@@ stepCoords
+def stepCoords(x,y):
+    return np.repeat(x,2)[1:],np.repeat(y,2)[:-1]
+%%
+function [xx,yy]=stepCoords(x,y)
+xx=repelem(x(:),2);yy=repelem(y(:),2);xx=xx(2:end);yy=yy(1:end-1);
+end
+@@ sampleKde
+def sampleKde(x,q):
+    x=np.asarray(x).ravel()
+    width=max(np.std(x,ddof=1)*len(x)**(-.2),1.e-10)
+    return np.mean(np.exp(-.5*((q[:,None]-x[None,:])/width)**2),axis=1)/(np.sqrt(2*np.pi)*width)
+%%
+function y=sampleKde(x,q)
+x=x(:);width=max(std(x)*numel(x)^(-.2),1e-10);
+y=mean(exp(-.5*((q(:)-x')/width).^2),2)/(sqrt(2*pi)*width);
+end
+@@ displayHeat
+def displayHeat(f,a,M,cm,label,lim=None,fmt=None,bar=True,reverse=True):
+    bounds=lim if lim is not None else [np.nanmin(M),np.nanmax(M)]
+    im=a.imshow(M,origin='upper' if reverse else 'lower',cmap=cm,aspect='auto',interpolation='nearest',vmin=bounds[0],vmax=bounds[1],extent=(.5,M.shape[1]+.5,M.shape[0]+.5,.5) if reverse else (.5,M.shape[1]+.5,.5,M.shape[0]+.5))
+    a.grid(False)
+    if bar:f.colorbar(im,ax=a,pad=.028,shrink=.89,label=label)
+    if fmt is not None:
+        for i,j in np.ndindex(M.shape):
+            v=M[i,j]
+            if np.isfinite(v):
+                rgb=im.cmap(im.norm(v))
+                clr='#162837' if np.dot(rgb[:3],[.299,.587,.114])>.56 else 'white'
+                a.text(j+1,i+1,fmt%v,color=clr,ha='center',va='center',fontsize=9.3)
+    return im
+%%
+function im=displayHeat(a,M,cmap,label,lim,fmt,barFlag,reverse)
+if nargin<5 || isempty(lim),lim=[min(M,[],'all','omitnan') max(M,[],'all','omitnan')];end
+if nargin<6,fmt='';end
+if nargin<7,barFlag=true;end
+if nargin<8,reverse=true;end
+if diff(lim)<=0,lim(2)=lim(1)+1;end
+im=imagesc(a,M,lim);im.AlphaData=isfinite(M);colormap(a,cmap);clim(a,lim);
+xlim(a,[.5 size(M,2)+.5]);ylim(a,[.5 size(M,1)+.5]);
+if reverse,a.YDir='reverse';else,a.YDir='normal';end
+grid(a,'off');a.TickLength=[0 0];
+if barFlag,cb=colorbar(a);cb.Label.String=label;end
+if ~isempty(fmt)
+    for ii=1:size(M,1)
+        for jj=1:size(M,2)
+            v=M(ii,jj);if ~isfinite(v),continue;end
+            idx=max(1,min(size(cmap,1),1+floor((v-lim(1))/diff(lim)*size(cmap,1))));
+            color=[1 1 1];if cmap(idx,:)*[.299;.587;.114]>.56,color=[.08 .15 .22];end
+            text(a,jj,ii,sprintf(fmt,v),'Color',color,'HorizontalAlignment','center','FontSize',10);
+        end
+    end
+end
+end

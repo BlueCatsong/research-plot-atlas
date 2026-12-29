@@ -1,0 +1,189 @@
+@@ rowFrame
+def rowFrame(ax,labels,n,bands=True):
+    ax.set(ylim=(n+.5,.5),yticks=range(1,n+1) if labels else [],yticklabels=labels or [])
+    ax.tick_params(axis="y",length=0,pad=6)
+    if bands:
+        for j in range(2,n+1,2):
+            ax.axhspan(j-.49,j+.49,fc="#f1f4f8",ec="none",zorder=-6)
+    ax.grid(False)
+    ax.grid(axis="x",color="#D7DFE7",lw=.55,alpha=.8)
+    ax.set_axisbelow(True)
+%%
+function rowFrame(ax,labels,n,bands)
+if nargin<4,bands=true;end
+set(ax,'YLim',[.5 n+.5],'YDir','reverse','YTick',[],'TickLabelInterpreter','none');
+if ~isempty(labels),set(ax,'YTick',1:n,'YTickLabel',labels);end
+if bands
+    xlim(ax,xlim(ax));bound=xlim(ax);
+    for j=2:2:n
+        patch(ax,bound([1 2 2 1]),j+[-.49 -.49 .49 .49],[241 244 248]/255,'EdgeColor','none','HandleVisibility','off');
+    end
+end
+set(ax,'XGrid','on','YGrid','off','GridColor',[215 223 231]/255,'GridAlpha',.68);
+end
+@@ spanPad
+def spanPad(v,pad=.08):
+    lo,hi=np.min(v),np.max(v)
+    d=(hi-lo) if hi>lo else max(.1,abs(lo)*.1)
+    return lo-pad*d,hi+pad*d
+%%
+function lim=spanPad(v,pad)
+if nargin<2,pad=.08;end
+lo=min(v(:));hi=max(v(:));d=hi-lo;
+if d==0,d=max(.1,abs(lo)*.1);end
+lim=[lo-pad*d hi+pad*d];
+end
+@@ swarm
+def swarm(v,amp=.18):
+    # Deterministic alternating slots in sorted order; never change measured values.
+    k=np.argsort(v,kind='stable')
+    z=np.zeros(len(k));z[k]=amp*(2*((np.arange(len(k))*.61803398875+.5)%1)-1)
+    return z
+%%
+function z=swarm(v,amp)
+if nargin<2,amp=.18;end
+[~,k]=sort(v);z=zeros(size(v));
+z(k)=amp*(2*mod((0:numel(k)-1)*.61803398875+.5,1)-1);
+end
+@@ rowPair
+def rowPair(f,a,n,left=.115,width=.535,space=.043):
+    if n<=5:
+        h=f.get_figheight()*(.78 if n>=4 else .69)
+        f.set_figheight(h)
+    base=.189 if n<=5 else .148
+    top=.85 if n<=5 else .885
+    a.set_position([left,base,width,top-base])
+    cut=left+width+space
+    return f.add_axes([cut,base,.968-cut,top-base])
+%%
+function b=rowPair(f,a,n,left,width,space)
+if nargin<4,left=.115;end
+if nargin<5,width=.535;end
+if nargin<6,space=.043;end
+base=.148;tp=.885;
+if n<=5
+    base=.189;tp=.85;
+    ff=.78;if n<4,ff=.69;end
+    f.Position(4)=round(f.Position(4)*ff);
+end
+a.Position=[left base width tp-base];cut=left+width+space;
+b=axes('Parent',f,'Position',[cut base .968-cut tp-base]);hold(b,'on');
+end
+@@ panelName
+def panelName(ax,title):
+    ax.set_title(title,fontsize=10.8,fontweight="bold",pad=9)
+%%
+function panelName(ax,txt)
+title(ax,txt,'FontSize',11,'FontWeight','bold','Interpreter','none');
+end
+@@ centerLabel
+def centerLabel(ax,x,y,text,sz=9.4,ha='center',bold=False):
+    return ax.text(x,y,text,va='center',ha=ha,color='k',fontsize=sz,fontweight='bold' if bold else 'normal',zorder=9)
+%%
+function t=centerLabel(ax,x,y,txt,sz,ha,bold)
+if nargin<5,sz=9.4;end
+if nargin<6,ha='center';end
+if nargin<7,bold=false;end
+t=text(ax,x,y,txt,'Color','k','FontSize',sz,'VerticalAlignment','middle','HorizontalAlignment',ha,'Interpreter','none');
+if bold,t.FontWeight='bold';end
+end
+@@ signedBars
+def signedBars(ax,d,P,fmt='%+.1f'):
+    d=np.asarray(d).reshape(-1)
+    lim=max(np.max(np.abs(d)),1e-9)
+    ax.set_xlim(-lim*1.59,lim*1.59)
+    ax.set_xticks(np.array([-1,0,1])*lim)
+    ax.xaxis.set_major_formatter(FuncFormatter(lambda x,_:f'{x:.3g}'))
+    rowFrame(ax,None,len(d))
+    ax.axvline(0,color='#37414a',lw=.85,zorder=3)
+    for i,v in enumerate(d,1):
+        rgb=P[int(v<0)]
+        ax.barh(i,v,height=.49,color=tint(rgb,.15),ec=tint(rgb,-.15),lw=.75,zorder=2)
+        centerLabel(ax,v+(.075 if v>=0 else -.075)*lim,i,fmt%v,9,'left' if v>=0 else 'right',True)
+%%
+function signedBars(ax,d,P,fmt)
+if nargin<4,fmt='%+.1f';end
+lim=max(max(abs(d)),1e-9);
+xlim(ax,1.59*[-lim lim]);xticks(ax,[-lim 0 lim]);xticklabels(ax,compose('%.3g',[-lim 0 lim]));
+rowFrame(ax,{},numel(d));plot(ax,[0 0],[.5 numel(d)+.5],'-','Color',[.21 .25 .29],'LineWidth',.85);
+for j=1:numel(d)
+    v=d(j);rgb=P(1+(v<0),:);sg=1;ha='left';
+    if v<0,sg=-1;ha='right';end
+    patch(ax,[0 v v 0],j+[-1 -1 1 1]*.245,tint(rgb,.15),'EdgeColor',tint(rgb,-.15),'LineWidth',.75);
+    centerLabel(ax,v+sg*.075*lim,j,sprintf(fmt,v),9,ha,true);
+end
+end
+@@ condNames
+def condNames(names,n,prefix='M'):
+    if names:
+        if len(names)!=n:raise ValueError('Supply one label per condition or method')
+        return list(names)
+    return [f'{prefix}{i+1}' for i in range(n)]
+%%
+function names=condNames(input,n,prefix)
+if nargin<3,prefix='M';end
+if ~isempty(input)
+    names=cellstr(string(input));names=names(:)';
+    assert(numel(names)==n,'Supply one label per condition or method.');return
+end
+names=arrayfun(@(j)sprintf('%s%d',prefix,j),1:n,'UniformOutput',false);
+end
+@@ twoNames
+def twoNames(input):
+    return condNames(input,2) if input else ["Before","After"]
+%%
+function names=twoNames(input)
+names={'Before','After'};
+if ~isempty(input),names=condNames(input,2);end
+end
+@@ intervalWidth
+def intervalWidth(D):
+    n=D.shape[0]
+    if n<2:raise ValueError("At least two independent observations per group.")
+    return tcrit(n)*D.std(axis=0,ddof=1)/np.sqrt(n)
+%%
+function err=intervalWidth(D)
+n=size(D,1);assert(n>=2,'At least two independent observations per group.');
+err=tcrit(n)*std(D,0,1)/sqrt(n);
+end
+@@ deltaUnit
+def deltaUnit(yl):
+    return 'Difference (percentage points)' if '%' in yl else 'Difference in '+yl
+%%
+function out=deltaUnit(yl)
+if contains(yl,'%'),out='Difference (percentage points)';else,out=['Difference in ' yl];end
+end
+@@ doubleLegend
+def doubleLegend(ax,handles,labels,k=3):
+    return ax.legend(handles,labels,loc='lower center',bbox_to_anchor=(.5,1.018),borderaxespad=0,ncol=k,handlelength=1.8,handletextpad=.45,columnspacing=1.2,fontsize=9.7)
+%%
+function lg=doubleLegend(ax,handles,labels,k)
+if nargin<4,k=3;end
+p=ax.Position;lg=topLegend(ax,handles,labels,k);lg.ItemTokenSize=[18 12];lg.FontSize=9.7;
+ax.Position=p;lg.Units='normalized';q=lg.Position;
+lg.Position=[p(1)+(p(3)-q(3))/2 p(2)+p(4)+.011 q(3:4)];
+end
+@@ spreadLabels
+def spreadLabels(v,low,high,gap):
+    order=np.argsort(v,kind='stable')
+    vals=np.asarray(v,dtype=float).copy()
+    gap=min(gap,(high-low)/max(1,len(v)-1))
+    last=low-gap
+    for i in order:
+        vals[i]=max(last+gap,vals[i]);last=vals[i]
+    last=high+gap
+    for i in order[::-1]:
+        vals[i]=min(last-gap,vals[i]);last=vals[i]
+    return vals
+%%
+function vals=spreadLabels(v,low,high,gap)
+[~,order]=sort(v);vals=v;
+gap=min(gap,(high-low)/max(1,numel(v)-1));last=low-gap;
+for i=reshape(order,1,[])
+    vals(i)=max(last+gap,vals(i));last=vals(i);
+end
+last=high+gap;
+for i=reshape(flip(order),1,[])
+    vals(i)=min(last-gap,vals(i));last=vals(i);
+end
+end

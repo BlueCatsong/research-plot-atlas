@@ -1,0 +1,801 @@
+"""百分比堆叠与总用量  /  Composition and absolute totals   ·   percent_stacked
+按方案核对各分量占比和绝对规模
+所有数据为合成样本。这里只依赖 NumPy、SciPy、Matplotlib。
+直接运行默认示例，或用 python atlas_percent_stacked.py --case 2 --palette balance -o myplot.pdf
+替换数据可传 source="my.csv"（含列名）或二维数组。脚本末尾保留全部原始演示数据。
+  01  阶段耗时   /   bloom   ·   各列为方案。三行依次为采集、处理、输出阶段的非负用量。
+  02  运行能耗   /   petal   ·   各列为方案。三行依次为采集、处理、输出阶段的非负用量。
+  03  内存分配   /   pastel   ·   各列为方案。三行依次为采集、处理、输出阶段的非负用量。
+  04  处理时延分解   /   fusion   ·   每列为一种方法。三行依次为采集、处理和输出的非负用量。
+  05  系统能耗构成   /   mineral   ·   每列为一种方法。三行依次为采集、处理和输出的非负用量。
+  06  运行时内存构成   /   spectrum   ·   每列为一种方法。三行依次为采集、处理和输出的非负用量。
+参考入口  https://matplotlib.org/stable/gallery/lines_bars_and_markers/bar_label_demo.html
+"""
+
+from pathlib import Path
+import csv, io, argparse
+import numpy as np
+from scipy import stats, signal, cluster, ndimage
+import matplotlib as mpl
+import matplotlib.pyplot as plt
+from matplotlib.patches import Rectangle, Polygon, Ellipse, Wedge, ConnectionPatch
+from matplotlib.colors import LinearSegmentedColormap, to_rgb, Normalize
+from matplotlib.ticker import MaxNLocator, FuncFormatter
+
+# 改动下列参数即可定制线型、点标记和输出。不依赖图库目录。
+DEFAULT_CASE = 1
+DEFAULT_PALETTE = "auto"
+# PRESETS contains exact swatches in screenshot order. CHANNELS stores line order and colour ramps.
+PRESETS = {
+    "tide": [
+        "#A50026",
+        "#D73027",
+        "#F46D43",
+        "#FDAE61",
+        "#FEE090",
+        "#E0F3F8",
+        "#ABD9E9",
+        "#74ADD1",
+        "#4575B4",
+        "#313695",
+    ],
+    "prism": [
+        "#0ADFFF",
+        "#1A9CFC",
+        "#8488FD",
+        "#2F3DFA",
+        "#FF5359",
+        "#FD7E21",
+        "#FFBB1A",
+        "#FFFF03",
+    ],
+    "coral": [
+        "#D73221",
+        "#E35235",
+        "#E48070",
+        "#FCB777",
+        "#FDE699",
+        "#FEF4AE",
+        "#4573B4",
+        "#6491C1",
+        "#D2EDF2",
+    ],
+    "mist": ["#D7312D", "#F2724D", "#FEE395", "#FEF9B7", "#ACD2E5", "#6090C1"],
+    "wash": [
+        "#D43325",
+        "#E45238",
+        "#EF764F",
+        "#FBB475",
+        "#FFF2AD",
+        "#F4FAD4",
+        "#4476B3",
+        "#7DACD1",
+        "#B8D7E9",
+    ],
+    "ember": ["#AB2428", "#FB8275", "#F79015", "#DAA81C", "#115FA4", "#82C9FF"],
+    "balance": [
+        "#B2182B",
+        "#D6604D",
+        "#F4A582",
+        "#FDDBC7",
+        "#D1E5F0",
+        "#92C5DE",
+        "#4393C3",
+        "#2166AC",
+    ],
+    "petal": ["#E6DDEC", "#D9E2F2", "#D8EBE7", "#FFF9E7", "#FBE7DA", "#F8E2E3"],
+    "pastel": ["#BEA5CC", "#9BB2DE", "#99CBC1", "#FFF0C1", "#F4C09E", "#EDB4B5"],
+    "bloom": ["#9E78B3", "#6589CC", "#6CB4A6", "#EFD37C", "#EB945B", "#DE7476"],
+    "fusion": ["#795190", "#3961AD", "#499082", "#DBB336", "#D06925", "#CD3134"],
+    "mineral": ["#543863", "#274377", "#326359", "#987C24", "#894920", "#8D2224"],
+    "spectrum": [
+        "#3288BD",
+        "#66C2A5",
+        "#ABDDA4",
+        "#E6F598",
+        "#FEE08B",
+        "#FDAE61",
+        "#F46D43",
+        "#D53E4F",
+    ],
+    "thermal": [
+        "#B2182B",
+        "#E34A33",
+        "#FDAE61",
+        "#FEE391",
+        "#F0F2F5",
+        "#ABD9E9",
+        "#4393C3",
+        "#2166AC",
+    ],
+    "duo": [
+        "#795190",
+        "#3961AD",
+        "#499082",
+        "#DBB336",
+        "#D06925",
+        "#CD3134",
+        "#9E78B3",
+        "#6589CC",
+        "#6CB4A6",
+        "#EFD37C",
+        "#EB945B",
+        "#DE7476",
+    ],
+}
+CHANNELS = {
+    "tide": (
+        [10, 1, 3, 9, 4, 8, 2, 7, 5, 6],
+        ["#E0F3F8", "#ABD9E9", "#74ADD1", "#4575B4", "#313695"],
+        [
+            "#A50026",
+            "#D73027",
+            "#F46D43",
+            "#FDAE61",
+            "#FEE090",
+            "#E0F3F8",
+            "#ABD9E9",
+            "#74ADD1",
+            "#4575B4",
+            "#313695",
+        ],
+    ),
+    "prism": (
+        [4, 5, 2, 6, 3, 7, 1, 8],
+        ["#0ADFFF", "#1A9CFC", "#2F3DFA"],
+        ["#2F3DFA", "#1A9CFC", "#0ADFFF", "#FFFF03", "#FFBB1A", "#FD7E21", "#FF5359"],
+    ),
+    "coral": (
+        [7, 1, 8, 3, 2, 4, 5, 9, 6],
+        ["#D2EDF2", "#6491C1", "#4573B4"],
+        [
+            "#D73221",
+            "#E35235",
+            "#E48070",
+            "#FCB777",
+            "#FDE699",
+            "#FEF4AE",
+            "#D2EDF2",
+            "#6491C1",
+            "#4573B4",
+        ],
+    ),
+    "mist": (
+        [1, 6, 2, 5, 3, 4],
+        ["#FEF9B7", "#ACD2E5", "#6090C1"],
+        ["#D7312D", "#F2724D", "#FEE395", "#FEF9B7", "#ACD2E5", "#6090C1"],
+    ),
+    "wash": (
+        [1, 7, 3, 8, 4, 2, 9, 5, 6],
+        ["#B8D7E9", "#7DACD1", "#4476B3"],
+        [
+            "#D43325",
+            "#E45238",
+            "#EF764F",
+            "#FBB475",
+            "#FFF2AD",
+            "#F4FAD4",
+            "#B8D7E9",
+            "#7DACD1",
+            "#4476B3",
+        ],
+    ),
+    "ember": (
+        [5, 1, 3, 6, 2, 4],
+        ["#82C9FF", "#115FA4"],
+        ["#AB2428", "#FB8275", "#F79015", "#DAA81C", "#82C9FF", "#115FA4"],
+    ),
+    "balance": (
+        [1, 8, 2, 7, 3, 6, 4, 5],
+        ["#D1E5F0", "#92C5DE", "#4393C3", "#2166AC"],
+        ["#B2182B", "#D6604D", "#F4A582", "#FDDBC7", "#D1E5F0", "#92C5DE", "#4393C3", "#2166AC"],
+    ),
+    "petal": (
+        [1, 2, 3, 4, 5, 6],
+        ["#FFF9E7", "#FBE7DA", "#F8E2E3"],
+        ["#F8E2E3", "#FBE7DA", "#FFF9E7", "#D8EBE7", "#D9E2F2", "#E6DDEC"],
+    ),
+    "pastel": (
+        [1, 2, 3, 4, 5, 6],
+        ["#FFF0C1", "#F4C09E", "#EDB4B5"],
+        ["#EDB4B5", "#F4C09E", "#FFF0C1", "#99CBC1", "#9BB2DE", "#BEA5CC"],
+    ),
+    "bloom": (
+        [2, 6, 3, 1, 5, 4],
+        ["#EFD37C", "#6CB4A6", "#6589CC"],
+        ["#DE7476", "#EB945B", "#EFD37C", "#6CB4A6", "#6589CC", "#9E78B3"],
+    ),
+    "fusion": (
+        [2, 6, 3, 5, 1, 4],
+        ["#DBB336", "#499082", "#3961AD"],
+        ["#CD3134", "#D06925", "#DBB336", "#499082", "#3961AD", "#795190"],
+    ),
+    "mineral": (
+        [2, 6, 3, 4, 1, 5],
+        ["#987C24", "#326359", "#274377"],
+        ["#8D2224", "#894920", "#987C24", "#326359", "#274377", "#543863"],
+    ),
+    "spectrum": (
+        [1, 8, 2, 7, 6, 3, 5, 4],
+        ["#E6F598", "#ABDDA4", "#66C2A5", "#3288BD"],
+        ["#3288BD", "#66C2A5", "#ABDDA4", "#E6F598", "#FEE08B", "#FDAE61", "#F46D43", "#D53E4F"],
+    ),
+    "thermal": (
+        [8, 1, 3, 7, 2, 6, 4, 5],
+        ["#F0F2F5", "#ABD9E9", "#4393C3", "#2166AC"],
+        ["#B2182B", "#E34A33", "#FDAE61", "#FEE391", "#F0F2F5", "#ABD9E9", "#4393C3", "#2166AC"],
+    ),
+    "duo": (
+        [2, 6, 3, 5, 1, 4, 9, 12, 8, 7, 11, 10],
+        ["#6589CC", "#3961AD"],
+        ["#CD3134", "#D06925", "#EFD37C", "#6CB4A6", "#6589CC", "#3961AD"],
+    ),
+}
+CASES = [
+    {
+        "name": "阶段耗时",
+        "x": "Method",
+        "y": "Time (ms)",
+        "h": ["CNN", "SVM", "LSTM", "Fusion"],
+        "note": "各列为方案。三行依次为采集、处理、输出阶段的非负用量。",
+        "palette": "bloom",
+        "rows": 3,
+        "cols": 4,
+        "seed": 372295531,
+    },
+    {
+        "name": "运行能耗",
+        "x": "Method",
+        "y": "Energy (J)",
+        "h": ["Line1", "Line2", "Line3", "Line4"],
+        "note": "各列为方案。三行依次为采集、处理、输出阶段的非负用量。",
+        "palette": "petal",
+        "rows": 3,
+        "cols": 4,
+        "seed": 255432401,
+    },
+    {
+        "name": "内存分配",
+        "x": "Method",
+        "y": "Memory (MB)",
+        "h": ["Arm1", "Arm2", "Arm3", "Arm4"],
+        "note": "各列为方案。三行依次为采集、处理、输出阶段的非负用量。",
+        "palette": "pastel",
+        "rows": 3,
+        "cols": 4,
+        "seed": 2017371719,
+    },
+    {
+        "name": "处理时延分解",
+        "x": "Method",
+        "y": "Time (ms)",
+        "h": ["SVM", "RF", "KNN", "LSTM", "GRU", "CNN", "TCN", "Fusion"],
+        "palette": "fusion",
+        "rows": 3,
+        "cols": 8,
+        "note": "每列为一种方法。三行依次为采集、处理和输出的非负用量。",
+        "seed": 651203,
+    },
+    {
+        "name": "系统能耗构成",
+        "x": "Method",
+        "y": "Energy (J)",
+        "h": ["North", "West", "South", "East", "Coast", "Hills", "Lake", "City"],
+        "palette": "mineral",
+        "rows": 3,
+        "cols": 8,
+        "note": "每列为一种方法。三行依次为采集、处理和输出的非负用量。",
+        "seed": 651204,
+    },
+    {
+        "name": "运行时内存构成",
+        "x": "Method",
+        "y": "Memory (MB)",
+        "h": ["PID", "MPC", "LQR", "SMC", "TD3", "PPO", "SAC", "Hybrid"],
+        "palette": "spectrum",
+        "rows": 3,
+        "cols": 8,
+        "note": "每列为一种方法。三行依次为采集、处理和输出的非负用量。",
+        "seed": 651205,
+    },
+]
+KEY = "percent_stacked"
+OPTIONS = dict(
+    width=1.75,
+    size=5.4,
+    marks=10,
+    markers="os^Dv<>phX*+",
+    styles=["-", "--", "-.", ":", "-", "--", ":", "-.", "-", "--", "-.", ":"],
+    fill=False,
+    font="Arial",
+    fontsize=11,
+    ordered=False,
+    zoom=None,
+    zoom2=None,
+    focus=1,
+    threshold=None,
+    names=None,
+    groups=None,
+    reference=None,
+    grid=False,
+    figsize=(8.8, 4.7),
+    dpi=450,
+)
+
+
+def render(scenario=None, palette=None, source=None, **options):
+    """Return an editable Figure. For CSV use numeric columns and a header."""
+    s = DEFAULT_CASE if scenario is None else scenario
+    if not 1 <= s <= len(CASES):
+        raise ValueError("Unknown case")
+    meta = CASES[s - 1]
+    o = {**OPTIONS, **options}
+    if set(options) - set(OPTIONS):
+        raise TypeError("Unknown options: " + str(set(options) - set(OPTIONS)))
+    palette = palette if palette is not None else DEFAULT_PALETTE
+    if isinstance(palette, str):
+        if palette == "auto":
+            palette = meta["palette"]
+        if palette not in PRESETS:
+            raise ValueError("Choose from " + ", ".join(PRESETS))
+        raw = PRESETS[palette]
+        order, seq, ramp = CHANNELS[palette]
+        colors = raw if o["ordered"] else [raw[i - 1] for i in order]
+    else:
+        raw = colors = list(palette)
+        if not colors:
+            raise ValueError("Palette is empty")
+        seq = ["#ffffff", *colors]
+        ramp = [colors[0], "#ffffff", colors[-1]] if len(colors) < 3 else colors
+    P = np.array([to_rgb(colors[i % len(colors)]) for i in range(64)])
+    rawRGB = np.array([to_rgb(c) for c in raw])
+    cm = LinearSegmentedColormap.from_list("atlas", seq)
+    div = LinearSegmentedColormap.from_list("balance", ramp)
+    if source is None or isinstance(source, (str, Path)):
+        content = (
+            SAMPLES[s - 1] if source is None else Path(source).read_text(encoding="utf-8-sig")
+        )
+        h = next(csv.reader([content.splitlines()[0]]))
+        D = np.genfromtxt(io.StringIO(content), delimiter=",", skip_header=1, dtype=float, ndmin=2)
+    else:
+        D = np.asarray(source, dtype=float)
+        h = meta["h"]
+    if D.ndim != 2 or D.shape[1] != len(h) or not D.size:
+        raise ValueError("The data shape does not match the header.")
+    if not np.isfinite(D).all() and KEY not in ("async_lines", "line_gaps", "ribbon_forecast"):
+        raise ValueError("Non-finite data")
+    if np.isinf(D).any():
+        raise ValueError("Infinite data")
+    if o["marks"] < 0 or o["width"] <= 0 or o["size"] <= 0 or not o["styles"]:
+        raise ValueError("Invalid style")
+    xl, yl = meta["x"], meta["y"]
+    ink = "#000000"
+    grey = "#777777"
+    grid = "#DCDCDC"
+    r = np.random.default_rng(731 + s)
+    rc = {
+        "font.family": font_family(o["font"]),
+        "font.size": o["fontsize"],
+        "text.color": ink,
+        "axes.labelcolor": ink,
+        "xtick.color": ink,
+        "ytick.color": ink,
+        "axes.spines.top": True,
+        "axes.spines.right": True,
+        "axes.spines.left": True,
+        "axes.spines.bottom": True,
+        "axes.edgecolor": ink,
+        "axes.linewidth": 0.95,
+        "axes.titlecolor": ink,
+        "xtick.direction": "in",
+        "ytick.direction": "in",
+        "xtick.major.width": 0.9,
+        "ytick.major.width": 0.9,
+        "xtick.minor.width": 0.7,
+        "ytick.minor.width": 0.7,
+        "axes.labelpad": 6,
+        "axes.grid": o["grid"],
+        "axes.axisbelow": True,
+        "axes.titlesize": o["fontsize"],
+        "axes.titleweight": "bold",
+        "grid.color": grid,
+        "grid.linewidth": 0.65,
+        "grid.alpha": 0.72,
+        "legend.fontsize": o["fontsize"] * 0.88,
+        "legend.frameon": False,
+        "xtick.labelsize": o["fontsize"] * 0.89,
+        "ytick.labelsize": o["fontsize"] * 0.89,
+        "xtick.major.size": 3,
+        "ytick.major.size": 3,
+        "figure.facecolor": "white",
+        "axes.facecolor": "white",
+        "axes.unicode_minus": False,
+        "figure.constrained_layout.use": False,
+        "svg.fonttype": "none",
+        "pdf.fonttype": 42,
+    }
+    with mpl.rc_context(rc):
+        f = plt.figure(figsize=o["figsize"], facecolor="white", dpi=110)
+        f.subplots_adjust(
+            left=0.125, right=0.947, bottom=0.153, top=0.86, wspace=0.38, hspace=0.53
+        )
+
+        def trace(ax, x, y, i=0, label=None, mark=True, **kw):
+            style = dict(
+                color=P[i % len(P)],
+                ls=o["styles"][i % len(o["styles"])],
+                lw=o["width"],
+                label=label,
+            )
+            if mark and o["marks"] and o["markers"]:
+                marker = o["markers"][i % len(o["markers"])]
+                step = max(1, int(round(len(x) / o["marks"])))
+                start = int(step * (i * 0.381966 % 1))
+                style.update(
+                    marker=marker,
+                    ms=o["size"],
+                    markevery=(start, step),
+                    mfc=P[i % len(P)] if o["fill"] or marker in "x+*" else "white",
+                    mew=1.1,
+                )
+            style.update(kw)
+            return ax.plot(x, y, **style)[0]
+
+        a = f.add_subplot(111)
+        total = D.sum(0)
+        m, n = D.shape
+        if np.min(D) < 0 or min(total) <= 0:
+            raise ValueError("Use nonnegative components with positive totals")
+        parts = (
+            condNames(o["groups"], m, "Part ")
+            if o["groups"] or m != 3 or source is not None
+            else ["Acquisition", "Processing", "Output"]
+        )
+        normed = D / total * 100
+        handles = []
+        if KEY == "percent_stacked":
+            idx = np.argsort(-total, kind="stable")
+            b = rowPair(f, a, n, 0.11, 0.51, 0.04)
+            a.set_xlim(0, 100)
+            rowFrame(a, [h[j] for j in idx], n, False)
+            b.set_xlim(0, max(total) * 1.32)
+            rowFrame(b, None, n, False)
+            for i, j in enumerate(idx, 1):
+                base = 0
+                for k, w in enumerate(normed[:, j]):
+                    item = a.barh(
+                        i, w, left=base, height=0.695, color=tint(P[k], 0.43), ec="white", lw=1
+                    )
+                    if w >= 10:
+                        centerLabel(a, base + w / 2, i, f"{w:.0f}%", 9)
+                    if i == 1:
+                        handles.append(item)
+                    base += w
+                b.barh(
+                    i, total[j], height=0.5, color=tint(P[0], 0.14), ec=tint(P[0], -0.07), lw=0.7
+                )
+                centerLabel(
+                    b, total[j] + max(total) * 0.03, i, f"{total[j]:.3g}", 9.4, "left", True
+                )
+            doubleLegend(a, handles, parts, m)
+            a.set_xlabel("Share of total (%)")
+            b.set_xlabel(yl)
+            panelName(b, "Total by method")
+        else:
+            mosaic = KEY == "marimekko"
+            a.set_position([0.098, 0.167, 0.862, 0.694])
+            dx = total / total.sum() * n if mosaic else np.full(n, 0.764)
+            xx = np.cumsum(dx) - dx / 2 if mosaic else np.arange(n) + 0.5
+            top = 100 if mosaic else max(total)
+            a.set(xlim=(0, n), ylim=(0, top * 1.108))
+            for j in range(n):
+                base = 0
+                for k, w in enumerate(normed[:, j] if mosaic else D[:, j]):
+                    item = a.bar(
+                        xx[j],
+                        w,
+                        width=dx[j],
+                        bottom=base,
+                        color=tint(P[k], 0.43),
+                        ec="white",
+                        lw=1.35,
+                    )
+                    if w / top > 0.066:
+                        centerLabel(
+                            a, xx[j], base + w / 2, (f"{w:.0f}%" if mosaic else f"{w:g}"), 9.35
+                        )
+                    if j == 0:
+                        handles.append(item)
+                    base += w
+                centerLabel(a, xx[j], base + 0.046 * top, f"{total[j]:.4g}", 9.55, "center", True)
+            a.set_xticks(xx, h, fontsize=9.6)
+            a.set_ylabel("Share of total (%)" if mosaic else yl)
+            a.set_xlabel("Column width and totals   /   " + yl if mosaic else xl)
+            doubleLegend(a, handles, parts, m)
+        black_frame(f)
+        return f
+
+
+def font_family(name):
+    from matplotlib import font_manager
+
+    if not isinstance(name, str):
+        return name
+    available = {v.name for v in font_manager.fontManager.ttflist}
+    fallback = "DejaVu Serif" if name == "Times New Roman" else "DejaVu Sans"
+    return [
+        f
+        for f in dict.fromkeys([name, "Microsoft YaHei", "Noto Sans CJK SC", fallback])
+        if f in available
+    ]
+
+
+def black_frame(fig):
+    """Use black text and a closed frame on main axes, panels, detail axes and colorbars."""
+    for ax in fig.axes:
+        for t in [ax.title, ax._left_title, ax._right_title]:
+            t.set_color("black")
+        for ruler in [ax.xaxis, ax.yaxis] + ([ax.zaxis] if hasattr(ax, "zaxis") else []):
+            ruler.label.set_color("black")
+            ruler.get_offset_text().set_color("black")
+        if ax.get_label() == "<colorbar>" or hasattr(ax, "_colorbar"):
+            ax.tick_params(which="both", colors="black", direction="in")
+            if "outline" in ax.spines:
+                ax.spines["outline"].set(color="black", linewidth=0.95, visible=True)
+            continue
+        if ax.name == "polar":
+            ax.tick_params(colors="black")
+            ax.spines["polar"].set(color="black", linewidth=1)
+            # Polar labels sit outside the circle. Include them in a thin rectangular frame.
+            margin = (
+                (0.28, 0.205)
+                if KEY == "radar"
+                else (0.245, 0.195) if KEY == "error_rose" else (0.17, 0.15)
+            )
+            dx, dy = margin
+            border = Rectangle(
+                (-dx, -dy),
+                1 + 2 * dx,
+                1 + 2 * dy,
+                fill=False,
+                ec="black",
+                lw=0.90,
+                transform=ax.transAxes,
+                clip_on=False,
+            )
+            border.set_gid("atlas-polar-frame")
+            ax.add_patch(border)
+            continue
+        if ax.name == "3d":
+            from mpl_toolkits.mplot3d.art3d import Line3DCollection
+            from itertools import product
+
+            bounds = [ax.get_xlim3d(), ax.get_ylim3d(), ax.get_zlim3d()]
+            segments = []
+            for origin in product([0, 1], repeat=3):
+                for j in range(3):
+                    if origin[j]:
+                        continue
+                    start = [bounds[i][side] for i, side in enumerate(origin)]
+                    final = start.copy()
+                    final[j] = bounds[j][1]
+                    segments.append([start, final])
+            frame = Line3DCollection(segments, colors="black", linewidths=0.83)
+            frame.set_gid("atlas-box3d")
+            ax.add_collection3d(frame, autolim=False)
+            for ruler in (ax.xaxis, ax.yaxis, ax.zaxis):
+                ruler.line.set_color("black")
+                ruler.line.set_linewidth(0.95)
+                ruler.set_tick_params(which="both", colors="black")
+                ruler.pane.set_edgecolor("black")
+                ruler.pane.set_alpha(1)
+                ruler.pane.fill = False
+            continue
+        if not ax.axison:
+            ax.set_axis_on()
+            # Hiding labels on a marginal must not remove ticks on its shared main axis.
+            ax.tick_params(
+                which="both",
+                bottom=False,
+                top=False,
+                left=False,
+                right=False,
+                labelbottom=False,
+                labeltop=False,
+                labelleft=False,
+                labelright=False,
+            )
+            ax.grid(False)
+        ax.set_frame_on(True)
+        ax.tick_params(which="both", colors="black", direction="in")
+        for side in ("left", "right", "top", "bottom"):
+            ax.spines[side].set(visible=True, color="black", linewidth=0.95, zorder=11)
+        if ax.get_legend():
+            ax.get_legend().get_title().set_color("black")
+            for t in ax.get_legend().get_texts():
+                t.set_color("black")
+    for legend0 in fig.legends:
+        legend0.get_title().set_color("black")
+        for t in legend0.get_texts():
+            t.set_color("black")
+
+
+def tint(c, a=0.6):
+    return np.clip(np.array(to_rgb(c)) * (1 - abs(a)) + max(0, a), 0, 1)
+
+
+def axes_label(ax, x=None, y=None, title=None):
+    if x:
+        ax.set_xlabel(x)
+    if y:
+        ax.set_ylabel(y)
+    if title:
+        ax.set_title(title, loc="left", pad=8)
+
+
+def legend(ax, n=4, **kw):
+    handles, labels = ax.get_legend_handles_labels()
+    if not handles:
+        return
+    style = dict(
+        loc="lower center",
+        bbox_to_anchor=(0.5, 1.015),
+        ncol=min(n, len(labels)),
+        handlelength=2.6,
+        columnspacing=1.35,
+        handletextpad=0.52,
+        borderaxespad=0,
+    )
+    style.update(kw)
+    return ax.legend(**style)
+
+
+def panel(f, n, m, **kwargs):
+    f.clear()
+    return f.subplots(n, m, squeeze=False, **kwargs).ravel()
+
+
+def rowFrame(ax, labels, n, bands=True):
+    ax.set(ylim=(n + 0.5, 0.5), yticks=range(1, n + 1) if labels else [], yticklabels=labels or [])
+    ax.tick_params(axis="y", length=0, pad=6)
+    if bands:
+        for j in range(2, n + 1, 2):
+            ax.axhspan(j - 0.49, j + 0.49, fc="#f1f4f8", ec="none", zorder=-6)
+    ax.grid(False)
+    ax.grid(axis="x", color="#D7DFE7", lw=0.55, alpha=0.8)
+    ax.set_axisbelow(True)
+
+
+def rowPair(f, a, n, left=0.115, width=0.535, space=0.043):
+    if n <= 5:
+        h = f.get_figheight() * (0.78 if n >= 4 else 0.69)
+        f.set_figheight(h)
+    base = 0.189 if n <= 5 else 0.148
+    top = 0.85 if n <= 5 else 0.885
+    a.set_position([left, base, width, top - base])
+    cut = left + width + space
+    return f.add_axes([cut, base, 0.968 - cut, top - base])
+
+
+def panelName(ax, title):
+    ax.set_title(title, fontsize=10.8, fontweight="bold", pad=9)
+
+
+def centerLabel(ax, x, y, text, sz=9.4, ha="center", bold=False):
+    return ax.text(
+        x,
+        y,
+        text,
+        va="center",
+        ha=ha,
+        color="k",
+        fontsize=sz,
+        fontweight="bold" if bold else "normal",
+        zorder=9,
+    )
+
+
+def condNames(names, n, prefix="M"):
+    if names:
+        if len(names) != n:
+            raise ValueError("Supply one label per condition or method")
+        return list(names)
+    return [f"{prefix}{i+1}" for i in range(n)]
+
+
+def doubleLegend(ax, handles, labels, k=3):
+    return ax.legend(
+        handles,
+        labels,
+        loc="lower center",
+        bbox_to_anchor=(0.5, 1.018),
+        borderaxespad=0,
+        ncol=k,
+        handlelength=1.8,
+        handletextpad=0.45,
+        columnspacing=1.2,
+        fontsize=9.7,
+    )
+
+
+def save(fig, output, dpi=None):
+    """PDF/SVG retain editable text. Images use the chosen dpi."""
+    target = Path(output)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with mpl.rc_context({"pdf.fonttype": 42, "svg.fonttype": "none"}):
+        fig.savefig(
+            target,
+            facecolor="white",
+            bbox_inches="tight",
+            pad_inches=0.15,
+            dpi=dpi or OPTIONS["dpi"],
+        )
+    return target
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--case", type=int, dest="scenario", default=DEFAULT_CASE)
+    parser.add_argument("--palette", default=DEFAULT_PALETTE, choices=["auto", *PRESETS])
+    parser.add_argument(
+        "--ordered",
+        action="store_true",
+        help="Use original swatch order instead of alternating series hues",
+    )
+    parser.add_argument(
+        "--font", default=OPTIONS["font"], help="Example: Times New Roman or Arial"
+    )
+    parser.add_argument("--grid", action="store_true", help="Show light grid on standard axes")
+    parser.add_argument("--data", help="Numeric CSV file with header")
+    parser.add_argument("--output", "-o", help="PDF, SVG or PNG")
+    parser.add_argument("--dpi", type=int, default=OPTIONS["dpi"])
+    parser.add_argument("--show", action="store_true")
+    args = parser.parse_args()
+    fig = render(
+        args.scenario,
+        args.palette,
+        args.data,
+        ordered=args.ordered,
+        font=args.font,
+        grid=args.grid,
+    )
+    name = args.output or f"{KEY}_{args.scenario:02d}.png"
+    print(save(fig, name, args.dpi))
+    if args.show:
+        plt.show()
+    plt.close(fig)
+
+
+# 每段含 CSV 表头和数据，也可用 --data 替换为自己的 CSV
+SAMPLES = ["""CNN,SVM,LSTM,Fusion
+18,32,32,9
+13,19,9,13
+21,32,29,33
+""",
+"""Line1,Line2,Line3,Line4
+12,13,32,32
+9,21,18,24
+20,17,22,23
+""",
+"""Arm1,Arm2,Arm3,Arm4
+19,21,22,7
+23,34,12,31
+19,35,17,13
+""",
+"""SVM,RF,KNN,LSTM,GRU,CNN,TCN,Fusion
+15.1,26.8,34.9,28.4,17.3,18.9,27.5,12.9
+44,20.9,27.7,58.9,45.4,42.8,51.5,56.6
+17.2,23.3,33.4,38.3,20.1,24.4,26.3,18.1
+""",
+"""North,West,South,East,Coast,Hills,Lake,City
+36.9,22,25.6,16.7,28.2,13.5,23.8,28.2
+63.7,33.1,47.1,61.1,48.7,53,54,71.5
+12.2,13.6,34.8,34.6,16.1,13.7,14.3,18.2
+""",
+"""PID,MPC,LQR,SMC,TD3,PPO,SAC,Hybrid
+21.1,26.9,13.1,27.8,28,18.5,24.2,27.9
+26.2,36.9,34.2,50.4,30.4,63.3,59.1,34.3
+11.8,10.1,14.7,23.6,35.7,25,32.4,15.2
+"""]
+if __name__ == "__main__":
+    main()

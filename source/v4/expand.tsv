@@ -1,0 +1,57 @@
+B07|step_plot|阶梯命令与逐段积分|Steps and interval integrals|显示设定值、各段积分和时间加权均值|matsteps bar|8.85 4.4|多面板
+B16|event_raster|事件栅格与边际频数|Event raster and counts|时间直方图和各试次计数对应到单个事件|events patch|8.8 5.1|多面板
+C12|paired|配对轨迹与变化分布|Paired observations and changes|同一对象连线、两个边缘分布和配对变化|dabest raincloud|8.9 4.5|配对 原始点
+C13|forest|独立组差异森林图|Welch forest and raw distributions|独立样本相对首组的均值差及 95% Welch 区间，配原始分布|forest ggdist|9.55 4.05|置信区间 原始点
+C14|qq|正态 Q–Q 与偏离量|Normal Q-Q and departures|分位数对照与直线拟合残差，定位尾部偏离|prob|8.85 4.4|多面板
+C23|normal_pp|正态 P–P 与概率差|Normal P-P and probability residuals|拟合概率、经验概率和逐点偏差|prob|8.85 4.4|多面板
+C24|rad_box|环形分位带与区间对照|Radial intervals and quantile profiles|周期分组中位数、四分位带与逐组观测|polar ggdist|9.6 5.3|径向 分布
+D10|triangular_heatmap|三角相关热图与散点|Triangle correlation matrix and scatter|下三角 Pearson 相关、上三角原始点、对角线直方图|corrplot heatmap|7.7 6.35|相关性 原始点
+D11|bubble_corr|气泡相关与数值矩阵|Bubble correlogram and coefficients|面积编码相关强度，逐对报告系数，对角线显示分布|corrplot heatmap|7.05 6.8|相关性
+D14|bland_altman|一致性界限与差值分布|Bland-Altman and difference histogram|偏倚、均值 ± 1.96 SD 一致性界限和差值频数|bland|9.15 4.55|配对 分布
+E03|confusion|多模型混淆矩阵对照|Confusion matrices by model|同一批样本、同一阈值，核对计数与按真值归一化的比例|eval|10.05 3.95|类别对比 多面板
+E09|feature_importance|特征贡献与样本分布|Global and per-sample linear contributions|指定线性模型的平均绝对贡献和每个样本的有符号贡献|raincloud cleveland|9.45 4.65|排序 原始点
+E12|efficiency|精度与资源开销|Accuracy versus resources|时延与精度关系，配每个方法的内存及能耗|heatmap patch|9.45 4.7|多指标 类别对比
+E15|parity|预测一致性与误差|Parity and residuals|实测与预测的恒等线对照及逐样本误差|bland patch|9.15 4.56|多面板
+E24|cv_folds|交叉验证配对与折间差|Matched folds and score differences|保留同一测试折的连线和相对首列模型的逐折差值|heatmap dabest|9.75 4.72|类别对比 配对
+F02|fft|全频谱与峰值细节|FFT overview and peak detail|单边幅值全谱、主要峰值和低幅分量，保留原始频率分辨率|fft|9.05 5.3|局部放大 信号
+F05|step_response|阶跃响应与稳态局部|Step response and settling detail|欠阻尼模型的阶跃响应、主要峰值和稳态误差放大|control|9.15 4.5|局部放大
+F14|pareto_front|帕累托前沿与效率损失|Pareto frontier and shortfall|以相同时延预算下的最佳准确率为参照，显示候选落差|plotly patch|9.5 4.72|多面板
+F15|sensitivity|灵敏度与极端跨度|Sensitivity and endpoint ranges|顺序比较低值及高值下的响应变化与跨度|dumbbell ggalt|9.25 4.4|类别对比 排名
+F16|impulse|脉冲响应与衰减细节|Impulse response and decay detail|多阻尼比系统使用共用时间尺度并单列衰减尾部|control|9.15 4.5|局部放大
+F18|root_locus|根轨迹与稳定裕量趋势|Root locus and spectral abscissa|增益扫描、极点轨迹及最大实部过零位置|control|9.3 4.7|多面板
+F24|polar|极坐标与展开方向响应|Polar and unwrapped profiles|径向方向图配同数据线性角度对照|polar|9.5 4.72|径向 多指标
+F27|campbell|坎贝尔图与交叉转速|Campbell diagram and crossings|按模态、阶次和转速列出交点，供排查潜在共振|control patch|9.65 4.65|多面板
+G01|pie|饼图与绝对量对照|Pie and quantity comparison|将份额映射到扇区，按绝对量排序核对|matpie cleveland|8.7 4.65|组成
+G02|donut|环形图与组成排名|Donut and ranked shares|总量、各分量占比与按大小排序的读数|matpie cleveland|8.7 4.65|组成
+G06|chord|弦图与连接权重|Chord view and weighted degree|对称非负连接的弦图与节点强度排名|circlize network|9.15 5.1|网络
+G07|network|节点网络与邻接热图|Node-link and adjacency matrix|对照节点连接与邻接权重矩阵|network heatmap|9.8 5.05|网络 热力图
+G12|arc_links|弧线图与节点负载|Arc diagram with node strength|节点按原序排列，逐点对齐连接权重之和|network|8.9 5.35|网络
+H04|interval_timeline|事件时间轴与持续时间|Timeline and duration bars|每项的起止区间与时长直接对齐|interval|9.05 4.75|多面板
+H06|polar_hist|方向玫瑰与角度直方图|Rose and angular histogram|同一分箱的方向分布与角度频数，零度向右、逆时针增加|polar|9.25 4.75|径向
+I21|rank_trace|动态排名与原始读数|Rank traces and measured values|各时刻按数值从大到小排序，附同时间轴的信号读数|ggbump|9.75 5.8|排名 多面板
+I28|stagger_step|错时阶跃与变化量|Staggered steps and increments|阶梯触发时刻及各次指令跳变量|matsteps|9.4 5.45|多面板
+J11|nested_intervals|多层区间与观测分布|Nested intervals with trials|原始点、中位数、中央 50% 与 90% 经验区间|ggdist forest|9.6 4.35|分布 原始点
+J13|meta_forest|逆方差加权森林图|Inverse-variance forest with weights|共同效应、逐项权重、效应量及 95% 正态区间|forest|9.45 5.2|置信区间
+J14|wilson_rate|二项比例与威尔逊区间|Wilson intervals with observed counts|双侧 95% Wilson 区间、成功次数与总次数逐行对照|wilson forest|9.25 4.55|置信区间
+J20|lorenz|洛伦兹曲线与均等差距|Lorenz and equality gaps|各组累计份额、基尼系数及与完全均等线的差距|patch|9.35 4.75|多面板
+J24|simultaneous_rank|自助法排名与均值分布|Bootstrap ranks and mean distributions|各组重抽样均值分布与名次频率联合查看|heatmap ggdist|9.25 4.55|排名 分布
+J27|interval_compare|标准差与不确定性对照|Range, SD, SE and confidence intervals|同一批观测上对照极差、标准差、标准误和均值置信区间|ggdist forest|9.8 4.55|置信区间 原始点
+K09|ablation_board|消融收益与三项开销|Ablation gains and resources|相对基准的准确率增益，对照各配置的时延、内存和能耗|heatmap bar|10.1 4.95|类别对比 多指标
+B09|dual_axis|双纵轴与同步观测关系|Dual axes and paired measurements|保留电流与力的不同单位，另用同步散点展示两者关系及时间顺序|maty fit|9.4 4.6|多面板 散点
+B15|rolling_trend|移动均值与局部波动|Moving mean and local variation|15 点居中移动均值及样本标准差带，下方对齐原值与局部均值的差|roll|8.75 5.1|区间 时序
+C08|beeswarm|蜂群点与中位分布|Beeswarm with marginal density|各组观测点沿值轴排开，叠加中位数及四分位范围，配半密度轮廓|bee raincloud|8.45 4.75|原始点 分布
+C17|rug|地毯图与分组密度|Rug plots by group|对齐各组原始测量刻线和核密度轮廓，直接读出中位数位置|snkde ggdist|8.6 4.75|分布 原始点
+C19|mean_sd|标准差与组内波动|Means and sample variation|均值 ± 1 个样本标准差，原始点与组内波动并列，保留数值读数|ggdist raincloud|9 4.85|原始点 分布
+D02|regression|回归区间与残差诊断|Regression and residual checks|回归直线与均值 95% 置信带，另列残差和样本量，检查趋势与拟合偏离|ols|9.5 4.8|回归 置信区间
+D19|binned_scatter|分箱散点与箱内分布|Binned scatter and within-bin spread|等频分箱，比较响应均值的 95% t 区间和每箱样本四分位数|ggdist fit|9.5 4.9|区间 原始点
+E04|loss|训练损失与验证准确率|Loss and accuracy by epoch|联看训练与验证轨迹，同步标记最小验证损失所在轮次及对应准确率|series|9.45 4.75|模型对比 多面板
+E07|umap|UMAP 嵌入与组特征|UMAP and standardized feature profiles|投影坐标和各类原始特征的平均标准分并排，避免仅凭投影距离解释分组|umapref heatmap|9.55 4.9|特征 热力图
+E13|threshold_sweep|分类阈值与指标权衡|Threshold sweep and precision–recall trade-off|在同一阈值格点上检查精确率、召回率和 F1，同时列出最优点与对应计数|eval|9.45 4.85|阈值 模型评价
+E14|det|误报与漏报局部对照|Detection error trade-off at low false-positive rates|共用全域误报与漏报量尺，分出低误报区间，按真实阈值逐一计算各模型阶梯轨迹|detcurve eval|9.35 4.8|模型对比 局部放大
+E16|residual_model|回归残差与边际分布|Residuals with a marginal histogram|用共同纵轴对齐拟合残差与样本直方图，标出零线和均方根误差|ols snkde|8.8 4.65|残差 直方图
+F01|psd|功率谱与主峰频带|Welch spectrum and peak band|相同分段设置下核对输入和响应的 Welch 功率谱，单独放大输入主峰附近频段|welch|9.5 4.85|频谱 局部放大
+F17|nyquist|奈奎斯特与频率响应|Nyquist and distance to the critical point|保留正负频率支路，配对数频率下响应到临界点的距离，标记采样最小值|control|8.9 5.05|控制 多面板
+F30|step_specs|阶跃超调与调节过程|Peak overshoot and settling detail|标出首个峰值、2% 稳态带及进入稳态带的采样时刻，右侧局部放大|control|9.55 4.65|控制 局部放大
+J05|mean_ci_raw|组均值区间与试验分布|Means with confidence limits and raw trials|并排展示各组实测值、分布与样本均值的双侧 95% t 置信区间|ggdist raincloud|8.95 4.8|置信区间 原始点
+J16|hazard_steps|累积风险与在险人数|Cumulative hazard with risk counts|Nelson–Aalen 阶梯估计，另表逐组对齐各时点前仍在险的样本数|risk life|8.65 5.35|生存分析 风险表
+J28|paired_change|组内配对变化与增减构成|Paired differences and direction counts|保留每个对象的后测减前测，按组给出均值 95% t 区间及增减、持平人数|dabest ggdist|9.65 4.95|配对 置信区间 原始点

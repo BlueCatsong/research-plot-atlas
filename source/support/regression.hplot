@@ -1,0 +1,112 @@
+@@ regressFit
+def regressFit(x,y):
+    n=len(x);v=x-x.mean();S=v@v
+    b=(v@(y-y.mean()))/S;intercept=y.mean()-b*x.mean()
+    fit=intercept+b*x;e=y-fit;sigma=np.sqrt(e@e/(n-2));lev=1/n+v**2/S
+    q=np.linspace(x.min(),x.max(),181);pred=intercept+b*q
+    se=np.sqrt(1/n+(q-x.mean())**2/S)
+    return fit,e,lev,sigma,q,pred,se
+%%
+function [fit,e,lev,sigma,q,pred,se]=regressFit(x,y)
+n=numel(x);v=x-mean(x);S=v'*v;
+b=(v'*(y-mean(y)))/S;intercept=mean(y)-b*mean(x);
+fit=intercept+b*x;e=y-fit;sigma=sqrt((e'*e)/(n-2));lev=1/n+v.^2/S;
+q=linspace(min(x),max(x),181)';pred=intercept+b*q;se=sqrt(1/n+(q-mean(x)).^2/S);
+end
+@@ ellipse95
+def ellipse95(ax,X,c):
+    w,v=np.linalg.eigh(np.cov(X.T));q=np.linspace(0,2*np.pi,168)
+    Z=np.column_stack([np.cos(q),np.sin(q)])@np.diag(np.sqrt(w*(-2*np.log(.05))))@v.T+X.mean(0)
+    ax.plot(*Z.T,c=c,lw=1.4)
+%%
+function ellipse95(ax,X,c)
+[V,Z]=eig(cov(X));q=linspace(0,2*pi,168)';
+E=[cos(q) sin(q)]*sqrt(max(Z,0)*(-2*log(.05)))*V'+mean(X,1);
+plot(ax,E(:,1),E(:,2),'Color',c,'LineWidth',1.4);
+end
+@@ groupedCloud
+def groupedCloud(ax,D,P,markers,ell=False,ss=24):
+    for i,g in enumerate(np.unique(D[:,2])):
+        Z=D[D[:,2]==g,:2]
+        ax.scatter(Z[:,0],Z[:,1],s=ss,color=P[i],marker=markers[i],alpha=.64,ec='white',lw=.4,label=f'Group {int(g)}')
+        if ell:ellipse95(ax,Z,P[i])
+%%
+function [L,names]=groupedCloud(ax,D,P,markers,ell,ss)
+if nargin<5,ell=false;end
+if nargin<6,ss=24;end
+groups=unique(D(:,3));L=gobjects(1,numel(groups));names=cell(size(L));
+for i=1:numel(groups)
+    Z=D(D(:,3)==groups(i),1:2);names{i}=sprintf('Group %d',groups(i));
+    L(i)=scatter(ax,Z(:,1),Z(:,2),ss,P(i,:),markers{i},'filled','MarkerFaceAlpha',.67,'MarkerEdgeColor','w','LineWidth',.4);
+    if ell,ellipse95(ax,Z,P(i,:));end
+end
+end
+@@ kde2d
+def kde2d(x,y,X,Y):
+    Z=np.column_stack([x,y]);cov=np.cov(Z.T)*len(x)**(-1/3)
+    W=np.linalg.inv(cov);ans=np.zeros_like(X)
+    for u,v in Z:
+        t=X-u;q=Y-v
+        ans+=np.exp(-.5*(t*t*W[0,0]+2*t*q*W[0,1]+q*q*W[1,1]))
+    return ans/(len(x)*2*np.pi*np.sqrt(np.linalg.det(cov)))
+%%
+function ans0=kde2d(x,y,X,Y)
+C=cov([x y])*numel(x)^(-1/3);W=C\eye(2);ans0=zeros(size(X));
+for i=1:numel(x)
+    u=X-x(i);v=Y-y(i);
+    ans0=ans0+exp(-.5*(u.^2*W(1,1)+2*u.*v*W(1,2)+v.^2*W(2,2)));
+end
+ans0=ans0/(numel(x)*2*pi*sqrt(det(C)));
+end
+@@ treeOrder
+def treeOrder(X,mode='average'):
+    Z=cluster.hierarchy.linkage(X,method=mode)
+    return Z,cluster.hierarchy.leaves_list(Z)
+%%
+function [T,order]=treeOrder(X)
+% 平均链接凝聚层次聚类。避免依赖 Statistics Toolbox。
+n=size(X,1);groups=num2cell(1:n);ids=1:n;T=zeros(n-1,3);dist=zeros(n,n);
+for i=1:n,dist(i,:)=sqrt(sum((X-X(i,:)).^2,2))';end
+for k=1:n-1
+    best=Inf;
+    for i=1:numel(groups)-1
+        for j=i+1:numel(groups)
+            d=mean(dist(groups{i},groups{j}),'all');
+            if d<best,best=d;u=i;v=j;end
+        end
+    end
+    T(k,:)=[ids(u) ids(v) best];
+    newGroup=[groups{u} groups{v}];groups([u v])=[];ids([u v])=[];
+    groups{end+1}=newGroup;ids(end+1)=n+k;
+end
+order=groups{1};
+end
+@@ plotTree
+def plotTree(ax,T,order,c,side=False):
+    n=len(order)
+    pos=np.zeros(2*n);pos[order]=np.arange(1,n+1)
+    level=np.zeros(2*n)
+    for j,row in enumerate(T):
+        left,right=map(int,row[:2]);d=row[2]
+        u=[pos[left],pos[left],pos[right],pos[right]]
+        z=[level[left],d,d,level[right]]
+        ax.plot(*( (z,u) if side else (u,z) ),c=c,lw=1.55)
+        pos[n+j]=(pos[left]+pos[right])/2;level[n+j]=d
+    if side:ax.set_ylim(n+.5,.5);ax.set_xlim(max(level)*1.05,0)
+    else:ax.set_xlim(.5,n+.5);ax.set_ylim(0,max(level)*1.07)
+%%
+function plotTree(ax,T,order,c,side)
+if nargin<5,side=false;end
+n=numel(order);pos=zeros(1,2*n);pos(order)=1:n;level=zeros(1,2*n);
+for j=1:size(T,1)
+    left=T(j,1);right=T(j,2);d=T(j,3);
+    u=pos([left left right right]);z=[level(left) d d level(right)];
+    if side,plot(ax,z,u,'Color',c,'LineWidth',1.55);else,plot(ax,u,z,'Color',c,'LineWidth',1.55);end
+    pos(n+j)=mean(pos([left right]));level(n+j)=d;
+end
+if side
+    ylim(ax,[.5 n+.5]);xlim(ax,[0 max(level)*1.05]);ax.YDir='reverse';ax.XDir='reverse';
+else
+    xlim(ax,[.5 n+.5]);ylim(ax,[0 max(level)*1.07]);
+end
+end

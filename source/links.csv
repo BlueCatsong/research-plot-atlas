@@ -1,0 +1,26 @@
+﻿id,source,url,how_used
+mpl,Matplotlib example gallery,https://matplotlib.org/stable/gallery/,Reference/examples; local templates are independently implemented
+mpltypes,Matplotlib plot types,https://matplotlib.org/stable/plot_types/index.html,Reference/examples; local templates are independently implemented
+sns,Seaborn example gallery,https://seaborn.pydata.org/examples/,Reference/examples; local templates are independently implemented
+pg,Python Graph Gallery,https://python-graph-gallery.com/all-charts/,Reference/examples; local templates are independently implemented
+rougier,Scientific Visualization: Python & Matplotlib,https://github.com/rougier/scientific-visualization-book,Reference/examples; local templates are independently implemented
+science,SciencePlots styles,https://github.com/garrettj403/SciencePlots/wiki/Gallery,Reference/examples; local templates are independently implemented
+matlab,MathWorks plot types,https://www.mathworks.com/help/matlab/creating_plots/types-of-matlab-plots.html,Reference/examples; local templates are independently implemented
+gramm,gramm MATLAB visualization,https://github.com/piermorel/gramm,Reference/examples; local templates are independently implemented
+matfig,MATLAB Scientific Figures,https://github.com/Kkkakania/matlab-scientific-figures,Reference/examples; local templates are independently implemented
+rain,RainCloudPlots,https://github.com/RainCloudPlots/RainCloudPlots,Reference/examples; local templates are independently implemented
+violin,Violinplot-Matlab,https://github.com/bastibe/Violinplot-Matlab,Reference/examples; local templates are independently implemented
+notbox,notBoxPlot,https://github.com/raacampbell/notBoxPlot,Reference/examples; local templates are independently implemented
+shaded,shadedErrorBar,https://github.com/raacampbell/shadedErrorBar,Reference/examples; local templates are independently implemented
+heat,MATLAB Special Heatmap,https://github.com/slandarer/matlab-special-heatmap,Reference/examples; local templates are independently implemented
+spider,spider_plot,https://github.com/NewGuy012/spider_plot,Reference/examples; local templates are independently implemented
+skl,scikit-learn examples,https://scikit-learn.org/stable/auto_examples/index.html,Reference/examples; local templates are independently implemented
+signal,SciPy signal processing,https://docs.scipy.org/doc/scipy/reference/signal.html,Reference/examples; local templates are independently implemented
+cmap,Scientific Colour Maps,https://www.fabiocrameri.ch/colourmaps/,Reference/examples; local templates are independently implemented
+nature,Nature research figure guide,https://research-figure-guide.nature.com/,Reference/examples; local templates are independently implemented
+sankey,MATLAB Sankey Plot,https://github.com/slandarer/MATLAB-sankey-plot,Reference/examples; local templates are independently implemented
+chord,MATLAB Chord Diagram,https://github.com/slandarer/MATLAB-chord-diagram,Reference/examples; local templates are independently implemented
+stat,statannotations,https://github.com/trevismd/statannotations,Reference/examples; local templates are independently implemented
+export,export_fig,https://github.com/altmany/export_fig,Reference/examples; local templates are independently implemented
+umap,UMAP project,https://github.com/lmcinnes/umap,Reference/examples; local templates are independently implemented
+shap,SHAP project,https://github.com/shap/shap,Reference/examples; local templates are independently implemented
